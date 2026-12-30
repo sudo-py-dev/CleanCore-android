@@ -1,6 +1,7 @@
 package com.cleancore.app.result
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
@@ -35,16 +36,26 @@ internal class Going(
 
 /** The files spring out of the broken rock at [from], and the chosen ones go into the button at [target]. */
 internal class Flight(
-    val from: Offset?,
+    from: Offset?,
     hasArrived: Boolean,
 ) {
-    val came = Animatable(if (hasArrived || from == null) 1f else 0f)
+    var from by mutableStateOf(from) // why: a pressed circle is another start
+        private set
+    var came by mutableStateOf(Animatable(if (hasArrived || from == null) 1f else 0f)) // why: it starts again then
+        private set
     val left = Animatable(0f)
     var target by mutableStateOf(Offset.Zero) // why: only the layout knows where the button is
 
     /** It is shown until the chosen ones are in the button, also when they are gone from the storage sooner. */
     var going by mutableStateOf<Going?>(null) // why: it changes what is drawn
         private set
+
+    /** Other files are shown now, and they spring out of [place]. */
+    fun startAgain(place: Offset): Animatable<Float, AnimationVector1D> {
+        from = place
+        came = Animatable(0f)
+        return came
+    }
 
     suspend fun leave(all: Going) {
         going = all
@@ -77,11 +88,8 @@ internal fun Modifier.flying(
     var place by remember { mutableStateOf(Rect.Zero) } // why: only the layout knows where it is
     return onPlaced { place = Rect(it.positionInRoot(), it.size.toSize()) }
         .graphicsLayer {
-            if (flight.came.value < 1f &&
-                flight.from != null
-            ) {
-                comes(flight.came.value, flight.from - place.center, index)
-            }
+            val from = flight.from
+            if (flight.came.value < 1f && from != null) comes(flight.came.value, from - place.center, index)
             if (isChosen && flight.going != null) leaves(flight.left.value, flight.target - place.center, index)
         }
 }

@@ -1,5 +1,9 @@
 # Changes
 
+## 0.0.7
+
+- Photos and videos: each reason is a circle above the pictures, so you do not scroll to reach the next one. What the AI found comes first.
+
 ## 0.0.6
 
 - The AI says what it did: how many photos it looked at, how many could go, or that it did not work. While it looks, nothing says that your files are in order.

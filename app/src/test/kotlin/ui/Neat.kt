@@ -66,7 +66,7 @@ private fun places(
         // A small thing alone in its row, such as a menu, stands on one of the two lines
         val isSmallAlone = beside.isEmpty() && one.box.width < page.width / 2
         val isOneEnough = isSmallAlone && (isOnLine(one.start) || isOnLine(one.end))
-        val isFree = isInMiddle || isOneEnough
+        val isFree = isInMiddle || isOneEnough || one.isBesideMore
         listOfNotNull(
             "under Android's bar".takeIf { !one.scrolls && one.box.bottom > page.bottom - BARS_PX },
             "not in the middle of its row".takeIf { beside.any { abs(it.box.center.y - one.box.center.y) > 1 } },
@@ -90,8 +90,11 @@ private class Thing(
 
     /** A photo in a grid. The last row can be half full. */
     val isTile = node.size.width == node.size.height && node.size.width > Size.touchMin.value * dp + 1
-    val scrolls =
-        generateSequence(node.parent) { it.parent }.any { SemanticsProperties.VerticalScrollAxisRange in it.config }
+    private val around = generateSequence(node.parent) { it.parent }
+    val scrolls = around.any { SemanticsProperties.VerticalScrollAxisRange in it.config }
+
+    /** In a row that goes on to the side, so what is seen of it can start and end anywhere. */
+    val isBesideMore = around.any { SemanticsProperties.HorizontalScrollAxisRange in it.config }
     val isWhole =
         node.boundsInRoot.size.let {
             abs(it.width - node.size.width) < 1 &&

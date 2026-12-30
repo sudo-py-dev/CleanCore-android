@@ -61,6 +61,13 @@ object Size {
     val rockInHeader = 104.dp
     val tile = 140.dp
     val tick = 24.dp
+
+    /** One reason above the photos, and the room for its name. On a phone half of the next one is seen. */
+    val circle = 64.dp
+    val circleRoom = 76.dp
+
+    /** From here on the circles stay in sight while the photos scroll. */
+    val keepsCircles = 400.dp
     val dot = 10.dp
     val bar = 3.dp
     val line = 1.dp
@@ -92,6 +99,9 @@ object Motion {
 
     /** The files spring out of it, one after the other. */
     const val SPRING_OUT_MS = 1_000
+
+    /** The photos of a pressed circle come out of it. Shorter, because it is pressed often. */
+    const val CHANGE_MS = 600
 
     /** The chosen files go into the button. */
     const val LEAVE_MS = 650

@@ -56,12 +56,13 @@ data class Reason(
 ) {
     val size = found.sumOf { it.size }
     val ids = found.mapTo(HashSet()) { it.id }
+    val isFromAi = found.any { it.group == Group.PHOTOS }
 }
 
-/** What frees the most comes first. */
+/** What the AI found comes first, because it is small and would be far below. Then what frees the most. */
 fun List<Finding>.reasonsOf(kind: Kind): List<Reason> =
     filter { it.kind == kind }
         .groupBy { it.why }
         .map { (why, found) ->
             Reason(why, found)
-        }.sortedByDescending { it.size }
+        }.sortedWith(compareByDescending<Reason> { it.isFromAi }.thenByDescending { it.size })

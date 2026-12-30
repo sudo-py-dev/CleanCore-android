@@ -23,7 +23,7 @@
 
 ## What it finds
 
-You see it sorted by type: videos, photos, audio, documents, apps, unused apps, app cache, junk and other files. Each type is a rock, and the bigger the rock, the more space you get. Inside, the files are sorted by the reason why they could go.
+You see it sorted by type: videos, photos, audio, documents, apps, unused apps, app cache, junk and other files. Each type is a rock, and the bigger the rock, the more space you get. Inside, the files are sorted by the reason why they could go. Photos and videos have one circle for each reason, and what the AI found comes first.
 
 | Reason | What | Ticked for you? | Then |
 |---|---|---|---|

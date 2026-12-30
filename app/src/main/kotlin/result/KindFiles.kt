@@ -1,5 +1,7 @@
 package com.cleancore.app.result
 
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -10,7 +12,14 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
@@ -25,10 +34,15 @@ import com.cleancore.app.ui.FileRow
 import com.cleancore.app.ui.InCard
 import com.cleancore.app.ui.PictureOf
 import com.cleancore.app.ui.dayText
+import com.cleancore.app.ui.theme.Motion
 import com.cleancore.app.ui.theme.Size
 import com.cleancore.app.ui.theme.Space
+import kotlinx.coroutines.launch
 
-/** Photos and videos as pictures side by side. Everything else has a name to read, so it is a list. */
+/**
+ * Photos and videos as pictures side by side, and only those of one reason, so nobody scrolls past the others.
+ * Everything else has a name to read, so it is a list with all of its reasons.
+ */
 @Composable
 internal fun KindFiles(
     kind: Kind,
@@ -41,15 +55,41 @@ internal fun KindFiles(
     modifier: Modifier = Modifier,
 ) = BoxWithConstraints(modifier) {
     val columns = if (LocalDensity.current.fontScale >= BIG_TEXT) 2 else (maxWidth / Size.tile).toInt().coerceAtLeast(3)
+    val hasCircles = kind.hasPictures && reasons.size > 1
+    // Kept by its name: when the AI finds more, other photos do not come under the finger
+    var openWhy by rememberSaveable { mutableStateOf(reasons.firstOrNull()?.why) } // why: a circle changes it
+    val open = reasons.find { it.why == openWhy } ?: reasons.firstOrNull()
+    LaunchedEffect(open?.why) { if (open != null) openWhy = open.why }
+    val shown = if (hasCircles) listOfNotNull(open) else reasons
+    val grid = rememberLazyGridState()
+    val scope = rememberCoroutineScope()
+    val circles: @Composable () -> Unit = {
+        if (open != null) {
+            ReasonCircles(reasons, open, ticked, picture) { one, place ->
+                if (one.why != open.why) {
+                    openWhy = one.why
+                    val came = flight.startAgain(place)
+                    scope.launch { came.animateTo(1f, tween(Motion.CHANGE_MS, easing = LinearEasing)) }
+                    // Its first photos, not where the last ones were scrolled to
+                    scope.launch { if (grid.firstVisibleItemIndex > 0) grid.scrollToItem(CIRCLES_AT) }
+                }
+            }
+        }
+    }
+    val staysInSight = maxHeight >= Size.keepsCircles
     LazyVerticalGrid(
         GridCells.Fixed(columns),
+        state = grid,
         contentPadding = PaddingValues(bottom = Space.s),
         horizontalArrangement = Arrangement.spacedBy(Space.s),
     ) {
         wide("sum") { KindSum(kind, reasons, ticked) }
-        reasons.forEachIndexed { number, reason ->
+        if (hasCircles) {
+            if (staysInSight) stickyHeader(CIRCLES) { circles() } else wide(CIRCLES, circles)
+        }
+        shown.forEachIndexed { number, reason ->
             wide(reason.why.name) { ReasonHeader(reason, ticked) { onTick(reason.ids, it) } }
-            val before = reasons.take(number).sumOf { it.found.size }
+            val before = shown.take(number).sumOf { it.found.size }
             itemsIndexed(
                 reason.found,
                 key = { _, one -> one.id },
@@ -81,6 +121,11 @@ internal fun KindFiles(
         }
     }
 }
+
+private const val CIRCLES = "circles"
+
+/** Right after the sum. */
+private const val CIRCLES_AT = 1
 
 private fun LazyGridScope.wide(
     key: String,

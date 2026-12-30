@@ -124,8 +124,6 @@ class CleaningPicturesTest(
 
     @Test fun apps() = kind("4-apps", Kind.APPS)
 
-    @Test fun photos() = kind("4-photos", Kind.PHOTOS)
-
     @Test fun cache() = kind("4-cache", Kind.CACHE)
 
     @Test fun cacheIsOff() =

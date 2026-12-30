@@ -46,4 +46,21 @@ class KindTest {
         assertEquals(listOf(Why.BIG, Why.TRASH), reasons.map { it.why })
         assertEquals(listOf(5L, 3L), reasons.map { it.size })
     }
+
+    @Test
+    fun `what the AI found comes before all other photos, also when it frees less`() {
+        fun one(
+            name: String,
+            size: Long,
+            why: Why,
+            group: Group,
+        ) = Finding(Place("/s", name), size, 0, group, why)
+        val found =
+            listOf(
+                one("a.jpg", 900, Why.BIG, Group.OLD),
+                one("b.jpg", 2, Why.CARD, Group.PHOTOS),
+                one("c.jpg", 5, Why.PAPER, Group.PHOTOS),
+            )
+        assertEquals(listOf(Why.PAPER, Why.CARD, Why.BIG), found.reasonsOf(Kind.PHOTOS).map { it.why })
+    }
 }
