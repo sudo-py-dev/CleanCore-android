@@ -74,12 +74,14 @@ class PhotoLook(
     ) = new.chunked(AT_A_TIME).fold(0) { done, some ->
         val pictures = coroutineScope { some.map { async { read(it.place.path) } }.awaitAll() }
         // One that cannot be opened is never called junk, and is tried again next time
-        some.zip(pictures).forEach { (file, picture) ->
-            val look = picture?.let(eye::look) ?: return@forEach
-            memory[file.keyFor(KEY)] = look.asText()
-            known[file] = look
+        some.zip(pictures).forEachIndexed { i, (file, picture) ->
+            picture?.let(eye::look)?.let { look ->
+                memory[file.keyFor(KEY)] = look.asText()
+                known[file] = look
+            }
+            tell(done + i + 1)
         }
-        (done + some.size).also(tell)
+        done + some.size
     }
 
     /** Of photos that look alike the best one stays, whatever else is on it. */

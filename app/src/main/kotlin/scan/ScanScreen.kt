@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.pluralStringResource
@@ -20,8 +21,11 @@ import com.cleancore.app.storage.PlanetPage
 import com.cleancore.app.storage.Used
 import com.cleancore.app.storage.planetAbout
 import com.cleancore.app.ui.SideButton
+import com.cleancore.app.ui.counted
+import com.cleancore.app.ui.gliding
 import com.cleancore.app.ui.sizeText
 import com.cleancore.app.ui.together
+import kotlin.math.roundToInt
 
 @Composable
 fun ScanScreen(
@@ -37,8 +41,8 @@ fun ScanScreen(
     },
     buttons = { SideButton(R.drawable.ic_close, stringResource(R.string.stop), onStop) },
 ) {
-    BigNumber(sizeText(progress.found.sumOf { it.size }), stringResource(R.string.scan_found))
-    Text(pluralStringResource(R.plurals.scan_files, progress.files, progress.files))
+    BigNumber(sizeText(counted(progress.found.sumOf { it.size })), stringResource(R.string.scan_found))
+    Files(progress.files)
     Text(
         when {
             isStopping -> stringResource(R.string.scan_stopping)
@@ -56,4 +60,12 @@ fun ScanScreen(
                 if (isStopping || progress.now == null) this else copy(textDirection = TextDirection.Ltr)
             },
     )
+}
+
+/** Alone, so only this line is drawn again while the number runs. */
+@Composable
+private fun Files(count: Int) {
+    val shown by gliding(count.toFloat())
+    val files = shown.roundToInt()
+    Text(pluralStringResource(R.plurals.scan_files, files, files))
 }

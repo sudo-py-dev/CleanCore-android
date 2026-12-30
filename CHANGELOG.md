@@ -4,6 +4,7 @@
 
 - Repaired: CleanCore could close by itself in the list of photos or videos, when you scrolled up or after files left it.
 - A scan goes on when you leave the app or lock the phone. A notification shows how far it is, with Stop, and says how much could go at the end.
+- Progress moves smoothly: the bars, the numbers and the notification.
 
 ## 0.1.0
 

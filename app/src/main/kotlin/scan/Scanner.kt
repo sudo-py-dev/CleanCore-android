@@ -10,6 +10,9 @@ data class Progress(
     val found: List<Finding> = emptyList(),
 )
 
+/** Nobody can read the names of folders faster. */
+private const val TELL_MS = 100L
+
 data class ScanResult(
     val found: List<Finding>,
     val isWhole: Boolean,
@@ -80,8 +83,13 @@ class Scanner(
     ): Seen {
         val own = asked.roots.mapTo(HashSet()) { "$it/$OWN_FOLDER" }
         val leftOut = own + asked.leaveAlone
-        return Walk(asked.roots, { it.path in leftOut }) { files, now ->
-            tell(Progress(files, now.inside))
+        var told = 0L // why: only so the screen is not drawn again for each folder
+        return Walk(asked.roots, { it.path in leftOut }) { files, place ->
+            val time = now()
+            if (time - told !in 0 until TELL_MS) {
+                tell(Progress(files, place.inside))
+                told = time
+            }
             !isStopped()
         }.look()
     }

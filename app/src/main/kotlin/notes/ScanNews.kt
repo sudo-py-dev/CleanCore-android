@@ -9,8 +9,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 
-/** Android drops notes that change faster. */
-internal const val EACH_MS = 1_000L
+/** Small steps look smooth. Android drops notes that change more than 5 times a second. */
+internal const val EACH_MS = 500L
 
 /** What there is to say about a scan to somebody who is not in the app. */
 sealed interface ScanNews {
@@ -49,8 +49,10 @@ fun CleanupState.news(): ScanNews? {
 
 /** Tells the news until the scan and the AI are done, and gives back the last ones. */
 suspend fun StateFlow<CleanupState>.follow(tell: (ScanNews) -> Unit): ScanNews? {
+    var last: ScanNews? = null // why: the same words again are only work for the phone
     while (value.isLooking) {
-        value.news()?.let(tell)
+        value.news()?.takeIf { it != last }?.let(tell)
+        last = value.news()
         withTimeoutOrNull(EACH_MS) { first { !it.isLooking } }
     }
     return value.news()

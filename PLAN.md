@@ -168,4 +168,4 @@ Privacy: Balanced. Finished: Strict. How much: Normal. Look and motion: Special.
 | 0.0.6 | Repairs after the test on a phone | Each works on the phone |
 | 0.0.7 | Circles above photos and videos | Each works on the phone |
 | 0.1.0 | For everybody | All checks pass |
-| 0.1.1 | The photo list does not end the app any more. The scan goes on in the background, with a note | It ends while another app is open |
+| 0.1.1 | The photo list does not end the app any more. The scan goes on in the background, with a note. Progress moves smoothly | It ends while another app is open |

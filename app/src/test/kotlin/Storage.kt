@@ -3,6 +3,7 @@ package com.cleancore.app
 import com.cleancore.app.scan.Finding
 import com.cleancore.app.scan.InstallerState
 import com.cleancore.app.scan.Prints
+import com.cleancore.app.scan.Progress
 import com.cleancore.app.scan.Rules
 import com.cleancore.app.scan.ScanResult
 import com.cleancore.app.scan.ScanWishes
@@ -71,10 +72,12 @@ class Storage : TemporaryFolder() {
         isStopped: () -> Boolean = { false },
         prints: Prints = this.prints,
         rules: Rules = RULES,
+        now: () -> Long = { NOW },
+        tell: (Progress) -> Unit = {},
     ): ScanResult =
-        Scanner(Dispatchers.IO, prints, { NOW }, installer) {
+        Scanner(Dispatchers.IO, prints, now, installer) {
             ScanWishes(listOf(top), installed, leaveAlone.mapTo(HashSet()) { "$top/$it" }, 6, rules)
-        }.scan(isStopped) {}
+        }.scan(isStopped, tell)
 
     companion object {
         /** The first minute of 2026. */

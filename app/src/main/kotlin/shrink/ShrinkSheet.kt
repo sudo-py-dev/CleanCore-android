@@ -2,12 +2,10 @@ package com.cleancore.app.shrink
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.ModalBottomSheetProperties
@@ -22,6 +20,7 @@ import com.cleancore.app.R
 import com.cleancore.app.storage.BigNumber
 import com.cleancore.app.ui.MainButton
 import com.cleancore.app.ui.SideButton
+import com.cleancore.app.ui.SmoothBar
 import com.cleancore.app.ui.sizeText
 import com.cleancore.app.ui.theme.Space
 
@@ -82,7 +81,7 @@ private fun Working(state: Shrink.Working) {
         Modifier.keepScreenOn(),
         style = MaterialTheme.typography.titleLarge,
     )
-    LinearProgressIndicator({ state.percent / 100f }, Modifier.fillMaxWidth())
+    SmoothBar(state.percent / 100f)
     Text(stringResource(R.string.shrink_wait), color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 

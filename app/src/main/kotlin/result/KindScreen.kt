@@ -8,8 +8,6 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,6 +35,7 @@ import com.cleancore.app.ui.MainButton
 import com.cleancore.app.ui.Page
 import com.cleancore.app.ui.PictureOf
 import com.cleancore.app.ui.SideButton
+import com.cleancore.app.ui.SmoothBar
 import com.cleancore.app.ui.rememberFeel
 import com.cleancore.app.ui.sizeText
 import kotlinx.coroutines.launch
@@ -89,7 +88,7 @@ fun KindScreen(
                 Text(stringResource(R.string.cache_needs), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 MainButton(R.drawable.ic_accessibility_new, stringResource(R.string.cache_allow), actions.onAllow)
             } else if (cleaning != null && going == null) {
-                LinearProgressIndicator({ cleaning.done.toFloat() / cleaning.total }, Modifier.fillMaxWidth())
+                SmoothBar(cleaning.done.toFloat() / cleaning.total)
                 SideButton(R.drawable.ic_close, stringResource(R.string.stop), actions.onStop)
             } else {
                 CleanButton(kind, chosen.sumOf { it.size }, chosen.isNotEmpty(), flight) {

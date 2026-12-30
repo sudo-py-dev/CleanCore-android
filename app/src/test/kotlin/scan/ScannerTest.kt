@@ -10,10 +10,22 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import java.util.concurrent.atomic.AtomicLong
 
 /** The whole scan on real files, with the words of the plan. */
 class ScannerTest {
     @get:Rule val phone = Storage()
+
+    @Test
+    fun `folders are told slowly enough to read, and all files at the end`() =
+        runBlocking {
+            repeat(100) { phone.file("Music/$it/song.mp3") }
+            val time = AtomicLong(Storage.NOW)
+            val told = ArrayList<Progress>()
+            phone.scan(now = { time.addAndGet(10) }, tell = told::add)
+            assertTrue("${told.size} times", told.count { it.now != null } in 5..20)
+            assertEquals(100, told.last().files)
+        }
 
     @Test
     fun `temp junk is found and is safe`() =

@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -32,6 +31,7 @@ import com.cleancore.app.ui.BIG_TEXT
 import com.cleancore.app.ui.Logo
 import com.cleancore.app.ui.MainButton
 import com.cleancore.app.ui.QuietButton
+import com.cleancore.app.ui.SmoothBar
 import com.cleancore.app.ui.theme.Corner
 import com.cleancore.app.ui.theme.Size
 import com.cleancore.app.ui.theme.Space
@@ -82,7 +82,7 @@ fun UpdateCard(
                 Text(aboutOf(release, getting), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-        if (getting is Getting.Loading) LinearProgressIndicator({ getting.percent / 100f }, Modifier.fillMaxWidth())
+        if (getting is Getting.Loading) SmoothBar(getting.percent / 100f)
         Buttons(getting, actions)
     }
 }

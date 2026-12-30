@@ -113,6 +113,9 @@ object Motion {
     /** What a finger touched, and numbers. */
     fun <T> touch() = spring<T>(dampingRatio = 0.6f, stiffness = 800f)
 
+    /** How far the work is. It keeps its speed when the next step comes, and never goes back. */
+    fun <T> glide() = spring<T>(dampingRatio = 1f, stiffness = 25f)
+
     /** The planet, when the finger lets it go. */
     fun <T> planet() = spring<T>(dampingRatio = 0.55f, stiffness = 60f)
 }

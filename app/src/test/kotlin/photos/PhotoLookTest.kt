@@ -68,6 +68,13 @@ class PhotoLookTest {
         }
 
     @Test
+    fun `it tells after each photo, so the bar does not jump`() =
+        runBlocking {
+            val steps = look((1..20).associate { "$it.jpg" to one().takeIf { _ -> it != 3 } })
+            assertEquals((0..20).toList(), steps.map { it.done })
+        }
+
+    @Test
     fun `a photo that cannot be opened is never called junk`() =
         runBlocking { assertEquals(emptySet<String>(), look(mapOf("broken.jpg" to null)).last().found?.names()) }
 

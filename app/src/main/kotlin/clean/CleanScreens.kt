@@ -1,7 +1,5 @@
 package com.cleancore.app.clean
 
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,6 +25,7 @@ import com.cleancore.app.ui.Beside
 import com.cleancore.app.ui.DeleteDialog
 import com.cleancore.app.ui.MainButton
 import com.cleancore.app.ui.SideButton
+import com.cleancore.app.ui.SmoothBar
 import com.cleancore.app.ui.dayText
 import com.cleancore.app.ui.rememberFeel
 import com.cleancore.app.ui.sizeText
@@ -42,7 +41,7 @@ fun CleaningScreen(
     planet = { Planet(used?.parts.orEmpty(), Junk.found(groups), planetAbout(used), it, isWorking = true) },
     buttons = { SideButton(R.drawable.ic_close, stringResource(R.string.stop), onStop) },
 ) {
-    LinearProgressIndicator({ stage.done.toFloat() / stage.total }, Modifier.fillMaxWidth())
+    SmoothBar(stage.done.toFloat() / stage.total)
     Text(
         if (stage.isStopping) {
             stringResource(R.string.scan_stopping)
