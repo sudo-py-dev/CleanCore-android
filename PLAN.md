@@ -79,7 +79,7 @@ You open CleanCore and see your storage as a planet cut open, and "17 GB free". 
 
 From: look D1, "Planet", chosen by the user from nine drawings (`docs/design/planet.png`). Refused: tiles, a bin, a shelf (not creative enough), and anything that looks like a game for kids.
 Style: serious and calm, like a picture from a space telescope. Real light, thin lines, one orange. No cartoon outlines, no faces, no toys.
-Its own thing: **the planet with its core.** It fills half of the first screen. It is cut open, and each layer is a part of the storage in its true size: system is the core, then apps, photos and videos, other files. Tap a layer: its files. The rocks in orbit are junk: grey before the scan, orange when found. Clean: they burn up like shooting stars, and the orbit is clear. Drag: the planet turns a little.
+Its own thing: **the planet with its core.** It fills half of the first screen. It is cut open, and each layer is a part of the storage in its true size: system is the core, then apps, photos and videos, other files. Tap a layer: it lights up, and the others step back. The rocks in orbit are junk: grey before the scan, orange when found. Clean: they burn up like shooting stars, and the orbit is clear. Drag: the planet turns a little.
 On the result: the planet is small, with the total beside it, and each row has a thin bar in its true size.
 Learned from: Flighty (the one key fact in front, https://developer.apple.com/news/?id=970ncww4), Copilot Money (numbers with shape and color, https://blakecrosley.com/guides/design/copilot-money), and Files by Google (size, look, delete, and never a false big number, https://chromeunboxed.com/files-by-google-clean-purge-android).
 Icon: the planet with its core, a ring and one orange piece of junk (`docs/design/icon.svg`). In small sizes the ring is thicker.
@@ -94,7 +94,7 @@ Letters: Heebo, for English and Hebrew. Digits of one width.
 | Main, text on it | `#B5410C`, `#FFFFFF` | `#FF9259`, `#2D1000` |
 | Junk | `#D9541A` | `#FF9259` |
 | Lines | `#DDE3E9` | `#24303C` |
-| System, apps, photos, other | `#FF9A52`, `#DB5F2C`, `#9C3F28`, `#5E3431` | `#FFA562`, `#E0622D`, `#9A3D26`, `#553030` |
+| System, apps, photos, other | `#FF9A52`, `#DB5F2C`, `#9C3F28`, `#5E3431` | `#FFA562`, `#E0622D`, `#9A3D26`, `#6B3D3D` |
 | Planet, light to dark | `#8FA5B5`, `#4F6778`, `#22323F` | `#8198AA`, `#3C5364`, `#0F1A23` |
 
 ## Setup
@@ -105,6 +105,7 @@ Privacy: Balanced. Finished: Strict. How much: Normal. Look and motion: Special.
 
 - Name CleanCore. GitHub only. Public, MIT. English and Hebrew
 - Updates inside the app. Shizuku as an extra, never needed
+- The update is a small card (look C), Settings and About as drawn
 - Temp junk is gone at once, a person's own files wait 7 days
 - AI learns old papers first
 
@@ -118,6 +119,9 @@ Privacy: Balanced. Finished: Strict. How much: Normal. Look and motion: Special.
 
 ## Known limits
 
+- Android tells the size of apps only with usage access. Without it, apps and system are one layer
+- The result of a scan is gone when Android closes the app. The next scan is quick, because it remembers what it read
+- A scan runs while the app is open. It goes on in the background only as long as Android lets it
 - Without Shizuku, Android 13 and newer hide `Android/data` and `Android/obb` of other apps
 - Android does not say when a file was last opened. "Old" is when it was last changed
 - Clearing cache presses buttons in Android's settings, which differ by brand. Each brand must be tried on a real phone

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- The inner storage and memory cards. Only one file at a time is shown to another app, when the person opens it -->
+    <root-path name="storage" path="storage/" />
+</paths>

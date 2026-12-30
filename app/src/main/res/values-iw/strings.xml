@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The first screen -->
+    <string name="free_of">פנוי מתוך %1$s</string>
+    <string name="part_system">מערכת</string>
+    <string name="part_apps">אפליקציות</string>
+    <string name="part_apps_and_system">אפליקציות ומערכת</string>
+    <string name="part_photos">תמונות, סרטונים</string>
+    <string name="part_other">קבצים אחרים</string>
+    <string name="planet_about">האחסון שלך: %1$s פנויים מתוך %2$s</string>
+    <string name="find_junk">חיפוש זבל</string>
+    <string name="settings">הגדרות</string>
+    <string name="bin">סל מיחזור</string>
+    <string name="bin_empty">ריק</string>
+    <string name="bin_until">%1$s, עד %2$s</string>
+    <string name="give_access">מתן גישה</string>
+    <string name="access_needed">כדי למצוא זבל, CleanCore צריכה לראות את כל הקבצים. שום דבר לא יוצא מהטלפון.</string>
+    <!-- Scan -->
+    <string name="scanning">מחפשים זבל</string>
+    <string name="scan_found">נמצאו עד עכשיו</string>
+    <string name="scan_comparing">משווים קבצים שנראים זהים</string>
+    <string name="scan_stopping">מסיימים את מה שהתחיל</string>
+    <string name="stop">עצירה</string>
+    <!-- Result -->
+    <string name="result">תוצאה</string>
+    <string name="to_free">אפשר לפנות</string>
+    <string name="safe_to_clean">בטוח לניקוי</string>
+    <string name="you_check">לבדיקה שלך</string>
+    <string name="clean_size">ניקוי %1$s</string>
+    <string name="nothing_ticked">בחרו מה אפשר למחוק</string>
+    <string name="nothing_found">אין מה לנקות. הקבצים מסודרים.</string>
+    <string name="stopped_scan">עצרת את החיפוש, אז אולי יש עוד.</string>
+    <string name="scan_again">חיפוש מחדש</string>
+    <string name="see_result">לתוצאה: %1$s</string>
+    <string name="scan_failed">החיפוש לא הצליח. שום דבר לא נמחק.</string>
+    <string name="group_temp">קבצים זמניים</string>
+    <string name="group_installed">קובצי התקנה ישנים</string>
+    <string name="group_installers">קובצי התקנה אחרים</string>
+    <string name="group_old">קבצים ישנים וגדולים</string>
+    <string name="group_copies">אותו קובץ פעמיים</string>
+    <string name="group_left">נשאר מאפליקציות שהוסרו</string>
+    <string name="goes_now">נמחק מיד, בלי סל המיחזור</string>
+    <string name="goes_bin">עובר לסל המיחזור ל-7 ימים</string>
+    <!-- Why -->
+    <string name="why_temp">קובץ זמני</string>
+    <string name="why_broken_download">הורדה שלא הסתיימה</string>
+    <string name="why_log">יומן ישן של אפליקציה</string>
+    <string name="why_crash">דוח קריסה ישן</string>
+    <string name="why_cache">תמונות קטנות שהאפליקציה תיצור שוב</string>
+    <string name="why_computer">נשאר ממחשב</string>
+    <string name="why_empty_file">קובץ ריק</string>
+    <string name="why_empty_folder">תיקייה ריקה</string>
+    <string name="why_installed">האפליקציה הזאת כבר מותקנת</string>
+    <string name="why_installer">האפליקציה הזאת לא מותקנת</string>
+    <string name="why_broken_installer">פגום, אי אפשר להתקין אותו</string>
+    <string name="why_newer_installer">חדש יותר מהאפליקציה שיש לך</string>
+    <string name="why_big">קובץ גדול</string>
+    <string name="why_old_download">הורדה ישנה</string>
+    <string name="why_chat_media">ישן, מצ׳אט</string>
+    <string name="why_old_backup">גיבוי צ׳אט ישן. גיבוי חדש יותר נשאר</string>
+    <string name="why_unpacked">כבר נפתח לתיקייה לידו</string>
+    <string name="why_trash">בסל המיחזור של אפליקציה אחרת</string>
+    <string name="why_old_folder">תיקייה שלא השתנתה זמן רב</string>
+    <string name="why_copy">אותו קובץ נשאר ב-%1$s</string>
+    <string name="why_chat_copy">אותו קובץ נשאר ב-%1$s. הצ׳אט לא יוכל לפתוח אותו יותר</string>
+    <string name="why_app_gone">האפליקציה של התיקייה הזאת לא מותקנת</string>
+    <string name="main_folder">התיקייה הראשית</string>
+    <!-- One group -->
+    <string name="move_to_bin">העברת %1$s לסל</string>
+    <string name="delete_now">מחיקת %1$s</string>
+    <string name="select_all">בחירת הכול</string>
+    <string name="select_none">ביטול הבחירה</string>
+    <string name="show_file">הצגת %1$s</string>
+    <string name="open_file">פתיחה</string>
+    <string name="leave_alone">לא לגעת בתיקייה הזאת</string>
+    <string name="cannot_open">אין בטלפון אפליקציה שפותחת אותו.</string>
+    <string name="undo">ביטול הפעולה</string>
+    <!-- Cleaning -->
+    <string name="cleaning_now">מנקים</string>
+    <string name="cleaning_steps">%1$d מתוך %2$d</string>
+    <string name="done">סיום</string>
+    <string name="freed">התפנו</string>
+    <string name="in_bin">בסל המיחזור</string>
+    <string name="free_now">%1$s פנויים עכשיו</string>
+    <string name="more_later">עוד %1$s ב-%2$s, כשהסל יתרוקן</string>
+    <string name="empty_now">ריקון הסל</string>
+    <string name="see_rest">הצגת השאר</string>
+    <string name="nothing_went">שום דבר לא נוקה.</string>
+    <!-- Bin -->
+    <string name="bin_about">הקבצים מחכים כאן 7 ימים, ואז נמחקים.</string>
+    <string name="bin_nothing">הסל ריק. מה שתנקו יחכה כאן 7 ימים.</string>
+    <string name="restore_count">שחזור %1$s</string>
+    <string name="delete_count">מחיקת %1$s</string>
+    <string name="restore">שחזור</string>
+    <string name="delete">מחיקה</string>
+    <string name="delete_about">זה יפנה %1$s. אי אפשר לבטל את זה.</string>
+    <string name="bin_failed">לא הצלחנו לקרוא את הסל. שום דבר לא אבד.</string>
+    <string name="loading">טוענים</string>
+    <!-- Settings -->
+    <string name="appearance">מראה</string>
+    <string name="theme">ערכת נושא</string>
+    <string name="same_as_phone">כמו בטלפון</string>
+    <string name="light">בהיר</string>
+    <string name="dark">כהה</string>
+    <string name="language">שפה</string>
+    <string name="cleaning">ניקוי</string>
+    <string name="old_files">קבצים ישנים</string>
+    <string name="folders_alone">תיקיות שלא נוגעים בהן</string>
+    <string name="none">אין</string>
+    <string name="add_folder">הוספת תיקייה</string>
+    <string name="folders_alone_about">CleanCore אף פעם לא מחפשת בתיקיות האלה.</string>
+    <string name="remove_folder">הסרת %1$s מהרשימה</string>
+    <string name="cannot_add_folder">אי אפשר להוסיף את התיקייה הזאת. בחרו תיקייה באחסון של הטלפון.</string>
+    <string name="support">תמיכה</string>
+    <string name="access">גישה</string>
+    <string name="access_count">%1$d מתוך %2$d פעילות</string>
+    <string name="access_files">כל הקבצים</string>
+    <string name="access_files_about">נדרשת כדי למצוא זבל ולהעביר אותו לסל.</string>
+    <string name="access_usage">הגודל של אפליקציות</string>
+    <string name="access_usage_about">מציגה בנפרד אפליקציות ומערכת על כוכב הלכת. באנדרואיד זה נקרא גישה לשימוש.</string>
+    <string name="access_no_screen">אין בטלפון הזה את העמוד הזה. חפשו את CleanCore בהגדרות של אנדרואיד.</string>
+    <string name="send_feedback">שליחת משוב</string>
+    <string name="about">אודות</string>
+    <string name="version">גרסה %1$s</string>
+    <string name="about_app">מפנה מקום, ושומרת על מה שצריך.</string>
+    <string name="project">הפרויקט</string>
+    <string name="source_code">קוד המקור</string>
+    <string name="privacy">פרטיות</string>
+    <string name="privacy_text">הקבצים נשארים בטלפון</string>
+    <string name="license">רישיון</string>
+    <string name="made_with">נעשה בעזרת</string>
+    <string name="no_browser">אין דפדפן בטלפון הזה.</string>
+    <!-- Shared -->
+    <string name="back">חזרה</string>
+    <string name="close">סגירה</string>
+    <string name="cancel">ביטול</string>
+    <string name="bytes">%1$s B</string>
+    <string name="kilobytes">%1$s KB</string>
+    <string name="megabytes">%1$s MB</string>
+    <string name="gigabytes">%1$s GB</string>
+    <!-- After a crash -->
+    <string name="crash_title">CleanCore נסגרה מעצמה</string>
+    <string name="crash_about">הקבצים בטוחים. בדוח הזה אין שמות של קבצים. אם תשלחו אותו, אפשר יהיה לתקן.</string>
+    <string name="crash_report">דוח קריסה</string>
+    <string name="crash_no_browser">לא נמצא דפדפן. אפשר להעתיק את הדוח.</string>
+    <string name="open_again">פתיחה מחדש</string>
+    <string name="copy">העתקה</string>
+    <string name="copied">הועתק</string>
+    <string name="report_on_github">דיווח ב-GitHub</string>
+    <plurals name="scan_files">
+        <item quantity="one">נבדק קובץ אחד</item>
+        <item quantity="two">נבדקו שני קבצים</item>
+        <item quantity="other">נבדקו %,d קבצים</item>
+    </plurals>
+    <plurals name="files">
+        <item quantity="one">קובץ אחד</item>
+        <item quantity="two">שני קבצים</item>
+        <item quantity="other">%d קבצים</item>
+    </plurals>
+    <plurals name="moved">
+        <item quantity="one">פריט אחד בסל</item>
+        <item quantity="two">שני פריטים בסל</item>
+        <item quantity="other">%d פריטים בסל</item>
+    </plurals>
+    <plurals name="deleted">
+        <item quantity="one">פריט אחד נמחק</item>
+        <item quantity="two">שני פריטים נמחקו</item>
+        <item quantity="other">%d פריטים נמחקו</item>
+    </plurals>
+    <plurals name="changed_stayed">
+        <item quantity="one">פריט אחד השתנה מאז החיפוש ולכן נשאר</item>
+        <item quantity="two">שני פריטים השתנו מאז החיפוש ולכן נשארו</item>
+        <item quantity="other">%d פריטים השתנו מאז החיפוש ולכן נשארו</item>
+    </plurals>
+    <plurals name="refused_stayed">
+        <item quantity="one">אנדרואיד לא אפשרה למחוק פריט אחד</item>
+        <item quantity="two">אנדרואיד לא אפשרה למחוק שני פריטים</item>
+        <item quantity="other">אנדרואיד לא אפשרה למחוק %d פריטים</item>
+    </plurals>
+    <plurals name="delete_forever">
+        <item quantity="one">למחוק קובץ אחד לתמיד?</item>
+        <item quantity="two">למחוק שני קבצים לתמיד?</item>
+        <item quantity="other">למחוק %d קבצים לתמיד?</item>
+    </plurals>
+    <plurals name="restored">
+        <item quantity="one">קובץ אחד חזר</item>
+        <item quantity="two">שני קבצים חזרו</item>
+        <item quantity="other">%d קבצים חזרו</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">נשאר יום אחד</item>
+        <item quantity="two">נשארו יומיים</item>
+        <item quantity="other">נשארו %d ימים</item>
+    </plurals>
+    <plurals name="months_old">
+        <item quantity="one">לא השתנו חודש</item>
+        <item quantity="two">לא השתנו חודשיים</item>
+        <item quantity="other">לא השתנו %d חודשים</item>
+    </plurals>
+    <plurals name="folders">
+        <item quantity="one">תיקייה אחת</item>
+        <item quantity="two">שתי תיקיות</item>
+        <item quantity="other">%d תיקיות</item>
+    </plurals>
+</resources>

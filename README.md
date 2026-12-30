@@ -1,0 +1,64 @@
+<p align="center"><img src="docs/icon.svg" width="88" alt="CleanCore icon"></p>
+
+<h1 align="center">CleanCore for Android</h1>
+
+<p align="center"><b>Finds what can go on your phone, and keeps what you need.</b></p>
+
+<p align="center">Free, no ads, no account · Android 11 and newer · English and Hebrew</p>
+
+<p align="center">
+  <a href="https://github.com/sudo-py-dev/CleanCore-android/actions/workflows/ci.yml"><img src="https://github.com/sudo-py-dev/CleanCore-android/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/storage.png" width="240" alt="Your storage as a planet that is cut open">
+  <img src="docs/screenshots/result.png" width="240" alt="What was found: safe to clean, and for you to check">
+  <img src="docs/screenshots/group.png" width="240" alt="Old and big files in dark mode, each with its reason">
+</p>
+
+<p align="center"><sub>The real screens with made-up files, drawn by a test and not on a phone.</sub></p>
+
+**Not finished yet.** There is no download for everybody so far. What comes when is in [the plan](PLAN.md).
+
+## What it finds
+
+| Group | What | Ticked for you? | Then |
+|---|---|---|---|
+| Temp files | Broken downloads, logs, crash reports, small preview pictures, leftovers of computers, empty folders | Yes | Gone at once |
+| Old installers | Installers of apps that you have already, in this version or a newer one | Yes | Bin |
+| Other installers | Installers of apps that you do not have, or that are broken | No | Bin |
+| Old and big files | Big files, old downloads, old chat media and backups, unpacked ZIPs, the trash of other apps | No | Bin |
+| Same file twice | Every byte is the same. One always stays | No | Bin |
+| Left by removed apps | Folders of apps that are gone | No | Bin |
+
+## How it keeps your files safe
+
+- **Your own files wait 7 days in the bin.** You can bring them back. Restoring never writes over another file.
+- **Never offered:** keys and password files, the newest chat backup, and what was changed in the last day. Folders of installed apps are left alone, except for old chat media and copies, which you check yourself.
+- **It looks again right before each file.** Was it changed since the scan? Then it stays.
+- **A copy goes only while the other one is still there.**
+- **Folders to leave alone:** choose them in Settings, and CleanCore never looks in them.
+
+"Old" means not changed for 6 months. Android does not say when a file was last opened. In Settings you choose 3, 6, 12 or 24 months.
+
+## Privacy
+
+Everything happens on your phone. CleanCore has no internet permission, no ads and no tracking. After a crash you see a report without names of files, and nothing is sent until you send it.
+
+| Permission | Why |
+|---|---|
+| All files | To find junk anywhere, and to move it to the bin |
+| List of apps | To know which folders belong to an app that is still here |
+| Usage access, only when you turn it on | To show how big the apps are |
+| Start with the phone | The bin lets files go after 7 days |
+
+The bin is the folder `.CleanCore` in your storage. It stays when you remove the app, so nothing is lost. Other apps with access to all files can see it.
+
+## For developers
+
+Java 21 and the Android SDK. Run `scripts/init.sh`, then read [AGENTS.md](AGENTS.md).
+
+## License
+
+[MIT](LICENSE), and [what CleanCore is made with](NOTICE.md).

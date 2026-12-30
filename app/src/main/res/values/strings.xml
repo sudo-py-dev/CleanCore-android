@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">CleanCore</string>
+    <!-- The first screen -->
+    <string name="free_of">free of %1$s</string>
+    <string name="part_system">System</string>
+    <string name="part_apps">Apps</string>
+    <string name="part_apps_and_system">Apps and system</string>
+    <string name="part_photos">Photos, videos</string>
+    <string name="part_other">Other files</string>
+    <string name="planet_about">Your storage: %1$s free of %2$s</string>
+    <string name="find_junk">Find junk</string>
+    <string name="settings">Settings</string>
+    <string name="bin">Bin</string>
+    <string name="bin_empty">Empty</string>
+    <string name="bin_until">%1$s, until %2$s</string>
+    <string name="give_access">Give access</string>
+    <string name="access_needed">To find junk, CleanCore has to see all your files. Nothing leaves your phone.</string>
+    <!-- Scan -->
+    <string name="scanning">Looking for junk</string>
+    <string name="scan_found">found so far</string>
+    <string name="scan_comparing">Comparing files that look the same</string>
+    <string name="scan_stopping">Finishing what was started</string>
+    <string name="stop">Stop</string>
+    <!-- Result -->
+    <string name="result">Result</string>
+    <string name="to_free">to free</string>
+    <string name="safe_to_clean">Safe to clean</string>
+    <string name="you_check">You check</string>
+    <string name="clean_size">Clean %1$s</string>
+    <string name="nothing_ticked">Choose what can go</string>
+    <string name="nothing_found">Nothing to clean. Your files are in order.</string>
+    <string name="stopped_scan">You stopped the scan, so there may be more.</string>
+    <string name="scan_again">Scan again</string>
+    <string name="see_result">See result: %1$s</string>
+    <string name="scan_failed">The scan did not work. Nothing was deleted.</string>
+    <string name="group_temp">Temp files</string>
+    <string name="group_installed">Old installers</string>
+    <string name="group_installers">Other installers</string>
+    <string name="group_old">Old and big files</string>
+    <string name="group_copies">Same file twice</string>
+    <string name="group_left">Left by removed apps</string>
+    <string name="goes_now">Gone at once, without the bin</string>
+    <string name="goes_bin">Goes to the bin for 7 days</string>
+    <!-- Why -->
+    <string name="why_temp">Temporary file</string>
+    <string name="why_broken_download">Download that never finished</string>
+    <string name="why_log">Old log of an app</string>
+    <string name="why_crash">Old crash report</string>
+    <string name="why_cache">Small pictures an app can make again</string>
+    <string name="why_computer">Left by a computer</string>
+    <string name="why_empty_file">Empty file</string>
+    <string name="why_empty_folder">Empty folder</string>
+    <string name="why_installed">This app is installed already</string>
+    <string name="why_installer">This app is not installed</string>
+    <string name="why_broken_installer">Broken, it cannot be installed</string>
+    <string name="why_newer_installer">Newer than the app you have</string>
+    <string name="why_big">Big file</string>
+    <string name="why_old_download">Old download</string>
+    <string name="why_chat_media">Old, from a chat</string>
+    <string name="why_old_backup">Old chat backup. A newer one stays</string>
+    <string name="why_unpacked">Already unpacked beside it</string>
+    <string name="why_trash">In the trash of another app</string>
+    <string name="why_old_folder">Folder nobody changed for long</string>
+    <string name="why_copy">The same file stays in %1$s</string>
+    <string name="why_chat_copy">The same file stays in %1$s. The chat does not open it any more</string>
+    <string name="why_app_gone">The app of this folder is not installed</string>
+    <string name="main_folder">the main folder</string>
+    <!-- One group -->
+    <string name="move_to_bin">Move %1$s to bin</string>
+    <string name="delete_now">Delete %1$s</string>
+    <string name="select_all">Select all</string>
+    <string name="select_none">Select none</string>
+    <string name="show_file">Show %1$s</string>
+    <string name="open_file">Open</string>
+    <string name="leave_alone">Leave this folder alone</string>
+    <string name="cannot_open">No app on this phone can open it.</string>
+    <string name="undo">Undo</string>
+    <!-- Cleaning -->
+    <string name="cleaning_now">Cleaning</string>
+    <string name="cleaning_steps">%1$d of %2$d</string>
+    <string name="done">Done</string>
+    <string name="freed">freed</string>
+    <string name="in_bin">in the bin</string>
+    <string name="free_now">%1$s free now</string>
+    <string name="more_later">%1$s more on %2$s, when the bin is emptied</string>
+    <string name="empty_now">Empty bin now</string>
+    <string name="see_rest">See the rest</string>
+    <string name="nothing_went">Nothing was cleaned.</string>
+    <!-- Bin -->
+    <string name="bin_about">Files wait here for 7 days. Then they are gone.</string>
+    <string name="bin_nothing">The bin is empty. What you clean waits here for 7 days.</string>
+    <string name="restore_count">Restore %1$s</string>
+    <string name="delete_count">Delete %1$s</string>
+    <string name="restore">Restore</string>
+    <string name="delete">Delete</string>
+    <string name="delete_about">This frees %1$s. It cannot be undone.</string>
+    <string name="bin_failed">The bin could not be read. Nothing was lost.</string>
+    <string name="loading">Loading</string>
+    <!-- Settings -->
+    <string name="appearance">Appearance</string>
+    <string name="theme">Theme</string>
+    <string name="same_as_phone">Same as phone</string>
+    <string name="light">Light</string>
+    <string name="dark">Dark</string>
+    <string name="language">Language</string>
+    <string name="cleaning">Cleaning</string>
+    <string name="old_files">Old files</string>
+    <string name="folders_alone">Folders to leave alone</string>
+    <string name="none">None</string>
+    <string name="add_folder">Add a folder</string>
+    <string name="folders_alone_about">CleanCore never looks in these folders.</string>
+    <string name="remove_folder">Remove %1$s from the list</string>
+    <string name="cannot_add_folder">This folder cannot be added. Choose one in the storage of the phone.</string>
+    <string name="support">Support</string>
+    <string name="access">Access</string>
+    <string name="access_count">%1$d of %2$d on</string>
+    <string name="access_files">All files</string>
+    <string name="access_files_about">Needed to find junk and to move it to the bin.</string>
+    <string name="access_usage">Size of apps</string>
+    <string name="access_usage_about">Shows apps and system apart on the planet. Android calls it usage access.</string>
+    <string name="access_no_screen">This phone does not have that page. Look for CleanCore in the settings of Android.</string>
+    <string name="send_feedback">Send feedback</string>
+    <string name="about">About</string>
+    <string name="version">Version %1$s</string>
+    <string name="about_app">Frees space, and keeps what you need.</string>
+    <string name="project">Project</string>
+    <string name="source_code">Source code</string>
+    <string name="privacy">Privacy</string>
+    <string name="privacy_text">Your files stay on your phone</string>
+    <string name="license">License</string>
+    <string name="made_with">Made with</string>
+    <string name="no_browser">No browser on this phone.</string>
+    <!-- Shared -->
+    <string name="back">Back</string>
+    <string name="close">Close</string>
+    <string name="cancel">Cancel</string>
+    <string name="bytes">%1$s B</string>
+    <string name="kilobytes">%1$s KB</string>
+    <string name="megabytes">%1$s MB</string>
+    <string name="gigabytes">%1$s GB</string>
+    <!-- After a crash -->
+    <string name="crash_title">CleanCore closed by itself</string>
+    <string name="crash_about">Your files are safe. This report has no names of files. Send it, and it can be repaired.</string>
+    <string name="crash_report">Crash report</string>
+    <string name="crash_no_browser">No browser found. Copy the report instead.</string>
+    <string name="open_again">Open again</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Copied</string>
+    <string name="report_on_github">Report on GitHub</string>
+    <plurals name="scan_files">
+        <item quantity="one">Looked at %,d file</item>
+        <item quantity="other">Looked at %,d files</item>
+    </plurals>
+    <plurals name="files">
+        <item quantity="one">%d file</item>
+        <item quantity="other">%d files</item>
+    </plurals>
+    <plurals name="moved">
+        <item quantity="one">%d thing is in the bin</item>
+        <item quantity="other">%d things are in the bin</item>
+    </plurals>
+    <plurals name="deleted">
+        <item quantity="one">%d thing is gone</item>
+        <item quantity="other">%d things are gone</item>
+    </plurals>
+    <plurals name="changed_stayed">
+        <item quantity="one">%d thing changed since the scan, so it stayed</item>
+        <item quantity="other">%d things changed since the scan, so they stayed</item>
+    </plurals>
+    <plurals name="refused_stayed">
+        <item quantity="one">Android did not let %d thing go</item>
+        <item quantity="other">Android did not let %d things go</item>
+    </plurals>
+    <plurals name="delete_forever">
+        <item quantity="one">Delete %d file for good?</item>
+        <item quantity="other">Delete %d files for good?</item>
+    </plurals>
+    <plurals name="restored">
+        <item quantity="one">%d file is back</item>
+        <item quantity="other">%d files are back</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">%d day left</item>
+        <item quantity="other">%d days left</item>
+    </plurals>
+    <plurals name="months_old">
+        <item quantity="one">Not changed for %d month</item>
+        <item quantity="other">Not changed for %d months</item>
+    </plurals>
+    <plurals name="folders">
+        <item quantity="one">%d folder</item>
+        <item quantity="other">%d folders</item>
+    </plurals>
+</resources>
