@@ -6,7 +6,7 @@ One sentence: it finds everything on a phone that can go, and frees that space w
 
 ## One use, from start to end
 
-You open CleanCore and see your storage as tiles, and "17 GB free". You press **Find junk**. Junk comes loose from its tile while it is found. The result says "14.2 GB to free": 5.2 GB is safe and ticked, 9.0 GB is for you to check. You open **Photos, found by AI**, tick three and press **Move 3 to bin**. You go back and press **Clean 5.2 GB**. The loose tiles fall away, the free tile grows, and it says how much is free now and how much more comes when the bin is emptied.
+You open CleanCore and see your storage as a planet cut open, and "17 GB free". You press **Find junk**. The rocks in its orbit turn orange while junk is found. The result says "14.2 GB to free": 5.2 GB is safe and ticked, 9.0 GB is for you to check. You open **Photos, found by AI**, tick three and press **Move 3 to bin**. You go back and press **Clean 5.2 GB**. The rocks burn up, the orbit is clear, and it says how much is free now and how much more comes when the bin is emptied.
 
 ## What it finds
 
@@ -58,8 +58,8 @@ You open CleanCore and see your storage as tiles, and "17 GB free". You press **
 
 | Screen | What is on it | Main button |
 |---|---|---|
-| Storage | The tiles, free space, bin, weekly scan | Find junk |
-| Scan | Loose tiles, how much, what it looks at now | Stop |
+| Storage | The planet, free space, bin, weekly scan | Find junk |
+| Scan | The orange rocks, how much, what it looks at now | Stop |
 | Result | Safe, and You check | Clean 5.2 GB |
 | One group | Files or photos with size, age and why. Preview | Move to bin |
 | Unused apps | Last opened, size, archive or remove | Remove |
@@ -77,8 +77,25 @@ You open CleanCore and see your storage as tiles, and "17 GB free". You press **
 
 ## Look
 
-From: the logo of CleanCore for the PC, and the user's usual style (cobalt blue, light background, white rounded cards). Chosen from pictures in the next step.
-Its own thing: **the loose tiles.** The storage fills half of the screen, each tile as big as its part. Junk comes loose while it is found. Tap a tile: its files. Clean: the loose ones fall away, and the free tile grows.
+From: look D1, "Planet", chosen by the user from nine drawings (`docs/design/planet.png`). Refused: tiles, a bin, a shelf (not creative enough), and anything that looks like a game for kids.
+Style: serious and calm, like a picture from a space telescope. Real light, thin lines, one orange. No cartoon outlines, no faces, no toys.
+Its own thing: **the planet with its core.** It fills half of the first screen. It is cut open, and each layer is a part of the storage in its true size: system is the core, then apps, photos and videos, other files. Tap a layer: its files. The rocks in orbit are junk: grey before the scan, orange when found. Clean: they burn up like shooting stars, and the orbit is clear. Drag: the planet turns a little.
+On the result: the planet is small, with the total beside it, and each row has a thin bar in its true size.
+Learned from: Flighty (the one key fact in front, https://developer.apple.com/news/?id=970ncww4), Copilot Money (numbers with shape and color, https://blakecrosley.com/guides/design/copilot-money), and Files by Google (size, look, delete, and never a false big number, https://chromeunboxed.com/files-by-google-clean-purge-android).
+Icon: the planet with its core, a ring and one orange piece of junk (`docs/design/icon.svg`). In small sizes the ring is thicker.
+Letters: Heebo, for English and Hebrew. Digits of one width.
+
+| Color | Light | Dark |
+|---|---|---|
+| Background | `#EEF1F4` | `#080D13` |
+| Card | `#FFFFFF` | `#121A23` |
+| Text | `#10171F` | `#EAEFF4` |
+| Second text | `#56626F` | `#94A2B1` |
+| Main, text on it | `#B5410C`, `#FFFFFF` | `#FF9259`, `#2D1000` |
+| Junk | `#D9541A` | `#FF9259` |
+| Lines | `#DDE3E9` | `#24303C` |
+| System, apps, photos, other | `#FF9A52`, `#DB5F2C`, `#9C3F28`, `#5E3431` | `#FFA562`, `#E0622D`, `#9A3D26`, `#553030` |
+| Planet, light to dark | `#8FA5B5`, `#4F6778`, `#22323F` | `#8198AA`, `#3C5364`, `#0F1A23` |
 
 ## Setup
 
@@ -111,7 +128,7 @@ Privacy: Balanced. Finished: Strict. How much: Normal. Look and motion: Special.
 
 | Version | What | Done when |
 |---|---|---|
-| 0.0.1 | Tiles, the scan for temp files, installers, copies, leftovers, old and big, and the bin | It cleans a real phone, and nothing needed is gone |
+| 0.0.1 | The planet, the scan for temp files, installers, copies, leftovers, old and big, and the bin | It cleans a real phone, and nothing needed is gone |
 | 0.0.2 | App cache through Accessibility, and Shizuku | It works on the user's phone |
 | 0.0.3 | Photos found by AI, and similar photos | Mistakes are measured |
 | 0.0.4 | Unused apps, smaller videos, weekly scan | Each works on the phone |
