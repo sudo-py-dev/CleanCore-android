@@ -19,7 +19,18 @@
 
 <p align="center"><sub>The real screens with made-up files, drawn by a test and not on a phone.</sub></p>
 
-**Not finished yet.** There is no download for everybody so far. What comes when is in [the plan](PLAN.md).
+<p align="center"><a href="https://github.com/sudo-py-dev/CleanCore-android/releases/latest/download/CleanCore.apk"><b>Download CleanCore.apk</b></a> · <a href="https://sudopydev.vercel.app/tool/cleancore">Website</a></p>
+
+Open the file on your phone. Android asks once if your browser may install apps: allow it, and press Install. New versions come inside the app.
+
+<details>
+<summary>Check that the file is real</summary>
+
+Run `apksigner verify --print-certs CleanCore.apk`. The SHA-256 of the certificate is always:
+
+`4293a4b1cf791935d4bbf0c0aa535b3f9a3118707795d4c94d852b9e3af6cc47`
+
+</details>
 
 ## What it finds
 
