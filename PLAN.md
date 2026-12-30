@@ -90,7 +90,7 @@ Every find has one type, which the person sees, and one reason, which sorts it i
 | Bin | Moved files and where they were | 7 days | No |
 | Memory of the scan | Names, sizes, fingerprints and what the AI said | The app is removed | No, and never in a backup |
 | Folders to leave alone, settings | What you chose | The app is removed | Only in Android's own backup |
-| Rules and models | Newer ones from GitHub | The next ones | It asks GitHub, and sends nothing about you |
+| Rules | Newer ones from GitHub. A new model comes with an update of the app | The next ones | It asks GitHub, and sends nothing about you |
 
 ## Look
 
@@ -133,7 +133,7 @@ Privacy: Balanced. Finished: Strict. How much: Normal. Look and motion: Special.
 - Id `com.cleancore.app`. Repository `CleanCore-android`, because `CleanCore` is the PC app
 - Android 11 and newer: older ones give access to files in another way, which would double the most dangerous code
 - The junk model, bin and copy search start from WAKit. No code or lists from SD Maid, because its GPL license would then count for CleanCore too
-- Old papers: read the words on the phone, and a small model decides. Which one is measured before it goes in
+- Old papers: a small model looks at the photo. It does not read the words: that needs a big library for each language, and the photo alone was good enough when it was measured
 - **Ways looked at:** a general language model on the phone (big download, slow, invents reasons); only fixed rules (misses photos); **fixed rules for files and a small model for pictures (chosen)**
 
 ## Known limits
@@ -146,6 +146,7 @@ Privacy: Balanced. Finished: Strict. How much: Normal. Look and motion: Special.
 - Clearing cache presses buttons in Android's settings, which differ by brand. Each brand must be tried on a real phone
 - When two apps in a row did not let their cache go, CleanCore does not open the others. It says which are left
 - A smaller video has no HDR and no more than Full HD. Where it was filmed may be lost
+- The AI for papers finds about half of the receipts. More would mean more mistakes
 - The AI guesses, and will be wrong sometimes. In WAKit about 1 of 100 ordinary photos was listed by mistake
 - The bin is a normal folder: other apps with access to all files can see it
 

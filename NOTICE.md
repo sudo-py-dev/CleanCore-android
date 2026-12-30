@@ -18,3 +18,7 @@ CleanCore itself is under the [MIT license](LICENSE). Some of its code comes fro
 `junk.tflite` comes from WAKit. It is `weights_mobilenet_v3_small_224_1.0_float_no_top_v2.h5` of Keras, taught to say "card", "screenshot" or "a photo to keep". How it was taught, with which photos, and how often it is wrong is in [WAKit's training folder](https://github.com/sudo-py-dev/WAKit/tree/main/training). Its SHA-256:
 
 `2e12d16b5875280ac5e50f1277008dc2fe409caed61dab3e222fa56b08bfb2a5`
+
+`papers.tflite` was taught for CleanCore, from the same start, to know photos of papers. How, with which photos, and how often it is wrong is in [training/papers](training/papers). The photos are from [Open Images](https://storage.googleapis.com/openimages/web/index.html), and none of them is in the app or in this repository. Its SHA-256:
+
+`3fc0a6e2e3cb9ce851e3d003e5dc2244ae214de4b19509a1d2a2f9ad04030393`

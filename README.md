@@ -32,8 +32,9 @@ You see it sorted by type: videos, photos, audio, documents, apps, unused apps, 
 | Other installers | Of apps that you do not have, or broken ones | No | Bin |
 | Big or old | Big files, old downloads, old chat media and backups, unpacked ZIPs, the trash of other apps | No | Bin |
 | Same file twice | Every byte is the same. One always stays | No | Bin |
+| Known junk folders | Folders where phones and apps leave files that nobody opens | No | Bin |
 | Left by removed apps | Folders of apps that are gone | No | Bin |
-| Photos, found by the AI | Memes, ads and greetings, old screenshots, blurry photos, and nearly the same photo taken at one moment | No | Bin |
+| Photos, found by the AI | Memes, ads and greetings, old screenshots, old papers such as receipts and notes, blurry photos, and nearly the same photo taken at one moment | No | Bin |
 | App cache | Apps with more than 20 MB of it. Your data in the app stays | Yes, when the switch for it is on | Gone at once |
 | Unused apps | Not opened for months. Android 15 and newer can also keep the data | No | Android asks |
 
@@ -53,11 +54,14 @@ Open a big video and press **Make smaller**. It says first how much that would s
 
 ## The AI
 
-A small model looks at photos older than a month, on your phone and only there. It can be wrong: on ordinary photos that it was not taught with, about 1 of 100 was called junk. So it only suggests, and never ticks anything. Each photo is looked at once.
+Two small models look at photos older than a month, on your phone and only there. They can be wrong, so they only suggest, and never tick anything. Each photo is looked at once. On photos that they were not taught with:
+
+- **Memes and screenshots:** about 1 of 100 ordinary photos was called junk.
+- **Old papers:** 1 of 3,600 ordinary photos was called a paper. It finds 42 of 54 documents, but only 16 of 32 receipts and tickets, because it speaks only when it is quite sure. 1 of 39 passports, identity cards and diplomas was called a paper too, so look before you choose. [How it was taught](training/papers).
 
 ## Privacy
 
-Everything happens on your phone. CleanCore has no internet permission, no ads and no tracking. After a crash you see a report without names of files, and nothing is sent until you send it.
+Everything happens on your phone. No file, no photo and no name of a file leaves it. There are no ads and no tracking. CleanCore asks only GitHub, and only for two things: once a day if there is a new version, and once a week for new junk rules. It sends nothing about you, and in Settings you can turn it off. After a crash you see a report without names of files, and nothing is sent until you send it.
 
 | Permission | Why |
 |---|---|
@@ -66,6 +70,8 @@ Everything happens on your phone. CleanCore has no internet permission, no ads a
 | Usage access, only when you turn it on | To show how big the apps and their caches are, and which you do not open |
 | Accessibility, only when you turn it on | To press “Clear cache” in Android's settings. It sees only those pages, and works only while you clean |
 | Notes, only when you turn it on | Once a week it says how much could go. It deletes nothing |
+| Internet | To ask GitHub for a new version and new junk rules, and to download an update |
+| Install its own updates | Only when you press Update. Android asks you, and takes only a file with the same key |
 | Ask to remove apps | For unused apps that you choose. Android asks you each time |
 | [Shizuku](https://shizuku.rikka.app), an extra | Clears the cache without opening pages, and finds hidden folders of removed apps |
 | Start with the phone | The bin lets files go after 7 days, and the weekly look goes on |

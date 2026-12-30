@@ -34,6 +34,8 @@ class MainActivityTest {
         object : ExternalResource() {
             override fun before() {
                 val app = RuntimeEnvironment.getApplication()
+                // Android gives it to each app by itself. Robolectric does not
+                shadowOf(app).grantPermissions("${app.packageName}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION")
                 val folder = ShadowEnvironment.addExternalDir("main")
                 folder.resolve("Music").mkdirs()
                 folder.resolve("Music/old.tmp").run {

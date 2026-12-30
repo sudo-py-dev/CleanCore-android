@@ -22,7 +22,7 @@ import java.io.IOException
 private const val AT_A_TIME = 8
 
 /** The number goes up with a new model, so each photo is looked at again. */
-private const val KEY = "look1"
+private const val KEY = "look2"
 private const val FINE = "-"
 
 private const val LISTED_EACH = 64

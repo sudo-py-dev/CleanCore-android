@@ -26,6 +26,10 @@ data class Look(
 private const val JUNK = "junk.tflite"
 private val ANSWERS = listOf(Why.CARD, Why.SCREENSHOT)
 
+/** Taught for CleanCore, see `training/papers`. It gives one number: how sure it is that this is a paper. */
+private const val PAPERS = "papers.tflite"
+private const val PAPER_SURE = 0.9f
+
 /** So sure that about 1 of 100 ordinary photos is called junk. Lower finds more, and is wrong more often. */
 private const val SURE = 0.7f
 private const val BLURRY = 8f
@@ -37,17 +41,28 @@ class PhoneEye(
     assets: AssetManager,
 ) : Eye {
     private val junk = Model(assets, JUNK, ANSWERS.size + 1)
+    private val papers = Model(assets, PAPERS, 1)
 
     /** One question at a time: the buffers belong to the models, and two at once fill them twice. */
     @Synchronized
     override fun look(photo: Bitmap): Look {
         val dots = photo.dots()
         val sharpness = sharpness(dots)
-        val why = junkOf(junk.ask(dots)) ?: Why.BLURRY.takeIf { sharpness < BLURRY }
-        return Look(why, sharpness, shape(dots))
+        return Look(whyOf(dots, sharpness), sharpness, shape(dots))
     }
 
-    override fun close() = junk.close()
+    private fun whyOf(
+        dots: IntArray,
+        sharpness: Float,
+    ): Why? =
+        junkOf(junk.ask(dots))
+            ?: Why.PAPER.takeIf { papers.ask(dots).single() > PAPER_SURE }
+            ?: Why.BLURRY.takeIf { sharpness < BLURRY }
+
+    override fun close() {
+        junk.close()
+        papers.close()
+    }
 }
 
 /** What the shares say. The last one is "a photo to keep". */

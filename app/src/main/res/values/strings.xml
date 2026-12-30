@@ -86,6 +86,8 @@
     <string name="why_unpacked_about">What was in them is in a folder beside them</string>
     <string name="why_trash">In the trash of other apps</string>
     <string name="why_trash_about">You deleted them there already</string>
+    <string name="why_known">Known junk folders</string>
+    <string name="why_known_about">Phones and apps leave files here that nobody opens</string>
     <string name="why_old_folder">Folders not changed for long</string>
     <string name="why_old_folder_about">Look inside before they go</string>
     <string name="why_copy">Same file twice</string>
@@ -124,6 +126,27 @@
     <string name="weekly_about">Looks while the phone is charging, and says how much could go. It deletes nothing.</string>
     <string name="weekly_note">%1$s could go</string>
     <string name="weekly_note_about">Nothing was deleted. Open CleanCore and choose.</string>
+    <!-- Updates -->
+    <string name="updates">Updates</string>
+    <string name="update_title">CleanCore %1$s is ready</string>
+    <string name="update_no_news">Small repairs.</string>
+    <string name="later">Later</string>
+    <string name="ignore">Ignore</string>
+    <string name="update_now">Update</string>
+    <string name="update_allow">Android asks once if CleanCore may install its updates. Turn the switch on, then come back.</string>
+    <string name="update_switch">Open the switch</string>
+    <string name="update_loading">Downloading, %1$d%%</string>
+    <string name="update_asking">Android asks you now if it may update CleanCore.</string>
+    <string name="update_again">Show again</string>
+    <string name="update_did_not_work">The update did not work. Check the internet and the free space, then try again.</string>
+    <string name="update_browser">Browser</string>
+    <string name="try_again">Try again</string>
+    <string name="update_by_itself">Check by itself</string>
+    <string name="update_by_itself_about">Asks only GitHub: for a new version once a day, for new junk rules once a week. It sends nothing about you.</string>
+    <string name="update_look">Check for updates</string>
+    <string name="update_looking">Checking</string>
+    <string name="update_newest">You have the newest version.</string>
+    <string name="update_failed">No answer. Check the internet, then try again.</string>
     <!-- The cache of apps, and apps that nobody opens -->
     <string name="kind_cache">App cache</string>
     <string name="kind_unused">Unused apps</string>

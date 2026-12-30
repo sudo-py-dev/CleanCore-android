@@ -23,6 +23,7 @@ class ScanWishes(
     val installed: Set<String>,
     val leaveAlone: Set<String>,
     val months: Int,
+    val rules: Rules,
 )
 
 /** One scan for all kinds of junk: it looks through the storage once, and then each finder takes what it knows. */
@@ -44,7 +45,7 @@ class Scanner(
             val asked = wishes()
             val seen = walk(asked, isStopped, tell)
             val guard = Guard(seen, time)
-            val owners = Owners(asked.installed)
+            val owners = Owners(asked.installed, asked.rules.folders)
             val age = Age(time, asked.months)
             // Whole folders first. After them, a folder that holds a finding is not offered whole
             val finders =
@@ -54,6 +55,7 @@ class Scanner(
                     TempFinder(owners, time),
                     InstallerFinder(owners, readInstaller),
                     CopyFinder(owners, prints, io),
+                    KnownFinder(asked.rules, owners, time),
                     OldFinder(owners, age),
                 ) + more(asked, age)
             prints.load()

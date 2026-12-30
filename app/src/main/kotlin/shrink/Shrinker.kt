@@ -1,5 +1,6 @@
 package com.cleancore.app.shrink
 
+import android.os.StatFs
 import com.cleancore.app.bin.Bin
 import com.cleancore.app.bin.Mover
 import com.cleancore.app.scan.FileSeen
@@ -64,7 +65,7 @@ class Shrinker(
     private val bin: Bin,
     private val maker: VideoMaker,
     private val read: (path: String) -> Video? = ::readVideo,
-    private val freeIn: (root: String) -> Long = { File(it).usableSpace },
+    private val freeIn: (root: String) -> Long = { StatFs(it).availableBytes },
     private val onDone: (old: Place, new: Place) -> Unit = { _, _ -> },
     private val onError: (Throwable) -> Unit = {},
 ) {

@@ -48,6 +48,7 @@ enum class Why(
     OLD_BACKUP(R.string.why_old_backup, R.string.why_old_backup_about),
     UNPACKED(R.string.why_unpacked, R.string.why_unpacked_about),
     TRASH(R.string.why_trash, R.string.why_trash_about),
+    KNOWN(R.string.why_known, R.string.why_known_about),
     OLD_FOLDER(R.string.why_old_folder, R.string.why_old_folder_about),
     COPY(R.string.why_copy, R.string.why_copy_about),
     CHAT_COPY(R.string.why_chat_copy, R.string.why_chat_copy_about),

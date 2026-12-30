@@ -46,12 +46,18 @@ import com.cleancore.app.shrink.Shrinker
 import com.cleancore.app.storage.Phone
 import com.cleancore.app.storage.SpaceKeeper
 import com.cleancore.app.ui.Thumbs
+import com.cleancore.app.update.LATEST
+import com.cleancore.app.update.RuleBook
+import com.cleancore.app.update.UpdateInstaller
+import com.cleancore.app.update.Updates
+import com.cleancore.app.update.askGitHub
 import com.cleancore.app.weekly.WeeklyJob
 import com.cleancore.app.weekly.WeeklyScan
 import com.cleancore.app.weekly.noteJunk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 private val Application.settingsFile by preferencesDataStore("settings")
 
@@ -92,11 +98,22 @@ class CleanCoreApp : Application() {
         }
     }
 
+    val updates by lazy {
+        Updates(getSharedPreferences("updates", MODE_PRIVATE), BuildConfig.VERSION_NAME, background) {
+            withContext(io) { askGitHub(LATEST) }
+        }
+    }
+    val updateInstaller by lazy { UpdateInstaller(this, background) }
+    private val ruleBook by lazy {
+        val inside = { assets.open("rules.json").use { it.reader().readText() } }
+        RuleBook(inside, noBackupFilesDir.resolve("rules.json"), System::currentTimeMillis)
+    }
+
     private val scanner by lazy {
         val prints = Prints(noBackupFilesDir.resolve("prints"))
         Scanner(io, prints, System::currentTimeMillis, phone::installer, ::appFinders) {
             val chosen = settings.state.value
-            ScanWishes(phone.roots(), phone.installed(), chosen.leaveAlone, chosen.oldMonths)
+            ScanWishes(phone.roots(), phone.installed(), chosen.leaveAlone, chosen.oldMonths, ruleBook.rules())
         }
     }
 
@@ -121,6 +138,11 @@ class CleanCoreApp : Application() {
         CrashActivity.watch(this)
         BinJob.plan(this)
         WeeklyJob.plan(this, settings.state.value.weekly)
+    }
+
+    /** With the same switch as the updates. A scan never waits for it. */
+    fun renewRules() {
+        if (updates.state.value.isOn) background.launch(io) { ruleBook.renewIfDue() }
     }
 
     fun setWeekly(isOn: Boolean) {

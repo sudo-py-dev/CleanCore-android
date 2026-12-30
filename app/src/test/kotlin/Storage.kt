@@ -3,6 +3,7 @@ package com.cleancore.app
 import com.cleancore.app.scan.Finding
 import com.cleancore.app.scan.InstallerState
 import com.cleancore.app.scan.Prints
+import com.cleancore.app.scan.Rules
 import com.cleancore.app.scan.ScanResult
 import com.cleancore.app.scan.ScanWishes
 import com.cleancore.app.scan.Scanner
@@ -69,14 +70,17 @@ class Storage : TemporaryFolder() {
         installer: (String) -> InstallerState = { InstallerState.NOT_INSTALLED },
         isStopped: () -> Boolean = { false },
         prints: Prints = this.prints,
+        rules: Rules = RULES,
     ): ScanResult =
         Scanner(Dispatchers.IO, prints, { NOW }, installer) {
-            ScanWishes(listOf(top), installed, leaveAlone.mapTo(HashSet()) { "$top/$it" }, 6)
+            ScanWishes(listOf(top), installed, leaveAlone.mapTo(HashSet()) { "$top/$it" }, 6, rules)
         }.scan(isStopped) {}
 
     companion object {
         /** The first minute of 2026. */
         const val NOW = 1_767_225_600_000
+
+        val RULES = Rules(mapOf("Xender" to listOf("cn.xender"), "WhatsApp" to listOf("com.whatsapp")))
 
         /** A phone has many apps. With fewer the scan does not believe the list. */
         val APPS = (1..30).mapTo(HashSet()) { "com.phone.app$it" } + "com.whatsapp"

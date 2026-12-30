@@ -29,6 +29,7 @@ app/src/main/kotlin/
   apps/                     size, cache and last use of apps, and Remover, which lets Android ask
   photos/                   PhotoLook goes through the photos after the scan. Eye asks the models, Similar finds one moment
   shrink/                   Shrinker makes a video smaller: read, make, check, then change places. Media3Maker does the work
+  update/                   Updates asks GitHub, UpdateInstaller gives the file to Android, UpdateCard shows it. RuleBook brings new rules
   weekly/                   the look once a week, and its note
   shizuku/                  Helper runs in a process that Shizuku starts. Everything works without it
   storage/                  the first screen (Used: the parts of the storage)
@@ -38,6 +39,8 @@ app/src/main/kotlin/
   ui/                       parts used by two screens or more, and theme/
 ```
 
+`training/papers` is how the model for old papers was taught and measured.
+
 ## Rules
 
 - Finders only read. Only `Cleaner` and `Bin` change files.
@@ -45,6 +48,7 @@ app/src/main/kotlin/
 - Only temp files go without the bin. A rule there must be sure that no person made the file.
 - Every finding goes through `Guard`. What it protects is never offered, whoever found it.
 - In Android's settings press only what `Words` names, and never "Clear all data". A new brand gets a test in `StepsTest`.
+- `app/src/main/assets/rules.json` is in the app, and every app reads it from `main` once a week: what is pushed there counts at once. `Rules` leaves out a rule that names a folder of every phone. `RuleBookTest` has to pass first.
 - What the AI says is never ticked. A new model gets a new `KEY` in `PhotoLook`, its measured mistakes in the README, and its SHA-256 in `NOTICE.md`.
 - `Cleaner` looks at each file again right before it goes.
 - No code or lists from SD Maid: its license is GPL, and ours is MIT.

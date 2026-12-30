@@ -13,6 +13,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.core.net.toUri
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cleancore.app.access.AccessActions
 import com.cleancore.app.access.askForCache
 import com.cleancore.app.access.askForFiles
@@ -23,7 +24,11 @@ import com.cleancore.app.access.tryToOpen
 import com.cleancore.app.settings.AboutScreen
 import com.cleancore.app.settings.FoldersScreen
 import com.cleancore.app.settings.Settings
+import com.cleancore.app.settings.SettingsActions
+import com.cleancore.app.settings.SettingsScreen
 import com.cleancore.app.settings.aloneFolders
+import com.cleancore.app.settings.chooseLanguage
+import com.cleancore.app.settings.chosenLanguage
 import com.cleancore.app.settings.pathOf
 import com.cleancore.app.weekly.canNote
 
@@ -103,4 +108,29 @@ fun weeklySwitch(
             else -> openNotes()
         }
     }
+}
+
+@Composable
+fun Connected.TheSettings() {
+    val updates by app.updates.state.collectAsStateWithLifecycle()
+    val onWeekly = weeklySwitch(activity, app::setWeekly)
+    SettingsScreen(
+        settings.copy(weekly = settings.weekly && activity.canNote()),
+        chosenLanguage(activity, settings),
+        access,
+        updates,
+        SettingsActions(
+            onAppearance = { app.settings.setAppearance(it) },
+            onLanguage = { chooseLanguage(activity, app.settings, it) },
+            onMonths = { app.settings.setOldMonths(it) },
+            onWeekly = onWeekly,
+            onTurnUpdates = app.updates::turn,
+            onLookForUpdate = app.updates::look,
+            onShowUpdate = app.updates::show,
+            onFolders = { stack.open(Screen.FOLDERS) },
+            onAccess = { stack.open(Screen.ACCESS) },
+            onAbout = { stack.open(Screen.ABOUT) },
+            onBack = stack::back,
+        ),
+    )
 }

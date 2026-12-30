@@ -23,26 +23,21 @@ import com.cleancore.app.scan.Kind
 import com.cleancore.app.scan.isApp
 import com.cleancore.app.scan.isIn
 import com.cleancore.app.settings.Settings
-import com.cleancore.app.settings.SettingsActions
-import com.cleancore.app.settings.SettingsScreen
-import com.cleancore.app.settings.chooseLanguage
-import com.cleancore.app.settings.chosenLanguage
 import com.cleancore.app.shrink.ShrinkSheet
 import com.cleancore.app.storage.BinSum
 import com.cleancore.app.storage.StorageActions
 import com.cleancore.app.storage.StorageScreen
 import com.cleancore.app.storage.StorageState
 import com.cleancore.app.ui.PictureOf
-import com.cleancore.app.weekly.canNote
 
 /** Gives each screen what it shows and what its buttons do. */
 class Connected(
     val app: CleanCoreApp,
-    private val activity: MainActivity,
+    val activity: MainActivity,
     val stack: ScreenStack,
     val state: CleanupState,
-    private val settings: Settings,
-    private val access: Access,
+    val settings: Settings,
+    val access: Access,
     private val picture: PictureOf,
     private val memory: RockMemory,
 ) {
@@ -170,26 +165,6 @@ class Connected(
             System.currentTimeMillis(),
             BinActions(keeper::tick, keeper::tickAll, keeper::restore, keeper::delete) { back(Screen.BIN) },
             picture,
-        )
-    }
-
-    @Composable
-    private fun TheSettings() {
-        val onWeekly = weeklySwitch(activity, app::setWeekly)
-        SettingsScreen(
-            settings.copy(weekly = settings.weekly && activity.canNote()),
-            chosenLanguage(activity, settings),
-            access,
-            SettingsActions(
-                onAppearance = { app.settings.setAppearance(it) },
-                onLanguage = { chooseLanguage(activity, app.settings, it) },
-                onMonths = { app.settings.setOldMonths(it) },
-                onWeekly = onWeekly,
-                onFolders = { stack.open(Screen.FOLDERS) },
-                onAccess = { stack.open(Screen.ACCESS) },
-                onAbout = { stack.open(Screen.ABOUT) },
-                onBack = stack::back,
-            ),
         )
     }
 }

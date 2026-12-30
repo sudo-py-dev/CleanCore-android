@@ -21,12 +21,17 @@ import com.cleancore.app.ui.RowLine
 import com.cleancore.app.ui.SwitchRow
 import com.cleancore.app.ui.theme.Appearance
 import com.cleancore.app.ui.theme.Space
+import com.cleancore.app.update.UpdateRows
+import com.cleancore.app.update.UpdateState
 
 class SettingsActions(
     val onAppearance: (Appearance) -> Unit = {},
     val onLanguage: (String) -> Unit = {},
     val onMonths: (Int) -> Unit = {},
     val onWeekly: (Boolean) -> Unit = {},
+    val onTurnUpdates: (Boolean) -> Unit = {},
+    val onLookForUpdate: () -> Unit = {},
+    val onShowUpdate: () -> Unit = {},
     val onFolders: () -> Unit = {},
     val onAccess: () -> Unit = {},
     val onAbout: () -> Unit = {},
@@ -41,6 +46,7 @@ fun SettingsScreen(
     settings: Settings,
     language: String,
     access: Access,
+    updates: UpdateState,
     actions: SettingsActions,
 ) {
     var asked by rememberSaveable { mutableStateOf<Asked?>(null) } // why: Compose keeps the open question in here
@@ -82,6 +88,7 @@ fun SettingsScreen(
                     actions.onWeekly,
                 )
             }
+            UpdateRows(updates, actions.onTurnUpdates, actions.onLookForUpdate, actions.onShowUpdate)
             Group(stringResource(R.string.support)) {
                 val on = stringResource(R.string.access_count, access.count, Access.ALL)
                 PressRow(R.drawable.ic_shield, stringResource(R.string.access), on, onClick = actions.onAccess)

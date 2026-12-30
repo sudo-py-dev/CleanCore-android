@@ -3,12 +3,14 @@ package com.cleancore.app
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.keepScreenOn
 import androidx.compose.ui.platform.LocalDensity
@@ -28,6 +30,7 @@ import com.cleancore.app.ui.MainButton
 import com.cleancore.app.ui.Message
 import com.cleancore.app.ui.Page
 import com.cleancore.app.ui.theme.AppTheme
+import com.cleancore.app.update.UpdateOver
 
 /** Connects the screens with the app and with Android. */
 @Composable
@@ -44,6 +47,7 @@ fun AppRoot(
         app.binKeeper.refresh() // counts the space too
         onPauseOrDispose { }
     }
+    LaunchedEffect(app) { app.renewRules() }
     val density = LocalDensity.current
     val picture =
         remember(density) {
@@ -61,7 +65,13 @@ fun AppRoot(
         if (stage is Stage.Ready || stage is Stage.Found || isOneKind) {
             BackHandler(stack.canGoBack) { connected.back(shown) }
             // The files of one type go while their list is open
-            Box(if (isOneKind) Modifier.keepScreenOn() else Modifier) { connected.Shown(shown) }
+            Box(if (isOneKind) Modifier.keepScreenOn() else Modifier) {
+                connected.Shown(shown)
+                if (shown == Screen.HOME || shown == Screen.SETTINGS) {
+                    val place = Modifier.align(Alignment.BottomCenter)
+                    UpdateOver(app.updates, app.updateInstaller, activity, mayAsk = shown == Screen.HOME, place)
+                }
+            }
         } else {
             Work(connected, stage)
         }

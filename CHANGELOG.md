@@ -1,5 +1,11 @@
 # Changes
 
+## 0.0.5
+
+- Finds photos of old papers, such as receipts and notes. It only suggests, and you look before they go.
+- Updates inside the app: a small card says when a new version is ready. You can turn that off.
+- New junk rules come from the page of the project once a week. They can only suggest.
+
 ## 0.0.4
 
 - Makes a big video smaller. The original waits in the bin for 7 days.

@@ -70,6 +70,9 @@ object Size {
     val ring = 3.dp
     val contentMax = 640.dp
 
+    /** Less than this, and the words of three buttons in a row are broken. */
+    val threeButtons = 280.dp
+
     /** From here on the planet stands beside the rest. */
     val twoPanes = 720.dp
 }

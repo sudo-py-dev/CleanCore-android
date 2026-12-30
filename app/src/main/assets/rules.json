@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "folders": {
+    "WhatsApp": ["com.whatsapp"],
+    "WhatsApp Business": ["com.whatsapp.w4b"],
+    "Telegram": ["org.telegram.messenger", "org.telegram.messenger.web", "org.thunderdog.challegram"],
+    "viber": ["com.viber.voip"],
+    "SHAREit": ["com.lenovo.anyshare.gps", "shareit.lite"],
+    "Xender": ["cn.xender", "cn.xender.lite"],
+    "VidMate": ["com.nemo.vidmate"],
+    "CamScanner": ["com.intsig.camscanner"],
+    "Snapseed": ["com.niksoftware.snapseed"],
+    "UCDownloads": ["com.UCMobile.intl", "com.uc.browser.en"],
+    "BaiduNetdisk": ["com.baidu.netdisk"],
+    "DuoKan": ["com.duokan.reader"]
+  },
+  "junk": [
+    { "folder": "MIUI/debug_log", "days": 30 },
+    { "folder": "bugreports", "days": 30 },
+    { "folder": "log", "days": 30 }
+  ]
+}
