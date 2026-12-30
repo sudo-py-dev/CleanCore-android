@@ -132,10 +132,10 @@
     <string name="later">אחר כך</string>
     <string name="ignore">התעלמות</string>
     <string name="update_now">עדכון</string>
-    <string name="update_allow">Android שואל פעם אחת אם CleanCore יכולה להתקין את העדכונים שלה. מפעילים את המתג וחוזרים לכאן.</string>
+    <string name="update_allow">אנדרואיד שואל פעם אחת אם CleanCore יכולה להתקין את העדכונים שלה. מפעילים את המתג וחוזרים לכאן.</string>
     <string name="update_switch">פתיחת המתג</string>
     <string name="update_loading">בהורדה, %1$d%%</string>
-    <string name="update_asking">עכשיו Android שואל אם לעדכן את CleanCore.</string>
+    <string name="update_asking">עכשיו אנדרואיד שואל אם לעדכן את CleanCore.</string>
     <string name="update_again">הצגה חוזרת</string>
     <string name="update_did_not_work">העדכון לא הצליח. כדאי לבדוק את האינטרנט ואת המקום הפנוי ולנסות שוב.</string>
     <string name="update_browser">דפדפן</string>
