@@ -5,6 +5,24 @@ object Kinds {
     val pictures = setOf("jpg", "jpeg", "png", "gif", "webp", "heic", "heif", "avif", "bmp", "dng")
     val videos = setOf("mp4", "mkv", "mov", "3gp", "webm", "avi", "m4v", "ts", "flv", "wmv")
     val sounds = setOf("mp3", "m4a", "ogg", "opus", "wav", "flac", "aac", "amr", "wma")
+    val documents =
+        setOf(
+            "pdf",
+            "doc",
+            "docx",
+            "odt",
+            "rtf",
+            "txt",
+            "md",
+            "xls",
+            "xlsx",
+            "ods",
+            "csv",
+            "ppt",
+            "pptx",
+            "odp",
+            "epub",
+        )
     val packed = setOf("zip", "rar", "7z", "tar", "gz", "tgz", "bz2", "xz")
     val installers = setOf("apk", "apks", "xapk", "apkm")
 

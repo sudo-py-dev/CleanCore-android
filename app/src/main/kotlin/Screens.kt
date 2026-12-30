@@ -3,20 +3,21 @@ package com.cleancore.app
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.saveable.listSaver
 import com.cleancore.app.clean.Stage
-import com.cleancore.app.scan.Group
+import com.cleancore.app.scan.Kind
 
 /** The places that a press opens. A scan, its result and the end are not here: they follow what the app does. */
 enum class Screen(
-    val group: Group? = null,
+    val kind: Kind? = null,
 ) {
     HOME,
     RESULT,
-    TEMP(Group.TEMP),
-    INSTALLED(Group.INSTALLED),
-    INSTALLERS(Group.INSTALLERS),
-    OLD(Group.OLD),
-    COPIES(Group.COPIES),
-    LEFT(Group.LEFT),
+    VIDEOS(Kind.VIDEOS),
+    PHOTOS(Kind.PHOTOS),
+    AUDIO(Kind.AUDIO),
+    DOCUMENTS(Kind.DOCUMENTS),
+    APPS(Kind.APPS),
+    JUNK(Kind.JUNK),
+    OTHER(Kind.OTHER),
     BIN,
     SETTINGS,
     FOLDERS,
@@ -25,10 +26,10 @@ enum class Screen(
     ;
 
     /** Without a scan there is nothing to show on these. So it is after Android closed the app. */
-    val needsScan get() = this == RESULT || group != null
+    val needsScan get() = this == RESULT || kind != null
 
     companion object {
-        fun of(group: Group) = entries.first { it.group == group }
+        fun of(kind: Kind) = entries.first { it.kind == kind }
     }
 }
 

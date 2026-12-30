@@ -2,6 +2,7 @@ package com.cleancore.app.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -73,6 +74,9 @@ fun Page(
         }
     }
 }
+
+/** Then the big thing of the page stands beside its words, and not above them. */
+val BoxWithConstraintsScope.isWide get() = maxWidth >= Size.twoPanes && maxWidth > maxHeight
 
 /** Moves the empty space around an icon out of the page, so the icon itself ends on the line of the page. */
 fun Modifier.atEdge(

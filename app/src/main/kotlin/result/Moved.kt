@@ -22,6 +22,7 @@ import com.cleancore.app.clean.Report
 import com.cleancore.app.ui.BIG_TEXT
 import com.cleancore.app.ui.QuietButton
 import com.cleancore.app.ui.RowsCard
+import com.cleancore.app.ui.sizeText
 import com.cleancore.app.ui.theme.Size
 import com.cleancore.app.ui.theme.Space
 
@@ -58,7 +59,7 @@ private fun News(
 ) = Column(modifier) {
     val gone = report.done.size - report.inBin
     if (gone > 0) Text(pluralStringResource(R.plurals.deleted, gone, gone))
-    if (report.inBin > 0) Text(pluralStringResource(R.plurals.moved, report.inBin, report.inBin))
+    if (report.inBin > 0) Text(stringResource(R.string.moved, sizeText(report.freedLater)))
     Problems(report)
 }
 

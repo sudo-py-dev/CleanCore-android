@@ -55,13 +55,19 @@ object Samples {
             one("Download/game.apk", 240 * MB, Group.INSTALLERS, Why.INSTALLER),
             one("Android/media/com.gone.game", 730 * MB, Group.LEFT, Why.APP_GONE).copy(isFolder = true, files = 12),
             copy,
+            one("Movies/birthday.mp4", 412 * MB, Group.OLD, Why.BIG),
+            one("Movies/lecture 4.mp4", 958 * MB, Group.OLD, Why.BIG),
+            one("Movies/beach.mp4", 236 * MB, Group.OLD, Why.BIG),
+            one("Download/Telegram/clip.mp4", 64 * MB, Group.OLD, Why.OLD_DOWNLOAD),
+            one("Pictures/panorama.jpg", 410 * MB, Group.OLD, Why.BIG),
+            one("Music/concert.flac", 290 * MB, Group.OLD, Why.BIG),
         ).sortedByDescending { it.size }
 
     val result =
         CleanupState(
             Stage.Found(isWhole = true),
             found,
-            found.filter { it.group.isSafe }.map { it.id }.toSet() + "$ROOT/Documents/trip.zip",
+            found.filter { it.group.isSafe }.map { it.id }.toSet() + "$ROOT/Movies/lecture 4.mp4",
         )
 
     /** Sky, sun and hills. */

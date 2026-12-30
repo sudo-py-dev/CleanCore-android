@@ -3,7 +3,7 @@ package com.cleancore.app.clean
 import com.cleancore.app.Storage
 import com.cleancore.app.bin.Bin
 import com.cleancore.app.names
-import com.cleancore.app.scan.Group
+import com.cleancore.app.scan.Kind
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.awaitCancellation
@@ -56,12 +56,15 @@ class CleanupTest {
         }
 
     @Test
-    fun `cleaning one group leaves the other ticks and can be undone`() =
+    fun `cleaning one type leaves the other ticks and can be undone`() =
         runBlocking {
             someJunk()
             scanned()
-            cleanup.tickAll(Group.OLD, true)
-            cleanup.clean(Group.OLD)
+            val ids =
+                cleanup.state.value.found
+                    .filter { it.kind == Kind.DOCUMENTS }
+            cleanup.tick(ids.mapTo(HashSet()) { it.id }, true)
+            cleanup.clean(Kind.DOCUMENTS)
             val after = waitFor { it.moved != null }
             assertEquals(Stage.Found(isWhole = true), after.stage)
             assertEquals(setOf("Music/a.tmp"), after.found.names())

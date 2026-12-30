@@ -22,6 +22,7 @@ import com.cleancore.app.clean.DoneActions
 import com.cleancore.app.clean.DoneScreen
 import com.cleancore.app.clean.Stage
 import com.cleancore.app.crash.Place
+import com.cleancore.app.rocks.RockMemory
 import com.cleancore.app.scan.ScanScreen
 import com.cleancore.app.ui.MainButton
 import com.cleancore.app.ui.Message
@@ -50,16 +51,19 @@ fun AppRoot(
                 { path, side -> app.thumbs.load(path, with(density) { side.roundToPx() }) }
             load
         }
+    val memory = remember { RockMemory() }
     val shown = stack.shownFor(state.stage)
     SideEffect { Place.screen = "${shown.name} ${state.stage.javaClass.simpleName}" }
     AppTheme(settings.appearance) {
-        val connected = Connected(app, activity, stack, state, settings, access, picture)
-        when (val stage = state.stage) {
-            is Stage.Scanning, is Stage.Cleaning, is Stage.Done, Stage.Failed -> Work(connected, stage)
-            is Stage.Ready, is Stage.Found -> {
-                BackHandler(stack.canGoBack) { connected.back(shown) }
-                connected.Shown(shown)
-            }
+        val connected = Connected(app, activity, stack, state, settings, access, picture, memory)
+        val stage = state.stage
+        val isOneKind = stage is Stage.Cleaning && stage.kind != null
+        if (stage is Stage.Ready || stage is Stage.Found || isOneKind) {
+            BackHandler(stack.canGoBack) { connected.back(shown) }
+            // The files of one type go while their list is open
+            Box(if (isOneKind) Modifier.keepScreenOn() else Modifier) { connected.Shown(shown) }
+        } else {
+            Work(connected, stage)
         }
     }
 }

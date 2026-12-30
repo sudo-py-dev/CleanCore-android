@@ -28,6 +28,7 @@ object Size {
     val touchMin = 48.dp
     val mainButton = 56.dp
     val row = 60.dp
+    val iconTiny = 14.dp
     val iconSmall = 20.dp
     val icon = 24.dp
 
@@ -41,9 +42,32 @@ object Size {
 
     /** The title, the big number and two buttons. On a low screen they come before a big planet. */
     val besidePlanet = 400.dp
+
+    /** How far a rock goes from its middle. The name has to fit on the smallest one. */
+    val rockLeast = 42.dp
+    val rockMost = 140.dp
+
+    /** From here on a rock has room for bigger letters. */
+    val rockBig = 60.dp
+    val rockHuge = 100.dp
+
+    /** The rocks need so much height. On a lower screen the page scrolls. */
+    val rockField = 300.dp
+    val rockFieldOfFew = 150.dp
+    val rockFieldMost = 560.dp
+
+    /** The total and two lines, above the rocks. */
+    val aboveRocks = 140.dp
+    val rockInHeader = 104.dp
+    val tile = 140.dp
+    val tick = 24.dp
     val dot = 10.dp
     val bar = 3.dp
     val line = 1.dp
+
+    /** Around a small thing on a picture. */
+    val edge = 1.5.dp
+    val ring = 3.dp
     val contentMax = 640.dp
 
     /** From here on the planet stands beside the rest. */
@@ -59,6 +83,19 @@ object Motion {
 
     /** Once around the planet, while the phone really works. */
     const val ORBIT_MS = 24_000
+
+    /** A rock breaks, and the others leave. */
+    const val BREAK_MS = 380
+
+    /** The files spring out of it, one after the other. */
+    const val SPRING_OUT_MS = 1_000
+
+    /** The chosen files go into the button. */
+    const val LEAVE_MS = 650
+    const val COUNT_MS = 600
+
+    /** Once up and down, for a rock that floats. */
+    const val FLOAT_MS = 6_000
 
     /** What a finger touched, and numbers. */
     fun <T> touch() = spring<T>(dampingRatio = 0.6f, stiffness = 800f)

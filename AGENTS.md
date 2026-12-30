@@ -19,10 +19,13 @@ A cleaner that finds what can go, and keeps what is needed. What it does, and wh
 app/src/main/kotlin/
   CleanCoreApp              what lives as long as the app
   AppRoot, Connected        connects the screens with the app and Android. Screens: which one is on top
-  scan/                     Walk reads the storage once, then each Finder takes what it knows. Guard has the last word
+  scan/                     Walk reads the storage once, then each Finder takes what it knows. Guard has the last word.
+                            Group is who found it, Kind the type that a person sees, Why the reason
   clean/                    Cleaner deletes or moves, Cleanup is the state from scan to end
   bin/                      Bin is the folder, BinKeeper its state, BinJob the daily look
-  result/  storage/         the result and its groups, and the first screen (Used: the parts of the storage)
+  result/                   the result, and one type with its files. Flight is how files come and go
+  rocks/                    Packing (where each rock is), RockPicture (its stone), Rocks, RockMemory (between two screens)
+  storage/                  the first screen (Used: the parts of the storage)
   planet/                   Shape (where things are), Surface (the ground), Drawing, Planet
   access/  settings/        what the person allowed, and what they chose
   crash/                    the screen after a crash, in a process of its own

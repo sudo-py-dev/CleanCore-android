@@ -18,11 +18,11 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import com.cleancore.app.R
-import com.cleancore.app.result.InCard
 import com.cleancore.app.ui.Beside
 import com.cleancore.app.ui.Centered
 import com.cleancore.app.ui.DeleteDialog
 import com.cleancore.app.ui.FileRow
+import com.cleancore.app.ui.InCard
 import com.cleancore.app.ui.LateLoading
 import com.cleancore.app.ui.ListHeader
 import com.cleancore.app.ui.Message

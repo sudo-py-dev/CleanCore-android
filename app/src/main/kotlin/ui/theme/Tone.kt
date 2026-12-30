@@ -3,6 +3,7 @@ package com.cleancore.app.ui.theme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import com.cleancore.app.scan.Kind
 
 internal val LocalIsDark = staticCompositionLocalOf { false }
 
@@ -57,3 +58,22 @@ private val DarkPlanet =
     )
 
 val planetColors @Composable get() = if (LocalIsDark.current) DarkPlanet else LightPlanet
+
+/** The stone of each type. It is the same in light and dark, because a rock has its own light. */
+val Kind.stone
+    get() =
+        when (this) {
+            Kind.VIDEOS -> Color(0xFFF0803F)
+            Kind.PHOTOS -> Color(0xFFD9A441)
+            Kind.AUDIO -> Color(0xFF8F83B5)
+            Kind.DOCUMENTS -> Color(0xFF6E9DB5)
+            Kind.APPS -> Color(0xFFC0594B)
+            Kind.JUNK -> Color(0xFF8796A5)
+            Kind.OTHER -> Color(0xFF7F9A72)
+        }
+
+/** What is written on a picture or a rock, and the shade below it that keeps it readable. */
+object OnPicture {
+    val text = Color.White
+    val shade = Color.Black
+}

@@ -27,6 +27,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.coerceAtLeast
 import com.cleancore.app.ui.BIG_TEXT
 import com.cleancore.app.ui.Page
+import com.cleancore.app.ui.isWide
 import com.cleancore.app.ui.theme.Size
 import com.cleancore.app.ui.theme.Space
 
@@ -47,7 +48,7 @@ fun PlanetPage(
 ) = BoxWithConstraints(Modifier.fillMaxSize(), Alignment.TopCenter) {
     // From the whole window, not from what the buttons leave, so it stands at the same place on every screen
     val high = minOf(maxHeight * PLANET_PART, maxHeight - Size.besidePlanet).coerceAtLeast(Size.planetSmall)
-    if (maxWidth >= Size.twoPanes && maxWidth > maxHeight) {
+    if (isWide) {
         Row(Modifier.fillMaxSize()) {
             planet(Modifier.weight(1f).fillMaxHeight().windowInsetsPadding(WindowInsets.safeDrawing))
             Page(title, Modifier.weight(1f), action = action, bottom = buttons) { inside ->

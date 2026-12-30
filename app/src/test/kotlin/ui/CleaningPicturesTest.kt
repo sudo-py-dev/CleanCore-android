@@ -11,11 +11,12 @@ import com.cleancore.app.clean.Problem
 import com.cleancore.app.clean.Report
 import com.cleancore.app.clean.Stage
 import com.cleancore.app.result.FileSheet
-import com.cleancore.app.result.GroupActions
-import com.cleancore.app.result.GroupScreen
+import com.cleancore.app.result.KindActions
+import com.cleancore.app.result.KindScreen
 import com.cleancore.app.result.ResultActions
 import com.cleancore.app.result.ResultScreen
-import com.cleancore.app.scan.Group
+import com.cleancore.app.rocks.RockMemory
+import com.cleancore.app.scan.Kind
 import com.cleancore.app.scan.Progress
 import com.cleancore.app.scan.ScanScreen
 import com.cleancore.app.storage.BinSum
@@ -58,31 +59,44 @@ class CleaningPicturesTest(
 
     @Test fun compare() = draw("2-scan-compare") { ScanScreen(Samples.used, Progress(1, null, found), true) {} }
 
-    @Test fun result() = draw("3-result") { ResultScreen(Samples.result, Samples.used, true, ResultActions()) }
+    @Test fun result() = draw("3-result") { ResultScreen(Samples.result, true, RockMemory(), ResultActions()) }
 
-    @Test fun nothingFound() =
-        draw("3-result-nothing") {
-            ResultScreen(CleanupState(Stage.Found(true)), Samples.used, true, ResultActions())
-        }
-
-    @Test fun oneGroup() {
-        val moved = Report(found.filter { it.group == Group.OLD }.take(2), batch = NOW)
-        draw("4-group") {
-            GroupScreen(Group.OLD, Samples.result.copy(moved = moved), GroupActions(), Samples.picture)
-        }
+    /** Stopped, and only small finds of two types. */
+    @Test fun fewFound() {
+        val few = found.filter { it.kind == Kind.JUNK || it.kind == Kind.DOCUMENTS }
+        val state = CleanupState(Stage.Found(false), few, moved = Report(found.take(2), batch = NOW))
+        draw("3-result-few") { ResultScreen(state, false, RockMemory(), ResultActions()) }
     }
 
-    @Test fun temp() = draw("4-group-temp") { GroupScreen(Group.TEMP, Samples.result, GroupActions(), Samples.picture) }
+    @Test fun nothingFound() =
+        draw("3-result-nothing") { ResultScreen(CleanupState(Stage.Found(true)), true, RockMemory(), ResultActions()) }
 
-    @Test fun copies() =
-        draw(
-            "4-group-copies",
-        ) { GroupScreen(Group.COPIES, Samples.result, GroupActions(), Samples.picture) }
+    private fun kind(
+        name: String,
+        kind: Kind,
+        state: CleanupState = Samples.result,
+    ) = draw(name) { KindScreen(kind, state, from = null, KindActions(), Samples.picture) }
 
-    @Test fun oneFile() =
-        draw("4-file") {
-            FileSheet(found.first(), stringResource(R.string.why_big), Samples.picture, { false }, {}, {})
-        }
+    @Test fun videos() = kind("4-videos", Kind.VIDEOS)
+
+    @Test fun videosMoved() {
+        val moved = Report(found.filter { it.kind == Kind.VIDEOS }.take(2), batch = NOW)
+        kind("4-videos-moved", Kind.VIDEOS, CleanupState(Stage.Found(true), found - moved.done.toSet(), moved = moved))
+    }
+
+    @Test fun videosGoing() =
+        kind("4-videos-going", Kind.VIDEOS, Samples.result.copy(stage = Stage.Cleaning(14, 52, kind = Kind.VIDEOS)))
+
+    @Test fun junk() = kind("4-junk", Kind.JUNK)
+
+    @Test fun apps() = kind("4-apps", Kind.APPS)
+
+    @Test fun otherFiles() = kind("4-other", Kind.OTHER)
+
+    @Test fun oneFile() = draw("4-file") { FileSheet(found.first(), Samples.picture, { false }, {}, {}) }
+
+    @Test fun oneCopy() =
+        draw("4-file-copy") { FileSheet(found.first { it.stays != null }, Samples.picture, { false }, {}, {}) }
 
     @Test fun cleaning() = draw("5-cleaning") { CleaningScreen(Samples.used, Stage.Cleaning(14, 52), groups = 4) {} }
 

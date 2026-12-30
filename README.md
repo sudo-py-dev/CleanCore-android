@@ -13,8 +13,8 @@
 
 <p align="center">
   <img src="docs/screenshots/storage.png" width="240" alt="Your storage as a planet that is cut open">
-  <img src="docs/screenshots/result.png" width="240" alt="What was found: safe to clean, and for you to check">
-  <img src="docs/screenshots/group.png" width="240" alt="Old and big files in dark mode, each with its reason">
+  <img src="docs/screenshots/result.png" width="240" alt="What was found as rocks, one for each type">
+  <img src="docs/screenshots/videos.png" width="240" alt="Videos in dark mode, sorted by reason">
 </p>
 
 <p align="center"><sub>The real screens with made-up files, drawn by a test and not on a phone.</sub></p>
@@ -23,12 +23,14 @@
 
 ## What it finds
 
-| Group | What | Ticked for you? | Then |
+You see it sorted by type: videos, photos, audio, documents, apps, junk and other files. Each type is a rock, and the bigger the rock, the more space you get. Inside, the files are sorted by the reason why they could go.
+
+| Reason | What | Ticked for you? | Then |
 |---|---|---|---|
-| Temp files | Broken downloads, logs, crash reports, small preview pictures, leftovers of computers, empty folders | Yes | Gone at once |
-| Old installers | Installers of apps that you have already, in this version or a newer one | Yes | Bin |
-| Other installers | Installers of apps that you do not have, or that are broken | No | Bin |
-| Old and big files | Big files, old downloads, old chat media and backups, unpacked ZIPs, the trash of other apps | No | Bin |
+| Junk | Broken downloads, logs, crash reports, small preview pictures, leftovers of computers, empty folders | Yes | Gone at once |
+| Installers of apps you have | In this version or a newer one | Yes | Bin |
+| Other installers | Of apps that you do not have, or broken ones | No | Bin |
+| Big or old | Big files, old downloads, old chat media and backups, unpacked ZIPs, the trash of other apps | No | Bin |
 | Same file twice | Every byte is the same. One always stays | No | Bin |
 | Left by removed apps | Folders of apps that are gone | No | Bin |
 

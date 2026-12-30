@@ -10,7 +10,6 @@ import com.cleancore.app.ui.theme.PlanetColors
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.asin
 import kotlin.math.atan2
-import kotlin.math.floor
 import kotlin.math.sqrt
 
 private const val DOTS = 384
@@ -57,36 +56,12 @@ internal object Surface {
         x: Float,
         y: Float,
     ): Float {
-        val bend = noise(x * 0.9f + 7f, y * 0.45f + 3f) * 2.2f
+        val bend = Noise.at(x * 0.9f + 7f, y * 0.45f + 3f) * 2.2f
         val sum =
-            noise(x + bend, y + bend * 0.6f) * 0.5f +
-                noise(x * 2.1f + bend, y * 2.1f) * 0.26f +
-                noise(x * 4.3f, y * 4.3f + bend) * 0.14f +
-                noise(x * 9.1f, y * 9.1f) * 0.1f
+            Noise.at(x + bend, y + bend * 0.6f) * 0.5f +
+                Noise.at(x * 2.1f + bend, y * 2.1f) * 0.26f +
+                Noise.at(x * 4.3f, y * 4.3f + bend) * 0.14f +
+                Noise.at(x * 9.1f, y * 9.1f) * 0.1f
         return ((sum - 0.5f) * 1.7f + 0.45f)
-    }
-
-    private fun noise(
-        x: Float,
-        y: Float,
-    ): Float {
-        val column = floor(x).toInt()
-        val row = floor(y).toInt()
-        val right = smooth(x - column)
-        val down = smooth(y - row)
-        val top = dot(column, row) * (1 - right) + dot(column + 1, row) * right
-        val bottom = dot(column, row + 1) * (1 - right) + dot(column + 1, row + 1) * right
-        return top * (1 - down) + bottom * down
-    }
-
-    private fun smooth(part: Float) = part * part * (3 - 2 * part)
-
-    /** Always the same number for the same place, so the planet looks the same each day. */
-    private fun dot(
-        x: Int,
-        y: Int,
-    ): Float {
-        val mixed = (x * 374_761_393 + y * 668_265_263).let { (it xor (it ushr 13)) * 1_274_126_177 }
-        return ((mixed xor (mixed ushr 16)) and 0xFFFF) / 65_535f
     }
 }

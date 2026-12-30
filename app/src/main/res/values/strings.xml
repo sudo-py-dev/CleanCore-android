@@ -24,9 +24,6 @@
     <string name="stop">Stop</string>
     <!-- Result -->
     <string name="result">Result</string>
-    <string name="to_free">to free</string>
-    <string name="safe_to_clean">Safe to clean</string>
-    <string name="you_check">You check</string>
     <string name="clean_size">Clean %1$s</string>
     <string name="nothing_ticked">Choose what can go</string>
     <string name="nothing_found">Nothing to clean. Your files are in order.</string>
@@ -34,37 +31,69 @@
     <string name="scan_again">Scan again</string>
     <string name="see_result">See result: %1$s</string>
     <string name="scan_failed">The scan did not work. Nothing was deleted.</string>
-    <string name="group_temp">Temp files</string>
-    <string name="group_installed">Old installers</string>
-    <string name="group_installers">Other installers</string>
-    <string name="group_old">Old and big files</string>
-    <string name="group_copies">Same file twice</string>
-    <string name="group_left">Left by removed apps</string>
     <string name="goes_now">Gone at once, without the bin</string>
     <string name="goes_bin">Goes to the bin for 7 days</string>
-    <!-- Why -->
-    <string name="why_temp">Temporary file</string>
-    <string name="why_broken_download">Download that never finished</string>
-    <string name="why_log">Old log of an app</string>
-    <string name="why_crash">Old crash report</string>
-    <string name="why_cache">Small pictures an app can make again</string>
+    <!-- Types -->
+    <string name="kind_videos">Videos</string>
+    <string name="kind_photos">Photos</string>
+    <string name="kind_audio">Audio</string>
+    <string name="kind_documents">Documents</string>
+    <string name="kind_apps">Apps</string>
+    <string name="kind_junk">Junk</string>
+    <string name="kind_other">Other files</string>
+    <string name="by_type">to free, sorted by type</string>
+    <string name="rock_about">%1$s, %2$s</string>
+    <string name="some_ticked">Some are ticked</string>
+    <string name="all_ticked">All are ticked</string>
+    <string name="stays_in">Stays in %1$s</string>
+    <string name="moved">%1$s is in the bin for 7 days</string>
+    <string name="rocks_about">The bigger the rock, the more space you get. Clean takes what has an orange ring.</string>
+    <string name="select_all_of">Select all: %1$s</string>
+    <!-- Reasons, and one line about each -->
+    <string name="why_temp">Temporary files</string>
+    <string name="why_temp_about">Apps left them and do not need them</string>
+    <string name="why_broken_download">Broken downloads</string>
+    <string name="why_broken_download_about">They never finished and do not open</string>
+    <string name="why_log">Logs</string>
+    <string name="why_log_about">Notes that apps write for themselves</string>
+    <string name="why_crash">Crash reports</string>
+    <string name="why_crash_about">From apps that closed by themselves</string>
+    <string name="why_cache">Small preview pictures</string>
+    <string name="why_cache_about">Your photos stay. Apps make these again</string>
     <string name="why_computer">Left by a computer</string>
-    <string name="why_empty_file">Empty file</string>
-    <string name="why_empty_folder">Empty folder</string>
-    <string name="why_installed">This app is installed already</string>
-    <string name="why_installer">This app is not installed</string>
-    <string name="why_broken_installer">Broken, it cannot be installed</string>
-    <string name="why_newer_installer">Newer than the app you have</string>
-    <string name="why_big">Big file</string>
-    <string name="why_old_download">Old download</string>
-    <string name="why_chat_media">Old, from a chat</string>
-    <string name="why_old_backup">Old chat backup. A newer one stays</string>
-    <string name="why_unpacked">Already unpacked beside it</string>
-    <string name="why_trash">In the trash of another app</string>
-    <string name="why_old_folder">Folder nobody changed for long</string>
-    <string name="why_copy">The same file stays in %1$s</string>
-    <string name="why_chat_copy">The same file stays in %1$s. The chat does not open it any more</string>
-    <string name="why_app_gone">The app of this folder is not installed</string>
+    <string name="why_computer_about">Windows and Mac made them, a phone does not need them</string>
+    <string name="why_empty_file">Empty files</string>
+    <string name="why_empty_file_about">Nothing is in them</string>
+    <string name="why_empty_folder">Empty folders</string>
+    <string name="why_empty_folder_about">Nothing is in them</string>
+    <string name="why_installed">Installers of apps you have</string>
+    <string name="why_installed_about">The apps stay</string>
+    <string name="why_installer">Installers of apps you do not have</string>
+    <string name="why_installer_about">Keep those you still want to install</string>
+    <string name="why_broken_installer">Broken installers</string>
+    <string name="why_broken_installer_about">They cannot be installed</string>
+    <string name="why_newer_installer">Updates not installed yet</string>
+    <string name="why_newer_installer_about">Newer than the apps you have</string>
+    <string name="why_big">Big</string>
+    <string name="why_big_about">They free the most space</string>
+    <string name="why_old_download">Old downloads</string>
+    <string name="why_old_download_about">Not changed for long</string>
+    <string name="why_chat_media">Old, from chats</string>
+    <string name="why_chat_media_about">The chat cannot open them after this</string>
+    <string name="why_old_backup">Old chat backups</string>
+    <string name="why_old_backup_about">The newest backup stays</string>
+    <string name="why_unpacked">Already unpacked</string>
+    <string name="why_unpacked_about">What was in them is in a folder beside them</string>
+    <string name="why_trash">In the trash of other apps</string>
+    <string name="why_trash_about">You deleted them there already</string>
+    <string name="why_old_folder">Folders not changed for long</string>
+    <string name="why_old_folder_about">Look inside before they go</string>
+    <string name="why_copy">Same file twice</string>
+    <string name="why_copy_about">One always stays</string>
+    <string name="why_chat_copy">Second copies in chats</string>
+    <string name="why_chat_copy_about">The other one stays. The chat cannot open these after this</string>
+    <string name="why_app_gone">Left by removed apps</string>
+    <string name="why_app_gone_about">Their apps are not on this phone</string>
     <string name="main_folder">the main folder</string>
     <!-- One group -->
     <string name="move_to_bin">Move %1$s to bin</string>
@@ -152,13 +181,13 @@
         <item quantity="one">Looked at %,d file</item>
         <item quantity="other">Looked at %,d files</item>
     </plurals>
+    <plurals name="could_go">
+        <item quantity="one">%d thing could go</item>
+        <item quantity="other">%d things could go</item>
+    </plurals>
     <plurals name="files">
         <item quantity="one">%d file</item>
         <item quantity="other">%d files</item>
-    </plurals>
-    <plurals name="moved">
-        <item quantity="one">%d thing is in the bin</item>
-        <item quantity="other">%d things are in the bin</item>
     </plurals>
     <plurals name="deleted">
         <item quantity="one">%d thing is gone</item>

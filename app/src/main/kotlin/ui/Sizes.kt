@@ -26,6 +26,9 @@ fun Resources.sizeText(bytes: Long): String {
 /** A number, a name or a way through folders inside a sentence. Without it, it jumps to the wrong side in Hebrew. */
 fun together(text: String) = "\u2068$text\u2069"
 
+/** A long file name may go on in the next line after a sign, and not in the middle of a word. */
+fun withBreaks(name: String) = name.replace(Regex("(?<=[-_/])"), "\u200B")
+
 /** 6 January, or 6 Jan 2023 with [hasYear]. */
 fun Resources.dayText(
     time: Long,

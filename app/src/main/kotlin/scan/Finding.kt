@@ -1,50 +1,48 @@
 package com.cleancore.app.scan
 
-import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.cleancore.app.R
 
-/** What belongs together on the result. [isSafe]: ticked from the start. [isGone]: deleted at once, without the bin. */
+/** Which finder found it. [isSafe]: ticked from the start. [isGone]: deleted at once, without the bin. */
 enum class Group(
-    @param:StringRes val label: Int,
-    @param:DrawableRes val icon: Int,
     val isSafe: Boolean = false,
     val isGone: Boolean = false,
 ) {
-    TEMP(R.string.group_temp, R.drawable.ic_auto_delete, isSafe = true, isGone = true),
-    INSTALLED(R.string.group_installed, R.drawable.ic_android, isSafe = true),
-    INSTALLERS(R.string.group_installers, R.drawable.ic_android),
-    OLD(R.string.group_old, R.drawable.ic_hourglass),
-    COPIES(R.string.group_copies, R.drawable.ic_copy),
-    LEFT(R.string.group_left, R.drawable.ic_folder_off),
+    TEMP(isSafe = true, isGone = true),
+    INSTALLED(isSafe = true),
+    INSTALLERS,
+    OLD,
+    COPIES,
+    LEFT,
 }
 
-/** The reason that the person reads. */
+/** The reason that the person reads. The files of one type are sorted by it. */
 enum class Why(
     @param:StringRes val label: Int,
+    @param:StringRes val about: Int,
 ) {
-    TEMP(R.string.why_temp),
-    BROKEN_DOWNLOAD(R.string.why_broken_download),
-    LOG(R.string.why_log),
-    CRASH(R.string.why_crash),
-    CACHE(R.string.why_cache),
-    COMPUTER(R.string.why_computer),
-    EMPTY_FILE(R.string.why_empty_file),
-    EMPTY_FOLDER(R.string.why_empty_folder),
-    INSTALLED(R.string.why_installed),
-    INSTALLER(R.string.why_installer),
-    BROKEN_INSTALLER(R.string.why_broken_installer),
-    NEWER_INSTALLER(R.string.why_newer_installer),
-    BIG(R.string.why_big),
-    OLD_DOWNLOAD(R.string.why_old_download),
-    CHAT_MEDIA(R.string.why_chat_media),
-    OLD_BACKUP(R.string.why_old_backup),
-    UNPACKED(R.string.why_unpacked),
-    TRASH(R.string.why_trash),
-    OLD_FOLDER(R.string.why_old_folder),
-    COPY(R.string.why_copy),
-    CHAT_COPY(R.string.why_chat_copy),
-    APP_GONE(R.string.why_app_gone),
+    TEMP(R.string.why_temp, R.string.why_temp_about),
+    BROKEN_DOWNLOAD(R.string.why_broken_download, R.string.why_broken_download_about),
+    LOG(R.string.why_log, R.string.why_log_about),
+    CRASH(R.string.why_crash, R.string.why_crash_about),
+    CACHE(R.string.why_cache, R.string.why_cache_about),
+    COMPUTER(R.string.why_computer, R.string.why_computer_about),
+    EMPTY_FILE(R.string.why_empty_file, R.string.why_empty_file_about),
+    EMPTY_FOLDER(R.string.why_empty_folder, R.string.why_empty_folder_about),
+    INSTALLED(R.string.why_installed, R.string.why_installed_about),
+    INSTALLER(R.string.why_installer, R.string.why_installer_about),
+    BROKEN_INSTALLER(R.string.why_broken_installer, R.string.why_broken_installer_about),
+    NEWER_INSTALLER(R.string.why_newer_installer, R.string.why_newer_installer_about),
+    BIG(R.string.why_big, R.string.why_big_about),
+    OLD_DOWNLOAD(R.string.why_old_download, R.string.why_old_download_about),
+    CHAT_MEDIA(R.string.why_chat_media, R.string.why_chat_media_about),
+    OLD_BACKUP(R.string.why_old_backup, R.string.why_old_backup_about),
+    UNPACKED(R.string.why_unpacked, R.string.why_unpacked_about),
+    TRASH(R.string.why_trash, R.string.why_trash_about),
+    OLD_FOLDER(R.string.why_old_folder, R.string.why_old_folder_about),
+    COPY(R.string.why_copy, R.string.why_copy_about),
+    CHAT_COPY(R.string.why_chat_copy, R.string.why_chat_copy_about),
+    APP_GONE(R.string.why_app_gone, R.string.why_app_gone_about),
 }
 
 /** One thing that can go. It holds what the scan saw, so a later change is noticed. */
@@ -61,6 +59,7 @@ data class Finding(
     val stays: FileSeen? = null,
 ) {
     val id get() = place.path
+    val kind = kindOf(place, group, isFolder)
 
     /** The folder that the person means with "this folder". Null for a file at the top of the storage. */
     val home get() = if (isFolder) place.path else place.folder.ifEmpty { null }?.let { "${place.root}/$it" }

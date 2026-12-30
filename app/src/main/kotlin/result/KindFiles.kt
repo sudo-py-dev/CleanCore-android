@@ -1,0 +1,94 @@
+package com.cleancore.app.result
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyGridScope
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.pluralStringResource
+import com.cleancore.app.R
+import com.cleancore.app.scan.Finding
+import com.cleancore.app.scan.Kind
+import com.cleancore.app.scan.Reason
+import com.cleancore.app.ui.BIG_TEXT
+import com.cleancore.app.ui.FileRow
+import com.cleancore.app.ui.InCard
+import com.cleancore.app.ui.PictureOf
+import com.cleancore.app.ui.dayText
+import com.cleancore.app.ui.theme.Size
+import com.cleancore.app.ui.theme.Space
+
+/** Photos and videos as pictures side by side. Everything else has a name to read, so it is a list. */
+@Composable
+internal fun KindFiles(
+    kind: Kind,
+    reasons: List<Reason>,
+    ticked: Set<String>,
+    flight: Flight,
+    onTick: (Set<String>, Boolean) -> Unit,
+    onShow: (Finding) -> Unit,
+    picture: PictureOf,
+    modifier: Modifier = Modifier,
+) = BoxWithConstraints(modifier) {
+    val columns = if (LocalDensity.current.fontScale >= BIG_TEXT) 2 else (maxWidth / Size.tile).toInt().coerceAtLeast(3)
+    LazyVerticalGrid(
+        GridCells.Fixed(columns),
+        contentPadding = PaddingValues(bottom = Space.s),
+        horizontalArrangement = Arrangement.spacedBy(Space.s),
+    ) {
+        wide("sum") { KindSum(kind, reasons, ticked) }
+        reasons.forEachIndexed { number, reason ->
+            wide(reason.why.name) { ReasonHeader(reason, ticked) { onTick(reason.ids, it) } }
+            val before = reasons.take(number).sumOf { it.found.size }
+            itemsIndexed(
+                reason.found,
+                key = { _, one -> one.id },
+                span = { _, _ -> GridItemSpan(if (kind.hasPictures) 1 else maxLineSpan) },
+                contentType = { _, _ -> kind.hasPictures },
+            ) { index, one ->
+                val isOn = one.id in ticked
+                val flying = Modifier.animateItem().flying(flight, before + index, isOn)
+                val tick = { on: Boolean -> onTick(setOf(one.id), on) }
+                if (kind.hasPictures) {
+                    FileTile(one, isOn, tick, { onShow(one) }, picture, flying.padding(bottom = Space.s))
+                } else {
+                    InCard(index, reason.found.size, flying) {
+                        FileRow(
+                            one.place,
+                            one.id,
+                            one.isFolder,
+                            one.size,
+                            about(one),
+                            isOn,
+                            tick,
+                            { onShow(one) },
+                            picture,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+private fun LazyGridScope.wide(
+    key: String,
+    content: @Composable () -> Unit,
+) = item(key, { GridItemSpan(maxLineSpan) }) { Box(Modifier.animateItem()) { content() } }
+
+/** The reason stands above all of them, so a row says only what is its own. */
+@Composable
+private fun about(one: Finding): String {
+    val day = LocalResources.current.dayText(one.changed, hasYear = true)
+    val files = if (one.files > 0) pluralStringResource(R.plurals.files, one.files, one.files) + "  " else ""
+    return "$files$day" + staysText(one)?.let { "\n$it" }.orEmpty()
+}

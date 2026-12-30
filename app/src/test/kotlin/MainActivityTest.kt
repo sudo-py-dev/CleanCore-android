@@ -6,10 +6,13 @@ import android.os.storage.StorageManager
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import com.cleancore.app.clean.CleanupState
 import com.cleancore.app.clean.Stage
+import com.cleancore.app.rocks.ROCK_TAG
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.ExternalResource
@@ -70,14 +73,33 @@ class MainActivityTest {
         compose.onNodeWithText(text(R.string.source_code)).assertExists()
     }
 
-    @Test
-    fun `a scan ends with a result`() {
+    private fun scan() {
         giveAccess(AppOpsManager.MODE_ALLOWED)
         compose.onNodeWithText(text(R.string.find_junk)).performClick()
+        waitForFound { true }
+    }
+
+    private fun waitForFound(test: (CleanupState) -> Boolean) =
         compose.waitUntil(20_000) {
-            (compose.activity.application as CleanCoreApp)
-                .cleanup.state.value.stage is Stage.Found
+            val state = (compose.activity.application as CleanCoreApp).cleanup.state.value
+            state.stage is Stage.Found && test(state)
         }
-        compose.onNodeWithText(text(R.string.safe_to_clean)).assertExists()
+
+    @Test
+    fun `a scan ends with a result, and a rock opens into its files`() {
+        scan()
+        compose.onNodeWithTag(ROCK_TAG).performClick()
+        compose.onNodeWithText(text(R.string.goes_now)).assertExists()
+        compose.onNodeWithContentDescription(text(R.string.back)).performClick()
+        compose.onNodeWithTag(ROCK_TAG).assertExists()
+    }
+
+    @Test
+    fun `a type that is empty closes`() {
+        scan()
+        compose.onNodeWithTag(ROCK_TAG).performClick()
+        compose.onNodeWithText(text(R.string.delete_now).substringBefore(" "), substring = true).performClick()
+        waitForFound { it.found.isEmpty() }
+        compose.onNodeWithText(text(R.string.nothing_found)).assertExists()
     }
 }

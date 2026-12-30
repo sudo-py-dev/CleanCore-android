@@ -1,7 +1,6 @@
 package com.cleancore.app
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cleancore.app.access.Access
@@ -12,12 +11,13 @@ import com.cleancore.app.bin.BinActions
 import com.cleancore.app.bin.BinScreen
 import com.cleancore.app.clean.CleanupState
 import com.cleancore.app.clean.Stage
-import com.cleancore.app.result.GroupActions
-import com.cleancore.app.result.GroupScreen
+import com.cleancore.app.result.KindActions
+import com.cleancore.app.result.KindScreen
 import com.cleancore.app.result.ResultActions
 import com.cleancore.app.result.ResultScreen
 import com.cleancore.app.result.openFile
-import com.cleancore.app.scan.Group
+import com.cleancore.app.rocks.RockMemory
+import com.cleancore.app.scan.Kind
 import com.cleancore.app.scan.isIn
 import com.cleancore.app.settings.Settings
 import com.cleancore.app.settings.SettingsActions
@@ -39,6 +39,7 @@ class Connected(
     private val settings: Settings,
     private val access: Access,
     private val picture: PictureOf,
+    private val memory: RockMemory,
 ) {
     @Composable
     fun Shown(screen: Screen) =
@@ -50,17 +51,20 @@ class Connected(
             Screen.FOLDERS -> Folders(app, settings, stack::back)
             Screen.ACCESS -> AccessScreen(access, activity::askForFiles, activity::askForUsage, stack::back)
             Screen.ABOUT -> About(activity, stack::back)
-            else -> screen.group?.let { OneGroup(it) } ?: Unit
+            else -> screen.kind?.let { OneKind(it) } ?: Unit
         }
 
     /** What was said about the last press is old news on another screen. */
     fun back(from: Screen) {
+        if (state.stage is Stage.Cleaning) return app.cleanup.stop()
         if (from == Screen.BIN) app.binKeeper.forgetNews()
-        if (from.group != null || from == Screen.RESULT) app.cleanup.forgetMoved()
+        if (from.kind != null || from == Screen.RESULT) app.cleanup.forgetMoved()
         stack.back()
     }
 
     private fun scan() {
+        memory.forget()
+        app.makeRocks()
         app.cleanup.startScan()
         stack.home()
         stack.open(Screen.RESULT)
@@ -92,38 +96,33 @@ class Connected(
     }
 
     @Composable
-    private fun Result() {
-        val used by app.space.state.collectAsStateWithLifecycle()
+    private fun Result() =
         ResultScreen(
             state,
-            used,
             isWhole = (state.stage as? Stage.Found)?.isWhole != false,
+            memory,
             ResultActions(
                 onOpen = {
                     app.cleanup.forgetMoved()
                     stack.open(Screen.of(it))
                 },
-                onTickAll = app.cleanup::tickAll,
                 onClean = { app.cleanup.clean() },
                 onScan = ::scan,
                 onUndo = app.cleanup::undo,
                 onBack = { back(Screen.RESULT) },
             ),
         )
-    }
 
     @Composable
-    private fun OneGroup(group: Group) {
-        val isEmpty = state.found.none { it.group == group }
-        // All of it went. What happened, and Undo, are on the result too
-        LaunchedEffect(isEmpty) { if (isEmpty) stack.back() }
-        GroupScreen(
-            group,
+    private fun OneKind(kind: Kind) =
+        KindScreen(
+            kind,
             state,
-            GroupActions(
+            memory.brokeAt,
+            KindActions(
                 onTick = app.cleanup::tick,
-                onTickAll = { app.cleanup.tickAll(group, it) },
-                onClean = { app.cleanup.clean(group) },
+                onClean = { app.cleanup.clean(kind) },
+                onStop = app.cleanup::stop,
                 onUndo = app.cleanup::undo,
                 onOpen = { activity.openFile(it.id) },
                 onLeaveAlone = { one ->
@@ -132,11 +131,12 @@ class Connected(
                         app.cleanup.leaveOut { it.place.isIn(setOf(folder)) }
                     }
                 },
-                onBack = { back(Screen.of(group)) },
+                // What happened, and Undo, are on the result too
+                onEmpty = stack::back,
+                onBack = { back(Screen.of(kind)) },
             ),
             picture,
         )
-    }
 
     @Composable
     private fun TheBin() {

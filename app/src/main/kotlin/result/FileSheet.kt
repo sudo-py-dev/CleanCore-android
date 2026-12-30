@@ -35,13 +35,13 @@ import com.cleancore.app.ui.sizeText
 import com.cleancore.app.ui.theme.Size
 import com.cleancore.app.ui.theme.Space
 import com.cleancore.app.ui.together
+import com.cleancore.app.ui.withBreaks
 
 /** One file, big, with all that is known about it. So nobody has to delete something without a look. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FileSheet(
     one: Finding,
-    why: String,
     picture: PictureOf,
     onOpen: () -> Boolean,
     /** Null at the top of the storage: that folder is everything. */
@@ -59,7 +59,7 @@ fun FileSheet(
             Modifier.verticalScroll(rememberScrollState()).padding(horizontal = Space.l).padding(bottom = Space.l),
             Arrangement.spacedBy(Space.m),
         ) {
-            About(one, why, picture)
+            About(one, picture)
             Buttons(one, onOpen, onLeaveAlone)
         }
     }
@@ -68,7 +68,6 @@ fun FileSheet(
 @Composable
 private fun About(
     one: Finding,
-    why: String,
     picture: PictureOf,
 ) {
     if (one.place.ending in Kinds.pictures + Kinds.videos) {
@@ -79,11 +78,12 @@ private fun About(
             ContentScale.Fit,
         ) { picture(one.id, Size.preview) }
     }
-    Text(together(one.place.name), style = MaterialTheme.typography.titleLarge)
+    Text(together(withBreaks(one.place.name)), style = MaterialTheme.typography.titleLarge)
     Text("${sizeText(one.size)}  ${LocalResources.current.dayText(one.changed, hasYear = true)}")
-    Text(why)
+    Text("${stringResource(one.why.label)}. ${stringResource(one.why.about)}.")
+    staysText(one)?.let { Text(it) }
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant
-    Text(together(one.place.inside), color = quiet, style = MaterialTheme.typography.bodyMedium)
+    Text(together(withBreaks(one.place.inside)), color = quiet, style = MaterialTheme.typography.bodyMedium)
 }
 
 @Composable

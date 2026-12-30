@@ -1,7 +1,7 @@
 package com.cleancore.app.clean
 
 import com.cleancore.app.scan.Finding
-import com.cleancore.app.scan.Group
+import com.cleancore.app.scan.Kind
 import com.cleancore.app.scan.Progress
 import com.cleancore.app.scan.ScanResult
 import kotlinx.coroutines.CancellationException
@@ -29,6 +29,8 @@ sealed interface Stage {
         val done: Int,
         val total: Int,
         val isStopping: Boolean = false,
+        /** Only this type goes, and its list stays open. */
+        val kind: Kind? = null,
     ) : Stage
 
     data class Done(
@@ -43,7 +45,7 @@ data class CleanupState(
     val stage: Stage = Stage.Ready,
     val found: List<Finding> = emptyList(),
     val ticked: Set<String> = emptySet(),
-    /** What just went to the bin from one group. It can be undone. */
+    /** What just went to the bin from one type. It can be undone. */
     val moved: Report? = null,
 ) {
     val chosen get() = found.filter { it.id in ticked }
@@ -86,33 +88,25 @@ class Cleanup(
         }
 
     fun tick(
-        id: String,
+        ids: Set<String>,
         isOn: Boolean,
-    ) = now.update { it.copy(ticked = if (isOn) it.ticked + id else it.ticked - id) }
+    ) = now.update { it.copy(ticked = if (isOn) it.ticked + ids else it.ticked - ids) }
 
-    fun tickAll(
-        group: Group,
-        isOn: Boolean,
-    ) = now.update { state ->
-        val ids = state.found.filter { it.group == group }.mapTo(HashSet()) { it.id }
-        state.copy(ticked = if (isOn) state.ticked + ids else state.ticked - ids)
-    }
-
-    /** All that is ticked, or only that of one [group]. After one group the result is open again. */
-    fun clean(group: Group? = null) {
+    /** All that is ticked, or only that of one [kind]. After one type its list is still open. */
+    fun clean(kind: Kind? = null) {
         val before = now.value
         val found = before.stage as? Stage.Found ?: return
-        val chosen = before.chosen.filter { group == null || it.group == group }
+        val chosen = before.chosen.filter { kind == null || it.kind == kind }
         if (chosen.isEmpty()) return
-        now.value = before.copy(stage = Stage.Cleaning(0, chosen.size), moved = null)
+        now.value = before.copy(stage = Stage.Cleaning(0, chosen.size, kind = kind), moved = null)
         launch("clean") {
             val report =
                 cleaner.clean(chosen) { done ->
                     val stage = now.value.stage as? Stage.Cleaning
-                    now.update { it.copy(stage = Stage.Cleaning(done, chosen.size, stage?.isStopping ?: false)) }
+                    now.update { it.copy(stage = Stage.Cleaning(done, chosen.size, stage?.isStopping ?: false, kind)) }
                     stage?.isStopping == false
                 }
-            now.update { it.after(report, if (group == null) Stage.Done(report) else found) }
+            now.update { it.after(report, if (kind == null) Stage.Done(report) else found) }
         }
     }
 

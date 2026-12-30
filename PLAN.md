@@ -6,7 +6,7 @@ One sentence: it finds everything on a phone that can go, and frees that space w
 
 ## One use, from start to end
 
-You open CleanCore and see your storage as a planet cut open, and "17 GB free". You press **Find junk**. The rocks in its orbit turn orange while junk is found. The result says "14.2 GB to free": 5.2 GB is safe and ticked, 9.0 GB is for you to check. You open **Photos, found by AI**, tick three and press **Move 3 to bin**. You go back and press **Clean 5.2 GB**. The rocks burn up, the orbit is clear, and it says how much is free now and how much more comes when the bin is emptied.
+You open CleanCore and see your storage as a planet cut open, and "17 GB free". You press **Find junk**. The rocks in its orbit turn orange while junk is found. The result says "14.2 GB to free": as rocks in space, one for each type: videos, photos, junk, apps. The bigger the rock, the more space. You press **Videos**: the rock breaks into its files, sorted by the reason why they could go. You tick two and press **Move 2.3 GB to bin**, and the rock comes back smaller. Junk is ticked already, so you press **Clean 5.2 GB**. The rocks burn up, the orbit is clear, and it says how much is free now and how much more comes when the bin is emptied.
 
 ## What it finds
 
@@ -23,6 +23,17 @@ You open CleanCore and see your storage as a planet cut open, and "17 GB free". 
 | Unused apps | Not opened for months. Remove, or archive and keep the data (Android 15 and newer, if the store of that app allows it) | No | Android asks |
 | Left by removed apps | Folders of apps that are not installed | No | Bin |
 
+## The types
+
+Every find has one type, which the person sees, and one reason, which sorts it inside the type.
+
+| Type | What is in it |
+|---|---|
+| Videos, photos, audio, documents | Files with these endings, whichever rule found them |
+| Apps | Installers, and what removed apps left |
+| Junk | All temp files. Only this type is gone at once |
+| Other files | ZIPs, old folders, backups, and what has no known ending |
+
 ## When this happens, the app does that
 
 | When | Then | Test |
@@ -34,6 +45,7 @@ You open CleanCore and see your storage as a planet cut open, and "17 GB free". 
 | A file changed after the scan | It is skipped, and the result says so | a changed file is not deleted |
 | You press **Stop** in the scan | What is found so far is shown | a stopped scan shows its finds |
 | You press **Stop** while cleaning | What is done stays done, the rest stays ticked | a stop keeps the rest ticked |
+| All files of a type go | The result is back without that rock, and Undo is there | a type that is empty closes |
 | One file cannot be deleted | The others go on. At the end it says which, and why | one failure does not stop the rest |
 | A file in the bin goes back, and its place is taken | It gets a new name beside it. Nothing is written over | restore writes over nothing |
 | Files are in the bin | It says "3 GB more on 6 January", with **Empty now** | the bin says when space comes |
@@ -60,8 +72,8 @@ You open CleanCore and see your storage as a planet cut open, and "17 GB free". 
 |---|---|---|
 | Storage | The planet, free space, bin, weekly scan | Find junk |
 | Scan | The orange rocks, how much, what it looks at now | Stop |
-| Result | Safe, and You check | Clean 5.2 GB |
-| One group | Files or photos with size, age and why. Preview | Move to bin |
+| Result | The total, and a rock for each type. An orange ring is the part that Clean takes | Clean 5.2 GB |
+| One type | Its files by reason, each reason with its size, one line and Select all. Photos and videos as pictures, the rest as a list. Preview | Move 2.3 GB to bin |
 | Unused apps | Last opened, size, archive or remove | Remove |
 | Bin | Choose files, then Restore and Delete side by side | Restore |
 | Settings and About | Access, cache limit, ages, folders to leave alone, weekly scan, rules, look, language, updates, privacy | none |
@@ -80,7 +92,8 @@ You open CleanCore and see your storage as a planet cut open, and "17 GB free". 
 From: look D1, "Planet", chosen by the user from nine drawings (`docs/design/planet.png`). Refused: tiles, a bin, a shelf (not creative enough), and anything that looks like a game for kids.
 Style: serious and calm, like a picture from a space telescope. Real light, thin lines, one orange. No cartoon outlines, no faces, no toys.
 Its own thing: **the planet with its core.** It fills half of the first screen. It is cut open, and each layer is a part of the storage in its true size: system is the core, then apps, photos and videos, other files. Tap a layer: it lights up, and the others step back. The rocks in orbit are junk: grey before the scan, orange when found. Clean: they burn up like shooting stars, and the orbit is clear. Drag: the planet turns a little.
-On the result: the planet is small, with the total beside it, and each row has a thin bar in its true size.
+On the result: **rocks,** chosen by the user from three films (refused: moons on a curve, layers of the planet). The area of a rock is its size. A pressed one breaks, the others fly away, and its files spring out of it. Chosen files fly into the button. Back: the rock returns in its new size and the total counts down. With big text they are rows, and with motion turned off nothing flies.
+Rocks: videos `#F0803F`, photos `#D9A441`, audio `#8F83B5`, documents `#6E9DB5`, apps `#C0594B`, junk `#8796A5`, other files `#7F9A72`. The same in light and dark.
 Learned from: Flighty (the one key fact in front, https://developer.apple.com/news/?id=970ncww4), Copilot Money (numbers with shape and color, https://blakecrosley.com/guides/design/copilot-money), and Files by Google (size, look, delete, and never a false big number, https://chromeunboxed.com/files-by-google-clean-purge-android).
 Icon: the planet with its core, a ring and one orange piece of junk (`docs/design/icon.svg`). In small sizes the ring is thicker.
 Letters: Heebo, for English and Hebrew. Digits of one width.
@@ -108,6 +121,7 @@ Privacy: Balanced. Finished: Strict. How much: Normal. Look and motion: Special.
 - The update is a small card (look C), Settings and About as drawn
 - Temp junk is gone at once, a person's own files wait 7 days
 - AI learns old papers first
+- What was found is sorted by type and then by reason, after the first test app
 
 ## Decided for you
 

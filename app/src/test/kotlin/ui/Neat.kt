@@ -14,6 +14,7 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.core.graphics.Insets
 import androidx.core.view.WindowInsetsCompat
+import com.cleancore.app.rocks.ROCK_TAG
 import com.cleancore.app.ui.theme.Size
 import com.cleancore.app.ui.theme.Space
 import kotlin.math.abs
@@ -33,13 +34,16 @@ val PHONE_BARS: WindowInsetsCompat =
  */
 fun ComposeContentTestRule.crooked(hasKeys: Boolean = false): List<String> {
     val page = onAllNodes(isRoot()).fetchSemanticsNodes().first().boundsInRoot
-    val things = onAllNodes(hasClickAction()).fetchSemanticsNodes().map { Thing(it, page) }.filter { it.isWhole }
+    val seen = onAllNodes(hasClickAction()).fetchSemanticsNodes().map { Thing(it, page) }
+    val all = seen.filter { it.isWhole }
+    // What lies on another one, such as a small button on a photo, has its place from that one
+    val things = all.filterNot { one -> seen.any { it.isAround(one) } }
     val texts = onAllNodes(HAS_TEXT, useUnmergedTree = true).fetchSemanticsNodes()
     val isPhonePage = onAllNodes(isDialog()).fetchSemanticsNodes().isEmpty() && page.width < 600 * density.density
     return texts.mapNotNull(::brokenText) +
-        things.filter { it.isTiny }.map { "${it.name}: too small" } +
-        (if (hasKeys) emptyList() else things.filter { it.isBareNumber }.map { "${it.name}: a number of what?" }) +
-        if (isPhonePage) places(things, page) else emptyList()
+        all.filter { it.isTiny }.map { "${it.name}: too small" } +
+        (if (hasKeys) emptyList() else all.filter { it.isBareNumber }.map { "${it.name}: a number of what?" }) +
+        if (isPhonePage) places(things.filterNot { it.isRock }, page) else emptyList()
 }
 
 private fun places(
@@ -53,11 +57,12 @@ private fun places(
         val last = (beside + one).minBy { it.end }
         val isInMiddle = abs(first.start - last.end) < 1 && first.start >= Space.l.value * 3
         val isGrid =
-            things.any {
-                it.box.bottom <= one.box.top &&
-                    it.box.left == one.box.left &&
-                    it.box.width == one.box.width
-            }
+            one.isTile ||
+                things.any {
+                    it.box.bottom <= one.box.top &&
+                        it.box.left == one.box.left &&
+                        it.box.width == one.box.width
+                }
         // A small thing alone in its row, such as a menu, stands on one of the two lines
         val isSmallAlone = beside.isEmpty() && one.box.width < page.width / 2
         val isOneEnough = isSmallAlone && (isOnLine(one.start) || isOnLine(one.end))
@@ -81,6 +86,10 @@ private class Thing(
     private val words = node.config.getOrNull(SemanticsProperties.Text)?.joinToString()
     val name = words ?: node.config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString() ?: "No name"
     val isBareNumber = words.orEmpty().let { text -> text.isNotEmpty() && text.all(Char::isDigit) }
+    val isRock = node.config.getOrNull(SemanticsProperties.TestTag) == ROCK_TAG
+
+    /** A photo in a grid. The last row can be half full. */
+    val isTile = node.size.width == node.size.height && node.size.width > Size.touchMin.value * dp + 1
     val scrolls =
         generateSequence(node.parent) { it.parent }.any { SemanticsProperties.VerticalScrollAxisRange in it.config }
     val isWhole =
@@ -96,6 +105,12 @@ private class Thing(
     private val isRtl = node.layoutInfo.layoutDirection == LayoutDirection.Rtl
     val start = (if (isRtl) page.right - box.right else box.left) / dp
     val end = (if (isRtl) box.left else page.right - box.right) / dp
+
+    fun isAround(other: Thing) =
+        other !== this &&
+            node.size.width > other.node.size.width &&
+            box.contains(other.box.center) &&
+            box.overlaps(other.box)
 }
 
 private val HAS_TEXT = SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult)

@@ -10,6 +10,7 @@ import com.cleancore.app.bin.BinKeeper
 import com.cleancore.app.clean.Cleaner
 import com.cleancore.app.clean.Cleanup
 import com.cleancore.app.crash.CrashActivity
+import com.cleancore.app.rocks.RockPicture
 import com.cleancore.app.scan.Prints
 import com.cleancore.app.scan.ScanWishes
 import com.cleancore.app.scan.Scanner
@@ -19,6 +20,7 @@ import com.cleancore.app.storage.SpaceKeeper
 import com.cleancore.app.ui.Thumbs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.launch
 
 private val Application.settingsFile by preferencesDataStore("settings")
 
@@ -48,6 +50,17 @@ class CleanCoreApp : Application() {
         if (getProcessName() != packageName) return
         CrashActivity.watch(this)
         BinJob.plan(this)
+    }
+
+    /** Before the result needs them. They are only pictures, so without them it draws them itself. */
+    fun makeRocks() {
+        scope.launch(Dispatchers.Default) {
+            try {
+                RockPicture.makeAll()
+            } catch (e: OutOfMemoryError) {
+                log("rocks", e)
+            }
+        }
     }
 
     /** Only the kind of the error. Its text can hold the name of a file. */
