@@ -202,9 +202,14 @@
         <item quantity="other">%d פריטים השתנו מאז החיפוש ולכן נשארו</item>
     </plurals>
     <plurals name="refused_stayed">
-        <item quantity="one">אנדרואיד לא אפשרה למחוק פריט אחד</item>
-        <item quantity="two">אנדרואיד לא אפשרה למחוק שני פריטים</item>
-        <item quantity="other">אנדרואיד לא אפשרה למחוק %d פריטים</item>
+        <item quantity="one">אנדרואיד לא מאפשרת למחוק פריט אחד, והוא ירד מהרשימה</item>
+        <item quantity="two">אנדרואיד לא מאפשרת למחוק שני פריטים, והם ירדו מהרשימה</item>
+        <item quantity="other">אנדרואיד לא מאפשרת למחוק %d פריטים, והם ירדו מהרשימה</item>
+    </plurals>
+    <plurals name="gone_before">
+        <item quantity="one">פריט אחד כבר לא היה שם</item>
+        <item quantity="two">שני פריטים כבר לא היו שם</item>
+        <item quantity="other">%d פריטים כבר לא היו שם</item>
     </plurals>
     <plurals name="delete_forever">
         <item quantity="one">למחוק קובץ אחד לתמיד?</item>

@@ -110,13 +110,15 @@ class Cleanup(
         }
     }
 
-    /** What went is gone from the list. What changed since the scan is too, because nobody knows what it is now. */
+    /**
+     * What went is gone from the list. What could not go is too, because pressing again would not help: it changed, it
+     * was gone already, or Android keeps it. The report says so, and the next scan looks at it again.
+     */
     private fun CleanupState.after(
         report: Report,
         next: Stage,
     ): CleanupState {
-        val changed = report.problems.filter { it.second == Problem.CHANGED }.map { it.first }
-        val out = (report.done + changed).mapTo(HashSet()) { it.id }
+        val out = (report.done + report.problems.map { it.first }).mapTo(HashSet()) { it.id }
         val left = found.filterNot { it.id in out }
         return CleanupState(next, left, ticked - out, report.takeIf { next is Stage.Found })
     }

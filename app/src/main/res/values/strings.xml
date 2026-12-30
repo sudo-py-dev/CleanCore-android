@@ -198,8 +198,12 @@
         <item quantity="other">%d things changed since the scan, so they stayed</item>
     </plurals>
     <plurals name="refused_stayed">
-        <item quantity="one">Android did not let %d thing go</item>
-        <item quantity="other">Android did not let %d things go</item>
+        <item quantity="one">Android keeps %d thing, so it is off the list</item>
+        <item quantity="other">Android keeps %d things, so they are off the list</item>
+    </plurals>
+    <plurals name="gone_before">
+        <item quantity="one">%d thing was gone already</item>
+        <item quantity="other">%d things were gone already</item>
     </plurals>
     <plurals name="delete_forever">
         <item quantity="one">Delete %d file for good?</item>

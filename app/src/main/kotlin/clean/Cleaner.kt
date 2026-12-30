@@ -15,7 +15,7 @@ import java.io.IOException
 import java.nio.file.Files
 
 /** Why something is still there. */
-enum class Problem { CHANGED, REFUSED }
+enum class Problem { CHANGED, REFUSED, GONE }
 
 /** What really happened. Nothing in here is a guess. */
 data class Report(
@@ -77,6 +77,7 @@ class Cleaner(
     ): Problem? =
         try {
             when {
+                attributes(File(finding.place.path)) == null -> Problem.GONE
                 !isSame(finding) -> Problem.CHANGED
                 !finding.group.isGone -> bin.put(finding.place, batch).let { null }
                 finding.isFolder -> if (removeEmpty(File(finding.place.path))) null else Problem.REFUSED

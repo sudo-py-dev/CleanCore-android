@@ -70,7 +70,7 @@ class CleanerTest {
             phone.file("Documents/a.pdf", text)
             phone.file("Download/a.pdf", text)
             val found = phone.scan().found
-            phone.root.resolve("Documents/a.pdf").delete()
+            phone.root.resolve("Documents/a.pdf").delete() // the one that should stay
             assertEquals(Problem.CHANGED, clean(found).problems.single().second)
             assertTrue(phone.has("Download/a.pdf"))
         }

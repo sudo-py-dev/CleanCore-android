@@ -46,7 +46,8 @@ Every find has one type, which the person sees, and one reason, which sorts it i
 | You press **Stop** in the scan | What is found so far is shown | a stopped scan shows its finds |
 | You press **Stop** while cleaning | What is done stays done, the rest stays ticked | a stop keeps the rest ticked |
 | All files of a type go | The result is back without that rock, and Undo is there | a type that is empty closes |
-| One file cannot be deleted | The others go on. At the end it says which, and why | one failure does not stop the rest |
+| One file cannot be deleted | The others go on. It says which, and why, and that file leaves the list | what cannot go leaves the list and its ticks |
+| Android does not let a chat file move to the bin | It is copied there, the copy is looked at, and only then the first one goes | a chat video goes to the bin and comes back when Android refuses a new name |
 | A file in the bin goes back, and its place is taken | It gets a new name beside it. Nothing is written over | restore writes over nothing |
 | Files are in the bin | It says "3 GB more on 6 January", with **Empty now** | the bin says when space comes |
 | The bin is emptied by hand | It asks first, and says that it cannot be undone | emptying asks first |

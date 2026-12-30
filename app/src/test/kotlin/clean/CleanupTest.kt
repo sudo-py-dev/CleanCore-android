@@ -75,6 +75,22 @@ class CleanupTest {
         }
 
     @Test
+    fun `what cannot go leaves the list and its ticks`() =
+        runBlocking {
+            phone.big("Download/old.pdf", 2_000_000)
+            phone.big("Download/older.pdf", 3_000_000)
+            val found = scanned().found
+            phone.root.resolve("Download/older.pdf").delete() // somebody else was quicker
+            phone.file(".CleanCore", "in the way") // so nothing can go into the bin
+            cleanup.tick(found.mapTo(HashSet()) { it.id }, true)
+            cleanup.clean(Kind.DOCUMENTS)
+            val after = waitFor { it.moved != null }
+            assertEquals(setOf(Problem.GONE, Problem.REFUSED), after.moved?.problems?.map { it.second }?.toSet())
+            assertEquals(0, after.found.size)
+            assertEquals(emptySet<String>(), after.ticked)
+        }
+
+    @Test
     fun `the end says what happened and keeps the rest`() =
         runBlocking {
             someJunk()
@@ -92,10 +108,10 @@ class CleanupTest {
             someJunk()
             val mayStart = CountDownLatch(1)
             val bin =
-                Bin({ listOf(phone.top) }) {
+                Bin({ listOf(phone.top) }, {
                     mayStart.await() // the cleaning waits here, so the stop always comes in the middle
                     Storage.NOW
-                }
+                })
             val slow = Cleanup(scope, { stop, _ -> phone.scan(isStopped = stop) }, Cleaner(bin, Dispatchers.IO))
             slow.startScan()
             withTimeout(20_000) { slow.state.first { it.stage is Stage.Found } }

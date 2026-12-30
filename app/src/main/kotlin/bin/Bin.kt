@@ -32,6 +32,7 @@ data class BinFile(
 class Bin(
     private val roots: () -> List<String>,
     private val now: () -> Long,
+    private val mover: Mover = Mover(),
 ) {
     /** A new batch. Nothing is made before the first file goes in. */
     fun newBatch(): Long {
@@ -46,11 +47,9 @@ class Bin(
         batch: Long,
     ) {
         val bin = File(place.root, FOLDER)
-        makeFolder(bin)
+        if (!bin.isDirectory && !bin.mkdirs()) throw FileNotFoundException("No folder")
         File(bin.parentFile, ".nomedia").createNewFile() // or its photos would show in the gallery
-        val target = File(bin, "$batch/${place.inside}")
-        makeFolder(target.parentFile)
-        Files.move(File(place.path).toPath(), target.toPath())
+        mover.move(File(place.path), File(bin, "$batch/${place.inside}"))
     }
 
     fun files(): List<BinFile> =
@@ -62,8 +61,7 @@ class Bin(
     @Throws(IOException::class)
     fun putBack(file: BinFile): Place {
         val home = freeHome(file.home)
-        makeFolder(File(home.path).parentFile)
-        Files.move(File(file.path).toPath(), File(home.path).toPath())
+        mover.move(File(file.path), File(home.path))
         return home
     }
 
@@ -90,7 +88,7 @@ class Bin(
             val file = File("$root/$FOLDER/$batch/${place.inside}")
             val about = attributes(file)
             return when {
-                about == null -> emptyList()
+                about == null || place.name.startsWith(Mover.HALF) -> emptyList()
                 about.isDirectory -> file.list().orEmpty().flatMap { look(place.child(it)) }
                 else -> listOf(BinFile(place, batch, about.size(), about.lastModifiedTime().toMillis()))
             }
@@ -106,10 +104,6 @@ class Bin(
         return generateSequence(1) { it + 1 }
             .map { home.copy(inside = "$folder${name.take(end)} ($it)${name.drop(end)}") }
             .first { !File(it.path).exists() }
-    }
-
-    private fun makeFolder(folder: File?) {
-        if (folder != null && !folder.isDirectory && !folder.mkdirs()) throw FileNotFoundException("No folder")
     }
 
     /** `delete` refuses a folder that is not empty, so this can never take a file. */
