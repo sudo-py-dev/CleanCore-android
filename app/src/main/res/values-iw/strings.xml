@@ -94,6 +94,18 @@
     <string name="why_app_gone">נשאר מאפליקציות שהוסרו</string>
     <string name="why_app_gone_about">האפליקציות שלהן לא בטלפון הזה</string>
     <string name="main_folder">התיקייה הראשית</string>
+    <!-- The AI. It is on the phone, and it only guesses -->
+    <string name="why_card">ממים, פרסומות וברכות</string>
+    <string name="why_card_about">כך חושב ה-AI. כדאי להסתכל לפני שבוחרים</string>
+    <string name="why_screenshot">צילומי מסך ישנים</string>
+    <string name="why_screenshot_about">בני יותר מחודש</string>
+    <string name="why_paper">תמונות של ניירות</string>
+    <string name="why_paper_about">קבלות, פתקים וטפסים, לפי ה-AI. ייתכן שחלקם עוד חשובים</string>
+    <string name="why_blurry">תמונות מטושטשות</string>
+    <string name="why_blurry_about">שום דבר בהן לא חד</string>
+    <string name="why_similar">תמונות כמעט זהות</string>
+    <string name="why_similar_about">צולמו באותו רגע. החדה ביותר נשארת</string>
+    <string name="looking_at_photos">ה-AI מסתכל על התמונות: %1$d מתוך %2$d</string>
     <!-- The cache of apps, and apps that nobody opens -->
     <string name="kind_cache">מטמון</string>
     <string name="kind_unused">לא בשימוש</string>

@@ -6,7 +6,6 @@ import java.io.File
 import java.io.IOException
 import java.io.InputStream
 import java.security.MessageDigest
-import java.util.concurrent.ConcurrentHashMap
 
 private const val BLOCK = 64 * 1024
 
@@ -15,11 +14,10 @@ private const val BLOCK = 64 * 1024
  * The size and time are part of the key: a changed file is read again.
  */
 class Prints(
-    private val memory: File,
+    memory: File,
     private val open: (path: String) -> InputStream = { File(it).inputStream() },
 ) {
-    private val known = ConcurrentHashMap<String, String>()
-    private val used: MutableSet<String> = ConcurrentHashMap.newKeySet()
+    private val known = Remembered(memory)
 
     suspend fun start(file: FileSeen): String? = print(file, BLOCK.toLong())
 
@@ -29,8 +27,7 @@ class Prints(
         file: FileSeen,
         limit: Long,
     ): String? {
-        val key = "${if (limit == BLOCK.toLong()) "s" else "w"}\t${file.size}\t${file.changed}\t${file.place.path}"
-        used += key
+        val key = file.keyFor(if (limit == BLOCK.toLong()) "s" else "w")
         return known[key] ?: read(file.place.path, limit)?.also { known[key] = it }
     }
 
@@ -57,30 +54,7 @@ class Prints(
             null
         }
 
-    fun load() {
-        try {
-            if (memory.exists()) {
-                memory.forEachLine { line ->
-                    val end = line.lastIndexOf('\t')
-                    if (end > 0) known[line.take(end)] = line.drop(end + 1)
-                }
-            }
-        } catch (_: IOException) {
-            known.clear() // it is only faster with it
-        }
-    }
+    fun load() = known.load()
 
-    /** Only what this scan asked for, so files that are gone are forgotten. */
-    fun save() {
-        val lines = known.filterKeys { it in used && '\n' !in it }.map { (key, print) -> "$key\t$print" }
-        try {
-            memory.parentFile?.mkdirs()
-            val next = File(memory.path + ".new")
-            next.writeText(lines.joinToString("\n"))
-            next.renameTo(memory)
-        } catch (_: IOException) {
-            // a full phone. The next scan reads the files again
-        }
-        used.clear()
-    }
+    fun save() = known.save()
 }

@@ -13,6 +13,8 @@ data class Progress(
 data class ScanResult(
     val found: List<Finding>,
     val isWhole: Boolean,
+    /** For the AI, which needs more time than the scan. */
+    val photos: Photos = Photos(),
 )
 
 /** What one scan needs to know about this phone and this person. It is read again for each scan. */
@@ -56,7 +58,7 @@ class Scanner(
                 ) + more(asked, age)
             prints.load()
             val start = seen to emptyList<Finding>()
-            val (_, found) =
+            val (rest, found) =
                 finders.fold(start) { (rest, before), finder ->
                     // After a stop the big files are still worth a look, but reading all of them is not
                     if (isStopped() && finder is CopyFinder) return@fold rest to before
@@ -66,7 +68,7 @@ class Scanner(
                     rest.without(more) to all
                 }
             prints.save()
-            ScanResult(found, !isStopped())
+            ScanResult(found, !isStopped(), Photos(photosIn(rest, owners, time), guard::mayOffer))
         }
 
     private suspend fun walk(

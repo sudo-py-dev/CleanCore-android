@@ -111,6 +111,7 @@ class Connected(
                     stack.open(Screen.of(it))
                 },
                 onClean = { app.cleanup.clean() },
+                onStopLook = app.cleanup::stopLook,
                 onScan = ::scan,
                 onUndo = app.cleanup::undo,
                 onBack = { back(Screen.RESULT) },

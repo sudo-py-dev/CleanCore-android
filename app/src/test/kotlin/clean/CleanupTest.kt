@@ -3,7 +3,15 @@ package com.cleancore.app.clean
 import com.cleancore.app.Storage
 import com.cleancore.app.bin.Bin
 import com.cleancore.app.names
+import com.cleancore.app.photos.PhotoSteps
+import com.cleancore.app.scan.FileSeen
+import com.cleancore.app.scan.Finding
+import com.cleancore.app.scan.Group
 import com.cleancore.app.scan.Kind
+import com.cleancore.app.scan.Photos
+import com.cleancore.app.scan.Place
+import com.cleancore.app.scan.Why
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.awaitCancellation
@@ -35,6 +43,8 @@ class CleanupTest {
         return waitFor { it.stage is Stage.Found }
     }
 
+    private val seen by lazy { FileSeen(Place(phone.top, "a/1.jpg"), 9, 0) }
+
     private fun someJunk() {
         phone.file("Music/a.tmp")
         phone.big("Download/old.pdf", 2_000_000)
@@ -53,6 +63,57 @@ class CleanupTest {
                     .first()
                     .place.inside,
             )
+        }
+
+    @Test
+    fun `photos of the AI come later, are not ticked, and stay out of folders that were left out`() =
+        runBlocking {
+            someJunk()
+
+            fun photo(name: String) = Finding(Place(phone.top, name), 9, 0, Group.PHOTOS, Why.CARD)
+            val goOn = CompletableDeferred<Unit>()
+            val withAi =
+                Cleanup(scope, { stop, _ ->
+                    phone
+                        .scan(
+                            isStopped = stop,
+                        ).copy(photos = Photos(listOf(seen)))
+                }, cleaner, photos = {
+                    _,
+                    tell,
+                    ->
+                    tell(PhotoSteps(1, 3, listOf(photo("a/1.jpg"))))
+                    goOn.await()
+                    tell(PhotoSteps(3, 3, listOf(photo("a/1.jpg"), photo("a/2.jpg"), photo("b/3.jpg"))))
+                })
+            withAi.startScan()
+            withTimeout(20_000) { withAi.state.first { it.looking != null } }
+            withAi.leaveOut { it.place.folder == "a" }
+            goOn.complete(Unit)
+            val state = withTimeout(20_000) { withAi.state.first { it.stage is Stage.Found && it.looking == null } }
+            assertEquals(setOf("b/3.jpg"), state.found.filter { it.group == Group.PHOTOS }.names())
+            assertEquals(setOf("Music/a.tmp"), state.chosen.names())
+        }
+
+    @Test
+    fun `without the AI the rest is still there`() =
+        runBlocking {
+            someJunk()
+            val broken =
+                Cleanup(scope, { stop, _ ->
+                    phone
+                        .scan(
+                            isStopped = stop,
+                        ).copy(photos = Photos(listOf(seen)))
+                }, cleaner, photos = {
+                    _,
+                    _,
+                    ->
+                    error("no model")
+                })
+            broken.startScan()
+            val state = withTimeout(20_000) { broken.state.first { it.stage is Stage.Found && it.looking == null } }
+            assertEquals(3, state.found.size)
         }
 
     @Test

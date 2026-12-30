@@ -33,6 +33,7 @@ You see it sorted by type: videos, photos, audio, documents, apps, unused apps, 
 | Big or old | Big files, old downloads, old chat media and backups, unpacked ZIPs, the trash of other apps | No | Bin |
 | Same file twice | Every byte is the same. One always stays | No | Bin |
 | Left by removed apps | Folders of apps that are gone | No | Bin |
+| Photos, found by the AI | Memes, ads and greetings, old screenshots, blurry photos, and nearly the same photo taken at one moment | No | Bin |
 | App cache | Apps with more than 20 MB of it. Your data in the app stays | Yes, when the switch for it is on | Gone at once |
 | Unused apps | Not opened for months. Android 15 and newer can also keep the data | No | Android asks |
 
@@ -45,6 +46,10 @@ You see it sorted by type: videos, photos, audio, documents, apps, unused apps, 
 - **Folders to leave alone:** choose them in Settings, and CleanCore never looks in them.
 
 "Old" means not changed for 6 months. Android does not say when a file was last opened. In Settings you choose 3, 6, 12 or 24 months.
+
+## The AI
+
+A small model looks at photos older than a month, on your phone and only there. It can be wrong: on ordinary photos that it was not taught with, about 1 of 100 was called junk. So it only suggests, and never ticks anything. Each photo is looked at once.
 
 ## Privacy
 

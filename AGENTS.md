@@ -27,6 +27,7 @@ app/src/main/kotlin/
   rocks/                    Packing (where each rock is), RockPicture (its stone), Rocks, RockMemory (between two screens)
   cache/                    Steps finds the way to "Clear cache" and presses only words it knows. CacheService does it, Veil is its cover
   apps/                     size, cache and last use of apps, and Remover, which lets Android ask
+  photos/                   PhotoLook goes through the photos after the scan. Eye asks the models, Similar finds one moment
   shizuku/                  Helper runs in a process that Shizuku starts. Everything works without it
   storage/                  the first screen (Used: the parts of the storage)
   planet/                   Shape (where things are), Surface (the ground), Drawing, Planet
@@ -42,6 +43,7 @@ app/src/main/kotlin/
 - Only temp files go without the bin. A rule there must be sure that no person made the file.
 - Every finding goes through `Guard`. What it protects is never offered, whoever found it.
 - In Android's settings press only what `Words` names, and never "Clear all data". A new brand gets a test in `StepsTest`.
+- What the AI says is never ticked. A new model gets a new `KEY` in `PhotoLook`, its measured mistakes in the README, and its SHA-256 in `NOTICE.md`.
 - `Cleaner` looks at each file again right before it goes.
 - No code or lists from SD Maid: its license is GPL, and ours is MIT.
 - Sizes, colors and times are in `ui/theme`. Texts are in `strings.xml`, in English and Hebrew, in the same commit.

@@ -16,10 +16,12 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -27,6 +29,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import com.cleancore.app.R
 import com.cleancore.app.clean.CleanupState
+import com.cleancore.app.clean.Looking
 import com.cleancore.app.rocks.Rock
 import com.cleancore.app.rocks.RockMemory
 import com.cleancore.app.rocks.Rocks
@@ -34,11 +37,13 @@ import com.cleancore.app.rocks.rocksOf
 import com.cleancore.app.scan.Kind
 import com.cleancore.app.storage.BigNumber
 import com.cleancore.app.ui.BIG_TEXT
+import com.cleancore.app.ui.IconAction
 import com.cleancore.app.ui.MainButton
 import com.cleancore.app.ui.Message
 import com.cleancore.app.ui.Page
 import com.cleancore.app.ui.RowLine
 import com.cleancore.app.ui.RowsCard
+import com.cleancore.app.ui.atEdge
 import com.cleancore.app.ui.counted
 import com.cleancore.app.ui.isWide
 import com.cleancore.app.ui.sizeText
@@ -50,6 +55,7 @@ class ResultActions(
     val onClean: () -> Unit = {},
     val onScan: () -> Unit = {},
     val onUndo: () -> Unit = {},
+    val onStopLook: () -> Unit = {},
     val onBack: () -> Unit = {},
 )
 
@@ -148,12 +154,30 @@ private fun KindRows(
     }
 }
 
+/** The AI is slower than the scan, and nobody has to wait for it. */
+@Composable
+private fun LookingLine(
+    looking: Looking,
+    onStop: () -> Unit,
+) = Row(verticalAlignment = Alignment.CenterVertically) {
+    Column(Modifier.weight(1f), Arrangement.spacedBy(Space.xs)) {
+        Text(
+            stringResource(R.string.looking_at_photos, looking.done, looking.total),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        LinearProgressIndicator({ looking.done.toFloat() / looking.total.coerceAtLeast(1) }, Modifier.fillMaxWidth())
+    }
+    IconAction(R.drawable.ic_close, stringResource(R.string.stop), Modifier.atEdge(end = true), onStop)
+}
+
 @Composable
 private fun Bottom(
     state: CleanupState,
     actions: ResultActions,
 ) {
     Moved(state.moved, actions.onUndo)
+    state.looking?.let { LookingLine(it, actions.onStopLook) }
     if (state.found.isEmpty()) {
         MainButton(R.drawable.ic_refresh, stringResource(R.string.scan_again), actions.onScan)
     } else {

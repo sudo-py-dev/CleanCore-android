@@ -1,16 +1,20 @@
 package com.cleancore.app.clean
 
+import com.cleancore.app.photos.PhotoSteps
 import com.cleancore.app.scan.Finding
 import com.cleancore.app.scan.Group
 import com.cleancore.app.scan.Kind
+import com.cleancore.app.scan.Photos
 import com.cleancore.app.scan.Progress
 import com.cleancore.app.scan.ScanResult
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.util.concurrent.CopyOnWriteArrayList
 
 /** What the app does now. It is one thing at a time, so nothing can be scanned and cleaned together. */
 sealed interface Stage {
@@ -42,15 +46,24 @@ sealed interface Stage {
     data object Failed : Stage
 }
 
+data class Looking(
+    val done: Int,
+    val total: Int,
+)
+
 data class CleanupState(
     val stage: Stage = Stage.Ready,
     val found: List<Finding> = emptyList(),
     val ticked: Set<String> = emptySet(),
     /** What just went to the bin from one type. It can be undone. */
     val moved: Report? = null,
+    /** The AI looks at photos, after the scan and beside everything else. Null when it does not. */
+    val looking: Looking? = null,
 ) {
     val chosen get() = found.filter { it.id in ticked }
 }
+
+private fun List<Finding>.bySize() = sortedByDescending { it.size }
 
 /** Pressing again can help with these. */
 private val STAYS_IN_LIST = setOf(Problem.KEPT, Problem.CACHE)
@@ -62,13 +75,20 @@ class Cleanup(
     private val cleaner: Cleaner,
     /** False for what cannot go now, because a switch is off. It is shown and not ticked. */
     private val isReady: (Group) -> Boolean = { true },
+    private val photos: suspend (Photos, tell: (PhotoSteps) -> Unit) -> Unit = { _, _ -> },
     private val onError: (action: String, error: Throwable) -> Unit = { _, _ -> },
 ) {
     private val now = MutableStateFlow(CleanupState())
     val state = now.asStateFlow()
+    private var look: Job? = null // why: a new scan ends the old look
+
+    /** Folders that the person left out while the look goes on. */
+    private val leftOut = CopyOnWriteArrayList<(Finding) -> Boolean>()
 
     fun startScan() {
         if (isBusy()) return
+        look?.cancel()
+        leftOut.clear()
         now.value = CleanupState(Stage.Scanning())
         launch("scan") {
             val result =
@@ -79,8 +99,36 @@ class Cleanup(
                     }
                 }
             val safe = result.found.filter { it.group.isSafe && isReady(it.group) }.mapTo(HashSet()) { it.id }
-            now.value = CleanupState(Stage.Found(result.isWhole), result.found.sortedByDescending { it.size }, safe)
+            now.value = CleanupState(Stage.Found(result.isWhole), result.found.bySize(), safe)
+            if (result.photos.files.isNotEmpty()) look(result.photos)
         }
+    }
+
+    /** What it finds comes to the others, and is never ticked. What is there already keeps its tick. */
+    private fun look(all: Photos) {
+        look =
+            scope.launch {
+                val shown = HashSet<String>()
+                try {
+                    photos(all) { steps ->
+                        val new = steps.found?.filter { one -> shown.add(one.id) && leftOut.none { it(one) } }.orEmpty()
+                        now.update { state ->
+                            val found = if (new.isEmpty()) state.found else (state.found + new).bySize()
+                            state.copy(found = found, looking = Looking(steps.done, steps.total))
+                        }
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Throwable) {
+                    onError("photos", e) // why: without the AI everything else is still true
+                } finally {
+                    now.update { it.copy(looking = null) }
+                }
+            }
+    }
+
+    fun stopLook() {
+        look?.cancel()
     }
 
     /** What is found so far is shown, and what is done stays done. */
@@ -104,7 +152,7 @@ class Cleanup(
         val found = before.stage as? Stage.Found ?: return
         val chosen = before.chosen.filter { kind == null || it.kind == kind }
         if (chosen.isEmpty()) return
-        now.value = before.copy(stage = Stage.Cleaning(0, chosen.size, kind = kind), moved = null)
+        now.update { it.copy(stage = Stage.Cleaning(0, chosen.size, kind = kind), moved = null) }
         launch("clean") {
             val report =
                 cleaner.clean(chosen) { done ->
@@ -127,7 +175,7 @@ class Cleanup(
         val tried = (report.done + report.problems.map { it.first }).mapTo(HashSet()) { it.id }
         val kept = report.problems.filter { it.second in STAYS_IN_LIST }.mapTo(HashSet()) { it.first.id }
         val left = found.filter { it.id !in tried || it.id in kept }
-        return CleanupState(next, left, ticked - tried, report.takeIf { next is Stage.Found })
+        return copy(stage = next, found = left, ticked = ticked - tried, moved = report.takeIf { next is Stage.Found })
     }
 
     /** Brings back what just went to the bin. */
@@ -136,22 +184,26 @@ class Cleanup(
         now.update { it.copy(moved = null) }
         launch("undo") {
             val back = cleaner.undo(report)
-            now.update { it.copy(found = (it.found + back).sortedByDescending { one -> one.size }) }
+            now.update { it.copy(found = (it.found + back).bySize()) }
         }
     }
 
     fun forgetMoved() = now.update { it.copy(moved = null) }
 
     /** Never offered again: this folder and all in it. */
-    fun leaveOut(isIn: (Finding) -> Boolean) =
+    fun leaveOut(isIn: (Finding) -> Boolean) {
+        leftOut += isIn
         now.update { state ->
             val left = state.found.filterNot(isIn)
             state.copy(found = left, ticked = state.ticked intersect left.mapTo(HashSet()) { it.id })
         }
+    }
 
     /** Back to the first screen. Work that runs goes on. */
     fun close() {
-        if (!isBusy()) now.value = CleanupState()
+        if (isBusy()) return
+        look?.cancel()
+        now.value = CleanupState()
     }
 
     /** Back from "done" to what is still there. */

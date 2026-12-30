@@ -1,5 +1,9 @@
 # Changes
 
+## 0.0.3
+
+- An AI on the phone looks at your photos after the scan: memes, ads and greetings, old screenshots, blurry photos, and nearly the same photo taken at one moment. It only suggests.
+
 ## 0.0.2
 
 - Clears the cache of apps with one press. For that you turn on one switch, and a touch on the screen stops it.

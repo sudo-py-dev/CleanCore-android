@@ -22,12 +22,15 @@ import com.cleancore.app.clean.Cleanup
 import com.cleancore.app.clean.PhoneAppWork
 import com.cleancore.app.clean.seenNow
 import com.cleancore.app.crash.CrashActivity
+import com.cleancore.app.photos.PhoneEye
+import com.cleancore.app.photos.PhotoLook
 import com.cleancore.app.rocks.RockPicture
 import com.cleancore.app.scan.Age
 import com.cleancore.app.scan.Finder
 import com.cleancore.app.scan.Finding
 import com.cleancore.app.scan.Group
 import com.cleancore.app.scan.Prints
+import com.cleancore.app.scan.Remembered
 import com.cleancore.app.scan.ScanWishes
 import com.cleancore.app.scan.Scanner
 import com.cleancore.app.scan.isIn
@@ -54,7 +57,9 @@ class CleanCoreApp : Application() {
     val bin by lazy { Bin(phone::roots, System::currentTimeMillis, shizuku.mover()) }
     val space by lazy { SpaceKeeper(scope, io, ::log) { phone.used(readAccess()) } }
     val binKeeper by lazy { BinKeeper(bin, scope, io, ::log, onChange = { space.refresh() }) }
-    val cleanup by lazy { Cleanup(scope, scanner::scan, cleaner, { it != Group.CACHE || caches.isReady }, ::log) }
+    val cleanup by lazy {
+        Cleanup(scope, scanner::scan, cleaner, { it != Group.CACHE || caches.isReady }, photoLook::look, ::log)
+    }
     val shizuku by lazy { Shizuku(this) }
     val remover by lazy { Remover(this) }
     private val apps by lazy { InstalledApps(this, { readAccess().usage }, System::currentTimeMillis) }
@@ -64,6 +69,8 @@ class CleanCoreApp : Application() {
             if (HIDDEN.any { place.inside.startsWith("$it/") }) shizuku.look(place) else seenNow(place)
         }
     }
+
+    private val photoLook by lazy { PhotoLook(io, Remembered(noBackupFilesDir.resolve("photos"))) { PhoneEye(assets) } }
 
     private val scanner by lazy {
         val prints = Prints(noBackupFilesDir.resolve("prints"))

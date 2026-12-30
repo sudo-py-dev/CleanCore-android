@@ -15,6 +15,9 @@ enum class Group(
     COPIES,
     LEFT,
 
+    /** A guess of the AI, so it is never ticked. */
+    PHOTOS,
+
     /** Ticked only when CleanCore can press the button for it. */
     CACHE(isSafe = true, isGone = true),
 
@@ -49,6 +52,11 @@ enum class Why(
     COPY(R.string.why_copy, R.string.why_copy_about),
     CHAT_COPY(R.string.why_chat_copy, R.string.why_chat_copy_about),
     APP_GONE(R.string.why_app_gone, R.string.why_app_gone_about),
+    CARD(R.string.why_card, R.string.why_card_about),
+    SCREENSHOT(R.string.why_screenshot, R.string.why_screenshot_about),
+    PAPER(R.string.why_paper, R.string.why_paper_about),
+    BLURRY(R.string.why_blurry, R.string.why_blurry_about),
+    SIMILAR(R.string.why_similar, R.string.why_similar_about),
     APP_CACHE(R.string.why_app_cache, R.string.why_app_cache_about),
     UNUSED(R.string.why_unused, R.string.why_unused_about),
 }

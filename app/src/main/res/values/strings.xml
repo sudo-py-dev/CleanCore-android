@@ -95,6 +95,18 @@
     <string name="why_app_gone">Left by removed apps</string>
     <string name="why_app_gone_about">Their apps are not on this phone</string>
     <string name="main_folder">the main folder</string>
+    <!-- The AI. It is on the phone, and it only guesses -->
+    <string name="why_card">Memes, ads and greetings</string>
+    <string name="why_card_about">The AI thinks so. Look before you choose</string>
+    <string name="why_screenshot">Old screenshots</string>
+    <string name="why_screenshot_about">Older than a month</string>
+    <string name="why_paper">Photos of papers</string>
+    <string name="why_paper_about">Receipts, notes and forms, says the AI. Some may still matter</string>
+    <string name="why_blurry">Blurry photos</string>
+    <string name="why_blurry_about">Nothing on them is sharp</string>
+    <string name="why_similar">Nearly the same photo</string>
+    <string name="why_similar_about">Taken at the same moment. The sharpest one stays</string>
+    <string name="looking_at_photos">The AI looks at your photos: %1$d of %2$d</string>
     <!-- The cache of apps, and apps that nobody opens -->
     <string name="kind_cache">App cache</string>
     <string name="kind_unused">Unused apps</string>

@@ -54,6 +54,8 @@ Every find has one type, which the person sees, and one reason, which sorts it i
 | Files are in the bin | It says "3 GB more on 6 January", with **Empty now** | the bin says when space comes |
 | The bin is emptied by hand | It asks first, and says that it cannot be undone | emptying asks first |
 | A folder has a `.nomedia` file or is empty but belongs to an installed app | It is left alone | folders of installed apps stay |
+| A photo is only a guess of the AI | It is listed, and never ticked | photos of the AI come later, are not ticked, and stay out of folders that were left out |
+| Several photos of one moment look alike | The sharpest stays, the others are suggested | of nearly equal photos the sharpest stays |
 | It is not sure whose folder it is | Listed as "not sure", never ticked | an unknown folder is never ticked |
 | No access to all files | One button that opens the right switch. Unused apps still works | no access explains itself |
 | Accessibility is off, or blocked by Advanced Protection | All else works. The cache says why, and offers Shizuku or opens the biggest apps for you to clear by hand | without accessibility the rest works |

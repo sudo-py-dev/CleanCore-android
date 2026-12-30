@@ -11,6 +11,7 @@ import com.cleancore.app.clean.CleaningScreen
 import com.cleancore.app.clean.CleanupState
 import com.cleancore.app.clean.DoneActions
 import com.cleancore.app.clean.DoneScreen
+import com.cleancore.app.clean.Looking
 import com.cleancore.app.clean.Problem
 import com.cleancore.app.clean.Report
 import com.cleancore.app.clean.Stage
@@ -67,6 +68,11 @@ class CleaningPicturesTest(
 
     @Test fun result() = draw("3-result") { ResultScreen(Samples.result, true, RockMemory(), ResultActions()) }
 
+    @Test fun resultWithAi() {
+        val state = Samples.result.copy(looking = Looking(1_240, 3_612))
+        draw("3-result-ai") { ResultScreen(state, true, RockMemory(), ResultActions()) }
+    }
+
     /** Stopped, and only small finds of two types. */
     @Test fun fewFound() {
         val few = found.filter { it.kind == Kind.JUNK || it.kind == Kind.DOCUMENTS }
@@ -97,6 +103,8 @@ class CleaningPicturesTest(
     @Test fun junk() = kind("4-junk", Kind.JUNK)
 
     @Test fun apps() = kind("4-apps", Kind.APPS)
+
+    @Test fun photos() = kind("4-photos", Kind.PHOTOS)
 
     @Test fun cache() = kind("4-cache", Kind.CACHE)
 
