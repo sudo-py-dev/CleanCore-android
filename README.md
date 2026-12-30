@@ -47,6 +47,10 @@ You see it sorted by type: videos, photos, audio, documents, apps, unused apps, 
 
 "Old" means not changed for 6 months. Android does not say when a file was last opened. In Settings you choose 3, 6, 12 or 24 months.
 
+## Smaller videos
+
+Open a big video and press **Make smaller**. It says first how much that would save. The new video is checked, and only when it is whole and at least 20% smaller does it take the place of the original, which waits in the bin for 7 days. Videos in 4K become Full HD, and HDR colors become ordinary ones.
+
 ## The AI
 
 A small model looks at photos older than a month, on your phone and only there. It can be wrong: on ordinary photos that it was not taught with, about 1 of 100 was called junk. So it only suggests, and never ticks anything. Each photo is looked at once.
@@ -61,9 +65,10 @@ Everything happens on your phone. CleanCore has no internet permission, no ads a
 | List of apps | To know which folders belong to an app that is still here |
 | Usage access, only when you turn it on | To show how big the apps and their caches are, and which you do not open |
 | Accessibility, only when you turn it on | To press “Clear cache” in Android's settings. It sees only those pages, and works only while you clean |
+| Notes, only when you turn it on | Once a week it says how much could go. It deletes nothing |
 | Ask to remove apps | For unused apps that you choose. Android asks you each time |
 | [Shizuku](https://shizuku.rikka.app), an extra | Clears the cache without opening pages, and finds hidden folders of removed apps |
-| Start with the phone | The bin lets files go after 7 days |
+| Start with the phone | The bin lets files go after 7 days, and the weekly look goes on |
 
 The bin is the folder `.CleanCore` in your storage. It stays when you remove the app, so nothing is lost. Other apps with access to all files can see it.
 

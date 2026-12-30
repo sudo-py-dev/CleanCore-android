@@ -85,6 +85,8 @@ dependencies {
     implementation(libs.lifecycle.compose)
     implementation(libs.datastore)
     implementation(libs.litert)
+    implementation(libs.media3.effect)
+    implementation(libs.media3.transformer)
     implementation(libs.shizuku.api)
     implementation(libs.shizuku.provider)
 

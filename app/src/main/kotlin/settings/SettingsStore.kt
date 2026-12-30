@@ -3,6 +3,7 @@ package com.cleancore.app.settings
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
@@ -28,6 +29,8 @@ data class Settings(
     /** A language code, or empty for the language of the phone. Android 13 and newer keep it themselves. */
     val language: String = "",
     val oldMonths: Int = 6,
+    /** Look once a week what could go, and say it. */
+    val weekly: Boolean = false,
     /** The full ways of folders where nothing is ever looked at. */
     val leaveAlone: Set<String> = emptySet(),
 )
@@ -46,6 +49,8 @@ class SettingsStore(
     fun setLanguage(value: String) = change { it[LANGUAGE] = value }
 
     fun setOldMonths(value: Int) = change { it[MONTHS] = value }
+
+    fun setWeekly(value: Boolean) = change { it[WEEKLY] = value }
 
     fun leaveAlone(folder: String) = change { it[ALONE] = it[ALONE].orEmpty() + folder }
 
@@ -66,6 +71,7 @@ class SettingsStore(
             appearance = Appearance.entries.find { it.name == saved[APPEARANCE] } ?: first.appearance,
             language = saved[LANGUAGE] ?: first.language,
             oldMonths = saved[MONTHS]?.takeIf { it in OLD_MONTHS } ?: first.oldMonths,
+            weekly = saved[WEEKLY] ?: first.weekly,
             leaveAlone = saved[ALONE] ?: first.leaveAlone,
         )
     }
@@ -74,6 +80,7 @@ class SettingsStore(
         val APPEARANCE = stringPreferencesKey("appearance")
         val LANGUAGE = stringPreferencesKey("language")
         val MONTHS = intPreferencesKey("oldMonths")
+        val WEEKLY = booleanPreferencesKey("weekly")
         val ALONE = stringSetPreferencesKey("leaveAlone")
     }
 }

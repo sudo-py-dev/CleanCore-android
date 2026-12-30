@@ -18,6 +18,7 @@ import com.cleancore.app.ui.Group
 import com.cleancore.app.ui.Page
 import com.cleancore.app.ui.PressRow
 import com.cleancore.app.ui.RowLine
+import com.cleancore.app.ui.SwitchRow
 import com.cleancore.app.ui.theme.Appearance
 import com.cleancore.app.ui.theme.Space
 
@@ -25,6 +26,7 @@ class SettingsActions(
     val onAppearance: (Appearance) -> Unit = {},
     val onLanguage: (String) -> Unit = {},
     val onMonths: (Int) -> Unit = {},
+    val onWeekly: (Boolean) -> Unit = {},
     val onFolders: () -> Unit = {},
     val onAccess: () -> Unit = {},
     val onAbout: () -> Unit = {},
@@ -69,6 +71,15 @@ fun SettingsScreen(
                     stringResource(R.string.folders_alone),
                     folders,
                     onClick = actions.onFolders,
+                )
+            }
+            Group(stringResource(R.string.weekly)) {
+                SwitchRow(
+                    R.drawable.ic_notifications,
+                    stringResource(R.string.weekly_tell),
+                    stringResource(R.string.weekly_about),
+                    settings.weekly,
+                    actions.onWeekly,
                 )
             }
             Group(stringResource(R.string.support)) {

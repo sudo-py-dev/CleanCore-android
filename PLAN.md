@@ -19,7 +19,7 @@ You open CleanCore and see your storage as a planet cut open, and "17 GB free". 
 | Old and big | Large files, old downloads, folders unchanged for long, chat media and old chat backups, unpacked ZIPs, trash of other apps | No | Bin |
 | Photos, found by AI | Memes, ads, greetings, old screenshots, blurry, similar photos, old papers | No | Bin |
 | Same file twice | Every byte is the same. One always stays | No | Bin |
-| Videos to make smaller | Big videos. The saving is an estimate | No | The original goes to the bin |
+| Videos to make smaller | A button on each video. The saving is an estimate | No | The original goes to the bin |
 | Unused apps | Not opened for months. Remove, or archive and keep the data (Android 15 and newer, if the store of that app allows it) | No | Android asks |
 | Left by removed apps | Folders of apps that are not installed | No | Bin |
 
@@ -145,6 +145,7 @@ Privacy: Balanced. Finished: Strict. How much: Normal. Look and motion: Special.
 - Android does not say when a file was last opened. "Old" is when it was last changed
 - Clearing cache presses buttons in Android's settings, which differ by brand. Each brand must be tried on a real phone
 - When two apps in a row did not let their cache go, CleanCore does not open the others. It says which are left
+- A smaller video has no HDR and no more than Full HD. Where it was filmed may be lost
 - The AI guesses, and will be wrong sometimes. In WAKit about 1 of 100 ordinary photos was listed by mistake
 - The bin is a normal folder: other apps with access to all files can see it
 

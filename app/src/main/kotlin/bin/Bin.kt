@@ -96,7 +96,8 @@ class Bin(
         return File(root, "$FOLDER/$batch").list().orEmpty().flatMap { look(Place(root, it)) }
     }
 
-    private fun freeHome(home: Place): Place {
+    /** The same place, or a new name beside the file that is there. */
+    fun freeHome(home: Place): Place {
         if (!File(home.path).exists()) return home
         val name = home.name
         val end = name.lastIndexOf('.').takeIf { it > 0 } ?: name.length

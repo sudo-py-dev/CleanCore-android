@@ -16,6 +16,8 @@
         tools:ignore="ProtectedPermissions" />
     <!-- The bin lets files go after 7 days, also when the phone was started again -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- One note a week, when the person turned it on -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Asks Android to remove or archive an app. Android always asks the person first -->
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
 
@@ -65,6 +67,10 @@
             android:exported="true"
             android:multiprocess="false"
             android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+        <service
+            android:name=".weekly.WeeklyJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
         <service
             android:name=".bin.BinJob"
             android:exported="false"

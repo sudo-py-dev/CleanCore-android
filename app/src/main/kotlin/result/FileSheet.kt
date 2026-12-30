@@ -43,6 +43,8 @@ class SheetActions(
     val onOpen: () -> Boolean = { true },
     /** Null at the top of the storage: that folder is everything. */
     val onLeaveAlone: (() -> Unit)? = null,
+    /** Only for a video: makes it smaller. */
+    val onShrink: (() -> Unit)? = null,
     /** Only for an app, and only when Android can do it. */
     val onArchive: (() -> Unit)? = null,
     val onClose: () -> Unit = {},
@@ -105,6 +107,9 @@ private fun Buttons(
     if (!one.isFolder) {
         val text = if (one.place.isApp) R.string.app_page_of else R.string.open_file
         SideButton(R.drawable.ic_open_in_new, stringResource(text), { isRefused = !actions.onOpen() })
+    }
+    if (actions.onShrink != null) {
+        SideButton(R.drawable.ic_compress, stringResource(R.string.shrink), actions.onShrink)
     }
     if (actions.onArchive != null) {
         SideButton(R.drawable.ic_mobile_arrow_down, stringResource(R.string.archive), actions.onArchive)

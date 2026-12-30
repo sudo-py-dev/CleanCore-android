@@ -1,8 +1,11 @@
 package com.cleancore.app
 
+import android.Manifest
 import android.content.Intent
+import android.os.Build
 import android.provider.DocumentsContract
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.result.contract.ActivityResultContracts.OpenDocumentTree
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -22,6 +25,7 @@ import com.cleancore.app.settings.FoldersScreen
 import com.cleancore.app.settings.Settings
 import com.cleancore.app.settings.aloneFolders
 import com.cleancore.app.settings.pathOf
+import com.cleancore.app.weekly.canNote
 
 /** The folders to leave alone, with Android's own window to choose one. */
 @Composable
@@ -75,3 +79,28 @@ fun accessActions(
     { activity.openAppPage() },
     onBack,
 )
+
+/** Without notes the weekly look has no way to tell. Android asks once, and after a "no" only its own page helps. */
+@Composable
+fun weeklySwitch(
+    activity: MainActivity,
+    onTurn: (Boolean) -> Unit,
+): (Boolean) -> Unit {
+    fun openNotes() {
+        val page = Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+        activity.tryToOpen(page.putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, activity.packageName))
+    }
+    val asking =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { isAllowed ->
+            onTurn(isAllowed)
+            if (!isAllowed) openNotes()
+        }
+    return { isOn ->
+        when {
+            !isOn || activity.canNote() -> onTurn(isOn)
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU ->
+                asking.launch(Manifest.permission.POST_NOTIFICATIONS)
+            else -> openNotes()
+        }
+    }
+}

@@ -28,6 +28,8 @@ app/src/main/kotlin/
   cache/                    Steps finds the way to "Clear cache" and presses only words it knows. CacheService does it, Veil is its cover
   apps/                     size, cache and last use of apps, and Remover, which lets Android ask
   photos/                   PhotoLook goes through the photos after the scan. Eye asks the models, Similar finds one moment
+  shrink/                   Shrinker makes a video smaller: read, make, check, then change places. Media3Maker does the work
+  weekly/                   the look once a week, and its note
   shizuku/                  Helper runs in a process that Shizuku starts. Everything works without it
   storage/                  the first screen (Used: the parts of the storage)
   planet/                   Shape (where things are), Surface (the ground), Drawing, Planet

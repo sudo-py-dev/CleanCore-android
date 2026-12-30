@@ -1,6 +1,7 @@
 package com.cleancore.app
 
 import android.app.Application
+import android.media.MediaScannerConnection
 import android.os.Build
 import android.util.Log
 import androidx.annotation.RequiresApi
@@ -29,18 +30,25 @@ import com.cleancore.app.scan.Age
 import com.cleancore.app.scan.Finder
 import com.cleancore.app.scan.Finding
 import com.cleancore.app.scan.Group
+import com.cleancore.app.scan.Place
 import com.cleancore.app.scan.Prints
 import com.cleancore.app.scan.Remembered
 import com.cleancore.app.scan.ScanWishes
 import com.cleancore.app.scan.Scanner
 import com.cleancore.app.scan.isIn
 import com.cleancore.app.settings.SettingsStore
+import com.cleancore.app.settings.inLanguage
 import com.cleancore.app.shizuku.HIDDEN
 import com.cleancore.app.shizuku.HiddenFinder
 import com.cleancore.app.shizuku.Shizuku
+import com.cleancore.app.shrink.Media3Maker
+import com.cleancore.app.shrink.Shrinker
 import com.cleancore.app.storage.Phone
 import com.cleancore.app.storage.SpaceKeeper
 import com.cleancore.app.ui.Thumbs
+import com.cleancore.app.weekly.WeeklyJob
+import com.cleancore.app.weekly.WeeklyScan
+import com.cleancore.app.weekly.noteJunk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
@@ -49,16 +57,16 @@ private val Application.settingsFile by preferencesDataStore("settings")
 
 /** What lives as long as the app. A scan or a cleaning belongs here, so it goes on when its screen is gone. */
 class CleanCoreApp : Application() {
-    private val scope = MainScope()
-    private val io = Dispatchers.IO
-    val settings by lazy { SettingsStore(settingsFile, scope) }
+    val background = MainScope()
+    val io = Dispatchers.IO
+    val settings by lazy { SettingsStore(settingsFile, background) }
     val phone by lazy { Phone(this) }
     val thumbs by lazy { Thumbs(io, apps::icon) }
     val bin by lazy { Bin(phone::roots, System::currentTimeMillis, shizuku.mover()) }
-    val space by lazy { SpaceKeeper(scope, io, ::log) { phone.used(readAccess()) } }
-    val binKeeper by lazy { BinKeeper(bin, scope, io, ::log, onChange = { space.refresh() }) }
+    val space by lazy { SpaceKeeper(background, io, ::log) { phone.used(readAccess()) } }
+    val binKeeper by lazy { BinKeeper(bin, background, io, ::log, onChange = { space.refresh() }) }
     val cleanup by lazy {
-        Cleanup(scope, scanner::scan, cleaner, { it != Group.CACHE || caches.isReady }, photoLook::look, ::log)
+        Cleanup(background, scanner::scan, cleaner, { it != Group.CACHE || caches.isReady }, photoLook::look, ::log)
     }
     val shizuku by lazy { Shizuku(this) }
     val remover by lazy { Remover(this) }
@@ -71,6 +79,18 @@ class CleanCoreApp : Application() {
     }
 
     private val photoLook by lazy { PhotoLook(io, Remembered(noBackupFilesDir.resolve("photos"))) { PhoneEye(assets) } }
+
+    val shrinker by lazy {
+        Shrinker(background, io, bin, Media3Maker(this), onDone = ::smaller) { log("shrink", it) }
+    }
+    val weekly by lazy {
+        WeeklyScan(
+            { isStopped -> scanner.scan(isStopped) {} },
+            { inLanguage(settings.state.value.language).noteJunk(it) },
+        ) {
+            log("weekly", it)
+        }
+    }
 
     private val scanner by lazy {
         val prints = Prints(noBackupFilesDir.resolve("prints"))
@@ -100,19 +120,35 @@ class CleanCoreApp : Application() {
         if (getProcessName() != packageName) return
         CrashActivity.watch(this)
         BinJob.plan(this)
+        WeeklyJob.plan(this, settings.state.value.weekly)
+    }
+
+    fun setWeekly(isOn: Boolean) {
+        settings.setWeekly(isOn)
+        WeeklyJob.plan(this, isOn)
+    }
+
+    /** The gallery hears about it, and the big one is not offered any more. */
+    private fun smaller(
+        old: Place,
+        new: Place,
+    ) {
+        MediaScannerConnection.scanFile(this, arrayOf(old.path, new.path), null, null)
+        cleanup.leaveOut { it.place == old }
+        binKeeper.refresh()
     }
 
     /** The app goes, and its data and its place stay. */
     @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
     fun archive(one: Finding) {
-        scope.launch {
+        background.launch {
             if (remover.archive(one.place.inside) == Removed.GONE) cleanup.leaveOut { it.id == one.id }
         }
     }
 
     /** Before the result needs them. They are only pictures, so without them it draws them itself. */
     fun makeRocks() {
-        scope.launch(Dispatchers.Default) {
+        background.launch(Dispatchers.Default) {
             try {
                 RockPicture.makeAll()
             } catch (e: OutOfMemoryError) {

@@ -26,6 +26,9 @@ import com.cleancore.app.scan.Group
 import com.cleancore.app.scan.Kind
 import com.cleancore.app.scan.Progress
 import com.cleancore.app.scan.ScanScreen
+import com.cleancore.app.shrink.Shrink
+import com.cleancore.app.shrink.ShrinkSheet
+import com.cleancore.app.shrink.WhyNot
 import com.cleancore.app.storage.BinSum
 import com.cleancore.app.storage.StorageActions
 import com.cleancore.app.storage.StorageScreen
@@ -124,7 +127,20 @@ class CleaningPicturesTest(
 
     @Test fun otherFiles() = kind("4-other", Kind.OTHER)
 
-    @Test fun oneFile() = draw("4-file") { FileSheet(found.first(), Samples.picture, SheetActions({ false }, {})) }
+    @Test fun oneFile() = draw("4-file") { FileSheet(found.first(), Samples.picture, SheetActions({ false }, {}, {})) }
+
+    private fun shrink(
+        name: String,
+        state: Shrink,
+    ) = draw(name) { ShrinkSheet(state, {}, {}) }
+
+    @Test fun shrinkAsks() = shrink("4-shrink-ask", Shrink.Ask(958_000_000, 310_000_000))
+
+    @Test fun shrinkWorks() = shrink("4-shrink-works", Shrink.Working(43))
+
+    @Test fun shrinkIsDone() = shrink("4-shrink-done", Shrink.Done(958_000_000, 298_000_000))
+
+    @Test fun shrinkHasNoSpace() = shrink("4-shrink-no", Shrink.No(WhyNot.NO_SPACE, 420_000_000))
 
     @Test fun oneCopy() =
         draw(

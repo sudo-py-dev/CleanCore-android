@@ -107,6 +107,23 @@
     <string name="why_similar">Nearly the same photo</string>
     <string name="why_similar_about">Taken at the same moment. The sharpest one stays</string>
     <string name="looking_at_photos">The AI looks at your photos: %1$d of %2$d</string>
+    <!-- A smaller video -->
+    <string name="shrink">Make smaller</string>
+    <string name="shrink_would_save">saved, about</string>
+    <string name="shrink_about">%1$s become about %2$s. It still looks good on a phone and a television. The original waits in the bin for 7 days.</string>
+    <string name="shrink_working">Making it smaller: %1$d%%</string>
+    <string name="shrink_wait">Keep the app open. The original is not touched until the new video is checked.</string>
+    <string name="shrink_saved">saved</string>
+    <string name="shrink_done">%1$s became %2$s. The original waits in the bin for 7 days, and then the space is free.</string>
+    <string name="shrink_not_worth">This video is small already for what it shows. It stays as it is.</string>
+    <string name="shrink_no_space">For this the phone needs %1$s more free space. Clean something else first.</string>
+    <string name="shrink_failed">It did not work with this video. The original stays as it is.</string>
+    <!-- The weekly look -->
+    <string name="weekly">Weekly look</string>
+    <string name="weekly_tell">Tell me once a week</string>
+    <string name="weekly_about">Looks while the phone is charging, and says how much could go. It deletes nothing.</string>
+    <string name="weekly_note">%1$s could go</string>
+    <string name="weekly_note_about">Nothing was deleted. Open CleanCore and choose.</string>
     <!-- The cache of apps, and apps that nobody opens -->
     <string name="kind_cache">App cache</string>
     <string name="kind_unused">Unused apps</string>

@@ -49,6 +49,7 @@ class KindActions(
     val onOpen: (Finding) -> Boolean = { true },
     /** Not null: a switch of Android is still off, and without it none of these can go. */
     val onAllow: (() -> Unit)? = null,
+    val onShrink: (Finding) -> Unit = {},
     /** Null: this Android cannot keep the data of an app that goes. */
     val onArchive: ((Finding) -> Unit)? = null,
     val onLeaveAlone: (Finding) -> Unit = {},
@@ -121,10 +122,15 @@ fun KindScreen(
             shown = null
             actions.onArchive?.invoke(one) ?: Unit
         }
+        val shrink = {
+            shown = null
+            actions.onShrink(one)
+        }
         val sheet =
             SheetActions(
                 { actions.onOpen(one) },
                 leaveAlone.takeIf { one.home != null },
+                shrink.takeIf { one.kind == Kind.VIDEOS && one.group != Group.COPIES },
                 archive.takeIf { one.group == Group.UNUSED && actions.onArchive != null },
             ) { shown = null }
         FileSheet(one, picture, sheet)

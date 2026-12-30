@@ -106,6 +106,23 @@
     <string name="why_similar">תמונות כמעט זהות</string>
     <string name="why_similar_about">צולמו באותו רגע. החדה ביותר נשארת</string>
     <string name="looking_at_photos">ה-AI מסתכל על התמונות: %1$d מתוך %2$d</string>
+    <!-- A smaller video -->
+    <string name="shrink">הקטנת הסרטון</string>
+    <string name="shrink_would_save">ייחסכו, בערך</string>
+    <string name="shrink_about">%1$s יהפכו לבערך %2$s. זה עדיין ייראה טוב בטלפון ובטלוויזיה. המקור יחכה בסל המיחזור 7 ימים.</string>
+    <string name="shrink_working">מקטינים: %1$d%%</string>
+    <string name="shrink_wait">השאירו את האפליקציה פתוחה. לא נוגעים במקור עד שהסרטון החדש נבדק.</string>
+    <string name="shrink_saved">נחסכו</string>
+    <string name="shrink_done">%1$s הפכו ל-%2$s. המקור מחכה בסל המיחזור 7 ימים, ואז המקום מתפנה.</string>
+    <string name="shrink_not_worth">הסרטון כבר קטן ביחס למה שהוא מציג. הוא נשאר כמו שהוא.</string>
+    <string name="shrink_no_space">בשביל זה חסרים בטלפון עוד %1$s פנויים. כדאי לנקות קודם משהו אחר.</string>
+    <string name="shrink_failed">זה לא הצליח עם הסרטון הזה. המקור נשאר כמו שהוא.</string>
+    <!-- The weekly look -->
+    <string name="weekly">בדיקה שבועית</string>
+    <string name="weekly_tell">להודיע לי פעם בשבוע</string>
+    <string name="weekly_about">בודקת בזמן שהטלפון נטען, ואומרת כמה אפשר לפנות. היא לא מוחקת כלום.</string>
+    <string name="weekly_note">אפשר לפנות %1$s</string>
+    <string name="weekly_note_about">שום דבר לא נמחק. פתחו את CleanCore ובחרו.</string>
     <!-- The cache of apps, and apps that nobody opens -->
     <string name="kind_cache">מטמון</string>
     <string name="kind_unused">לא בשימוש</string>

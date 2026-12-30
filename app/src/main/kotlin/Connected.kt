@@ -18,6 +18,7 @@ import com.cleancore.app.result.ResultActions
 import com.cleancore.app.result.ResultScreen
 import com.cleancore.app.result.openFile
 import com.cleancore.app.rocks.RockMemory
+import com.cleancore.app.scan.FileSeen
 import com.cleancore.app.scan.Kind
 import com.cleancore.app.scan.isApp
 import com.cleancore.app.scan.isIn
@@ -26,11 +27,13 @@ import com.cleancore.app.settings.SettingsActions
 import com.cleancore.app.settings.SettingsScreen
 import com.cleancore.app.settings.chooseLanguage
 import com.cleancore.app.settings.chosenLanguage
+import com.cleancore.app.shrink.ShrinkSheet
 import com.cleancore.app.storage.BinSum
 import com.cleancore.app.storage.StorageActions
 import com.cleancore.app.storage.StorageScreen
 import com.cleancore.app.storage.StorageState
 import com.cleancore.app.ui.PictureOf
+import com.cleancore.app.weekly.canNote
 
 /** Gives each screen what it shows and what its buttons do. */
 class Connected(
@@ -119,7 +122,14 @@ class Connected(
         )
 
     @Composable
-    private fun OneKind(kind: Kind) =
+    private fun OneKind(kind: Kind) {
+        val shrink by app.shrinker.state.collectAsStateWithLifecycle()
+        Files(kind)
+        shrink?.let { ShrinkSheet(it, app.shrinker::start, app.shrinker::close) }
+    }
+
+    @Composable
+    private fun Files(kind: Kind) =
         KindScreen(
             kind,
             state,
@@ -127,6 +137,7 @@ class Connected(
             KindActions(
                 onTick = app.cleanup::tick,
                 onAllow = { stack.open(Screen.ACCESS) }.takeIf { kind == Kind.CACHE && !access.canClearCache },
+                onShrink = { app.shrinker.ask(FileSeen(it.place, it.size, it.changed)) },
                 onArchive =
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
                         { one -> app.archive(one) }
@@ -163,19 +174,22 @@ class Connected(
     }
 
     @Composable
-    private fun TheSettings() =
+    private fun TheSettings() {
+        val onWeekly = weeklySwitch(activity, app::setWeekly)
         SettingsScreen(
-            settings,
+            settings.copy(weekly = settings.weekly && activity.canNote()),
             chosenLanguage(activity, settings),
             access,
             SettingsActions(
                 onAppearance = { app.settings.setAppearance(it) },
                 onLanguage = { chooseLanguage(activity, app.settings, it) },
                 onMonths = { app.settings.setOldMonths(it) },
+                onWeekly = onWeekly,
                 onFolders = { stack.open(Screen.FOLDERS) },
                 onAccess = { stack.open(Screen.ACCESS) },
                 onAbout = { stack.open(Screen.ABOUT) },
                 onBack = stack::back,
             ),
         )
+    }
 }
