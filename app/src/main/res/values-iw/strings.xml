@@ -11,8 +11,7 @@
     <string name="find_junk">חיפוש זבל</string>
     <string name="settings">הגדרות</string>
     <string name="bin">סל מיחזור</string>
-    <string name="bin_empty">ריק</string>
-    <string name="bin_until">%1$s, עד %2$s</string>
+    <string name="bin_with">סל מיחזור: %1$s</string>
     <string name="give_access">מתן גישה</string>
     <string name="access_needed">כדי למצוא זבל, CleanCore צריכה לראות את כל הקבצים. שום דבר לא יוצא מהטלפון.</string>
     <!-- Scan -->
@@ -167,7 +166,6 @@
     <string name="cache_needs">CleanCore יכולה ללחוץ במקומך על ״ניקוי המטמון״ בכולן. בשביל זה אנדרואיד רוצה מתג אחד.</string>
     <string name="cache_allow">הפעלה</string>
     <string name="find_more">למצוא יותר</string>
-    <string name="find_more_about">מטמון, ואפליקציות שלא בשימוש</string>
     <string name="why_app_cache">מטמון של אפליקציות</string>
     <string name="why_app_cache_about">האפליקציות יוצרות אותו מחדש כשצריך. הנתונים שלך נשארים</string>
     <string name="why_unused">אפליקציות שלא נפתחו זמן רב</string>

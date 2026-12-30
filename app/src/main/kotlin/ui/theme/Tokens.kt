@@ -40,8 +40,8 @@ object Size {
     /** Less than this, and the rocks of the planet are only dots. */
     val planetSmall = 176.dp
 
-    /** The title, the big number and two buttons. On a low screen they come before a big planet. */
-    val besidePlanet = 400.dp
+    /** The title, the big number, what each color is and two rows of buttons. On a low screen they come before a big planet. */
+    val besidePlanet = 460.dp
 
     /** How far a rock goes from its middle. The name has to fit on the smallest one. */
     val rockLeast = 42.dp

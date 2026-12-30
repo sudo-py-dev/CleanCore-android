@@ -24,7 +24,6 @@ import com.cleancore.app.scan.isApp
 import com.cleancore.app.scan.isIn
 import com.cleancore.app.settings.Settings
 import com.cleancore.app.shrink.ShrinkSheet
-import com.cleancore.app.storage.BinSum
 import com.cleancore.app.storage.StorageActions
 import com.cleancore.app.storage.StorageScreen
 import com.cleancore.app.storage.StorageState
@@ -75,14 +74,13 @@ class Connected(
         val used by app.space.state.collectAsStateWithLifecycle()
         val bin by app.binKeeper.state.collectAsStateWithLifecycle()
         val files = bin.files.orEmpty()
-        val sum = files.minOfOrNull { it.goesAt }?.let { first -> BinSum(files.sumOf { it.size }, first) }
         val isFound = state.stage is Stage.Found && state.found.isNotEmpty()
         StorageScreen(
             StorageState(
                 used,
                 access.files,
                 hasAll = access.count == Access.ALL,
-                bin = sum,
+                bin = if (files.isEmpty()) null else files.sumOf { it.size },
                 toFree = if (isFound) state.found.sumOf { it.size } else null,
                 groups = state.found.distinctBy { it.group }.size,
             ),

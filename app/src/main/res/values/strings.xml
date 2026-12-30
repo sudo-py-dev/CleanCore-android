@@ -12,8 +12,7 @@
     <string name="find_junk">Find junk</string>
     <string name="settings">Settings</string>
     <string name="bin">Bin</string>
-    <string name="bin_empty">Empty</string>
-    <string name="bin_until">%1$s, until %2$s</string>
+    <string name="bin_with">Bin: %1$s</string>
     <string name="give_access">Give access</string>
     <string name="access_needed">To find junk, CleanCore has to see all your files. Nothing leaves your phone.</string>
     <!-- Scan -->
@@ -168,7 +167,6 @@
     <string name="cache_needs">CleanCore can press “Clear cache” for you in all of these. For that, Android wants one switch.</string>
     <string name="cache_allow">Turn on</string>
     <string name="find_more">Find more</string>
-    <string name="find_more_about">App cache and apps you do not use</string>
     <string name="why_app_cache">Cache of apps</string>
     <string name="why_app_cache_about">Apps make it again when they need it. Your data stays</string>
     <string name="why_unused">Apps not opened for long</string>

@@ -80,7 +80,7 @@ Every find has one type, which the person sees, and one reason, which sorts it i
 
 | Screen | What is on it | Main button |
 |---|---|---|
-| Storage | The planet, free space, bin, weekly scan | Find junk |
+| Storage | The planet, free space, what each color is. The bin is a button above the main one, so it is always in sight | Find junk |
 | Scan | The orange rocks, how much, what it looks at now | Stop |
 | Result | The total, and a rock for each type. An orange ring is the part that Clean takes | Clean 5.2 GB |
 | One type | Its files by reason, each reason with its size, one line and Select all. Photos and videos as pictures, with one circle for each reason above them and only the open one below, the rest as a list. Preview | Move 2.3 GB to bin |

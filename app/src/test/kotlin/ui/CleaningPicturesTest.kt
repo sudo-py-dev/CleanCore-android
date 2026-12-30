@@ -31,7 +31,6 @@ import com.cleancore.app.scan.ScanScreen
 import com.cleancore.app.shrink.Shrink
 import com.cleancore.app.shrink.ShrinkSheet
 import com.cleancore.app.shrink.WhyNot
-import com.cleancore.app.storage.BinSum
 import com.cleancore.app.storage.StorageActions
 import com.cleancore.app.storage.StorageScreen
 import com.cleancore.app.storage.StorageState
@@ -43,7 +42,7 @@ class CleaningPicturesTest(
     look: Look,
 ) : Pictures(look) {
     private val found = Samples.found
-    private val bin = BinSum(3_100_000_000, NOW + 400_000_000)
+    private val bin = 3_100_000_000L
 
     private fun storage(
         name: String,
@@ -51,6 +50,11 @@ class CleaningPicturesTest(
     ) = draw(name) { StorageScreen(state, StorageActions()) }
 
     @Test fun storage() = storage("1-storage", StorageState(Samples.used, hasAll = false, bin = bin))
+
+    @Test fun storageWithBoth() =
+        storage("1-storage-both", StorageState(Samples.used, bin = bin, toFree = 7_800_000_000, groups = 6))
+
+    @Test fun storageAtFirst() = storage("1-storage-first", StorageState(Samples.used))
 
     @Test fun storageWithResult() =
         storage(

@@ -1,5 +1,15 @@
 # Changes
 
+## 0.1.0
+
+The first version for everybody.
+
+- One scan finds what can go: temp files, old installers, copies, old and big files, app cache and apps you do not use.
+- You see it as rocks, one for each type. The bigger the rock, the more space you get.
+- A small AI on your phone finds memes, old screenshots, blurry photos and photos of papers. It only suggests, and no photo leaves the phone.
+- Your own files wait in a bin for 7 days, so you can take them back.
+- Makes big videos smaller, and clears app cache with one press.
+
 ## 0.0.7
 
 - Photos and videos: each reason is a circle above the pictures, so you do not scroll to reach the next one. What the AI found comes first.
