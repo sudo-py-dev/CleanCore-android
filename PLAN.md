@@ -55,6 +55,9 @@ Every find has one type, which the person sees, and one reason, which sorts it i
 | The bin is emptied by hand | It asks first, and says that it cannot be undone | emptying asks first |
 | A folder has a `.nomedia` file or is empty but belongs to an installed app | It is left alone | folders of installed apps stay |
 | A photo is only a guess of the AI | It is listed, and never ticked | photos of the AI come later, are not ticked, and stay out of folders that were left out |
+| The AI is done, has no old photos, or breaks | One line says which, on the result and at the end of a cleaning | without the AI the rest is still there |
+| You remove an app or a file somewhere else | It leaves the list when you come back | what somebody else removed leaves the list and its tick |
+| The phone refuses to remove an app | Android asks once more, as its settings do. Still there: it says so | when Android refuses, it asks once more as the settings do |
 | Several photos of one moment look alike | The sharpest stays, the others are suggested | of nearly equal photos the sharpest stays |
 | It is not sure whose folder it is | Listed as "not sure", never ticked | an unknown folder is never ticked |
 | No access to all files | One button that opens the right switch. Unused apps still works | no access explains itself |
@@ -159,4 +162,5 @@ Privacy: Balanced. Finished: Strict. How much: Normal. Look and motion: Special.
 | 0.0.3 | Photos found by AI, and similar photos | Mistakes are measured |
 | 0.0.4 | Unused apps, smaller videos, weekly scan | Each works on the phone |
 | 0.0.5 | Old papers, new rules from GitHub, updates in the app | Mistakes are measured |
+| 0.0.6 | Repairs after the test on a phone | Each works on the phone |
 | 0.1.0 | For everybody | All checks pass |

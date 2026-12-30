@@ -67,6 +67,8 @@ fun DoneScreen(
     hasRest: Boolean,
     isEmptied: Boolean,
     actions: DoneActions,
+    /** What the AI does now or did. */
+    ai: @Composable () -> Unit = {},
 ) {
     var isBurned by rememberSaveable { mutableStateOf(false) } // why: Compose keeps that the end was seen
     var asks by rememberSaveable { mutableStateOf(false) } // why: the same for the open question
@@ -112,6 +114,7 @@ fun DoneScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+        ai()
         Problems(report)
     }
     if (asks && report.batch != null) {

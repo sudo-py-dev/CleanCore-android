@@ -1,5 +1,12 @@
 # Changes
 
+## 0.0.6
+
+- The AI says what it did: how many photos it looked at, how many could go, or that it did not work. While it looks, nothing says that your files are in order.
+- Repaired: what you delete is in the bin at once.
+- Repaired: an app or a file that you removed somewhere else leaves the list when you come back.
+- Repaired: when a phone refuses to remove an app, Android asks once more in the way of its settings.
+
 ## 0.0.5
 
 - Finds photos of old papers, such as receipts and notes. It only suggests, and you look before they go.

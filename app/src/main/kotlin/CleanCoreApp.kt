@@ -21,6 +21,7 @@ import com.cleancore.app.cache.CacheService
 import com.cleancore.app.clean.Cleaner
 import com.cleancore.app.clean.Cleanup
 import com.cleancore.app.clean.PhoneAppWork
+import com.cleancore.app.clean.isGone
 import com.cleancore.app.clean.seenNow
 import com.cleancore.app.crash.CrashActivity
 import com.cleancore.app.photos.PhoneEye
@@ -72,7 +73,8 @@ class CleanCoreApp : Application() {
     val space by lazy { SpaceKeeper(background, io, ::log) { phone.used(readAccess()) } }
     val binKeeper by lazy { BinKeeper(bin, background, io, ::log, onChange = { space.refresh() }) }
     val cleanup by lazy {
-        Cleanup(background, scanner::scan, cleaner, { it != Group.CACHE || caches.isReady }, photoLook::look, ::log)
+        val isReady = { group: Group -> group != Group.CACHE || caches.isReady }
+        Cleanup(background, scanner::scan, cleaner, isReady, photoLook::look, { binKeeper.refresh() }, ::log)
     }
     val shizuku by lazy { Shizuku(this) }
     val remover by lazy { Remover(this) }
@@ -158,6 +160,11 @@ class CleanCoreApp : Application() {
         MediaScannerConnection.scanFile(this, arrayOf(old.path, new.path), null, null)
         cleanup.leaveOut { it.place == old }
         binKeeper.refresh()
+    }
+
+    /** Asked when the person comes back, because they may have removed something in another app. */
+    fun forgetGone() {
+        background.launch(io) { cleanup.forgetGone(::isGone) }
     }
 
     /** The app goes, and its data and its place stay. */

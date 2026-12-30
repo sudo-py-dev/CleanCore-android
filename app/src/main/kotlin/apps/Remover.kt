@@ -1,7 +1,10 @@
 package com.cleancore.app.apps
 
 import android.annotation.SuppressLint
+import android.app.Activity
+import android.app.Application
 import android.app.PendingIntent
+import android.content.ActivityNotFoundException
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -10,10 +13,13 @@ import android.content.IntentSender
 import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
 import android.os.Build
+import android.os.Bundle
 import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import androidx.core.content.IntentCompat
+import androidx.core.net.toUri
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
 import java.io.IOException
 import java.util.concurrent.atomic.AtomicInteger
@@ -23,6 +29,17 @@ enum class Removed { GONE, KEPT, REFUSED }
 /** So long a question may stay open. After that the work goes on without an answer. */
 private const val PATIENCE_MS = 120_000L
 
+/** After a yes Android still needs a moment. */
+private const val LAST_WAIT_MS = 5_000L
+private const val LOOK_AGAIN_MS = 200L
+
+fun Context.hasApp(id: String): Boolean =
+    try {
+        packageManager.getApplicationInfo(id, 0).let { true }
+    } catch (_: PackageManager.NameNotFoundException) {
+        false
+    }
+
 /** Android always asks the person itself, so no app can go by mistake. */
 class Remover(
     private val context: Context,
@@ -30,7 +47,33 @@ class Remover(
     private val installer get() = context.packageManager.packageInstaller
     private val number = AtomicInteger()
 
-    suspend fun remove(id: String): Removed = answered { installer.uninstall(id, it) }
+    /** Some phones refuse apps that came with them, and yet let them go when the question comes the way of the settings. */
+    suspend fun remove(id: String): Removed {
+        val answer = answered { installer.uninstall(id, it) }
+        if (answer == Removed.REFUSED && context.hasApp(id)) askLikeSettings(id)
+        return if (context.hasApp(id)) answer else Removed.GONE
+    }
+
+    /** This question gives no answer. So it waits until the app is gone, or until CleanCore is on top again. */
+    private suspend fun askLikeSettings(id: String) {
+        val app = context.applicationContext as Application
+        val back = CompletableDeferred<Unit>()
+        val watch =
+            object : NoCallbacks {
+                override fun onActivityResumed(activity: Activity) = back.complete(Unit).let { }
+            }
+        app.registerActivityLifecycleCallbacks(watch)
+        try {
+            val question = Intent(Intent.ACTION_DELETE, "package:$id".toUri())
+            context.startActivity(question.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            withTimeoutOrNull(PATIENCE_MS) { back.await() }
+            withTimeoutOrNull(LAST_WAIT_MS) { while (context.hasApp(id)) delay(LOOK_AGAIN_MS) }
+        } catch (_: ActivityNotFoundException) {
+            return // nobody can ask, so the app stays
+        } finally {
+            app.unregisterActivityLifecycleCallbacks(watch)
+        }
+    }
 
     /** Removes the app and keeps its data and its place. A tap brings it back from its store. */
     @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
@@ -92,4 +135,25 @@ class Remover(
             PackageInstaller.STATUS_FAILURE_ABORTED -> Removed.KEPT
             else -> Removed.REFUSED
         }
+}
+
+/** Android wants all seven, and only one matters here. */
+private interface NoCallbacks : Application.ActivityLifecycleCallbacks {
+    override fun onActivityCreated(
+        activity: Activity,
+        savedInstanceState: Bundle?,
+    ) = Unit
+
+    override fun onActivityStarted(activity: Activity) = Unit
+
+    override fun onActivityPaused(activity: Activity) = Unit
+
+    override fun onActivityStopped(activity: Activity) = Unit
+
+    override fun onActivitySaveInstanceState(
+        activity: Activity,
+        outState: Bundle,
+    ) = Unit
+
+    override fun onActivityDestroyed(activity: Activity) = Unit
 }

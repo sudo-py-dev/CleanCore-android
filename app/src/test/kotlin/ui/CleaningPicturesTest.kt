@@ -11,10 +11,12 @@ import com.cleancore.app.clean.CleaningScreen
 import com.cleancore.app.clean.CleanupState
 import com.cleancore.app.clean.DoneActions
 import com.cleancore.app.clean.DoneScreen
+import com.cleancore.app.clean.Looked
 import com.cleancore.app.clean.Looking
 import com.cleancore.app.clean.Problem
 import com.cleancore.app.clean.Report
 import com.cleancore.app.clean.Stage
+import com.cleancore.app.result.AiLine
 import com.cleancore.app.result.FileSheet
 import com.cleancore.app.result.KindActions
 import com.cleancore.app.result.KindScreen
@@ -74,6 +76,21 @@ class CleaningPicturesTest(
     @Test fun resultWithAi() {
         val state = Samples.result.copy(looking = Looking(1_240, 3_612))
         draw("3-result-ai") { ResultScreen(state, true, RockMemory(), ResultActions()) }
+    }
+
+    @Test fun nothingYet() {
+        val state = Samples.result.copy(found = emptyList(), ticked = emptySet(), looking = Looking(40, 3_612))
+        draw("3-result-nothing-yet") { ResultScreen(state, true, RockMemory(), ResultActions()) }
+    }
+
+    @Test fun resultAfterAi() {
+        val state = Samples.result.copy(looked = Looked(3_612, 48))
+        draw("3-result-ai-done") { ResultScreen(state, true, RockMemory(), ResultActions()) }
+    }
+
+    @Test fun resultWithoutAi() {
+        val state = Samples.result.copy(looked = Looked(hasFailed = true))
+        draw("3-result-ai-failed") { ResultScreen(state, true, RockMemory(), ResultActions()) }
     }
 
     /** Stopped, and only small finds of two types. */
@@ -162,7 +179,9 @@ class CleaningPicturesTest(
     @Test fun done() =
         draw("6-done") {
             val report = Report(found.take(7), listOf(found[8] to Problem.CHANGED, found[9] to Problem.REFUSED), NOW)
-            DoneScreen(report, Samples.used, hasRest = true, isEmptied = false, DoneActions())
+            DoneScreen(report, Samples.used, hasRest = true, isEmptied = false, DoneActions()) {
+                AiLine(Samples.result.copy(looking = Looking(1_240, 3_612)))
+            }
         }
 
     @Test fun nothingWent() =

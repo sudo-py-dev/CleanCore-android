@@ -26,6 +26,7 @@
     <string name="clean_size">ניקוי %1$s</string>
     <string name="nothing_ticked">בחרו מה אפשר למחוק</string>
     <string name="nothing_found">אין מה לנקות. הקבצים מסודרים.</string>
+    <string name="nothing_yet">בינתיים אין מה לנקות. ה-AI עדיין מסתכל על התמונות.</string>
     <string name="stopped_scan">עצרת את החיפוש, אז אולי יש עוד.</string>
     <string name="scan_again">חיפוש מחדש</string>
     <string name="see_result">לתוצאה: %1$s</string>
@@ -108,6 +109,9 @@
     <string name="why_similar">תמונות כמעט זהות</string>
     <string name="why_similar_about">צולמו באותו רגע. החדה ביותר נשארת</string>
     <string name="looking_at_photos">ה-AI מסתכל על התמונות: %1$d מתוך %2$d</string>
+    <string name="looked_at">ה-AI סיים עם התמונות. נבדקו: %1$d. אפשר למחוק: %2$d</string>
+    <string name="looked_at_none">אין תמונות ישנות מחודש, אז ל-AI לא היה מה לבדוק.</string>
+    <string name="looked_failed">ה-AI לא הצליח לבדוק את התמונות. שאר התוצאה נכונה.</string>
     <!-- A smaller video -->
     <string name="shrink">הקטנת הסרטון</string>
     <string name="shrink_would_save">ייחסכו, בערך</string>
@@ -287,9 +291,9 @@
         <item quantity="other">%d פריטים כבר לא היו שם</item>
     </plurals>
     <plurals name="you_kept">
-        <item quantity="one">השארת אפליקציה אחת</item>
-        <item quantity="two">השארת שתי אפליקציות</item>
-        <item quantity="other">השארת %d אפליקציות</item>
+        <item quantity="one">אפליקציה אחת נשארה. לחיצה עליה מאפשרת להסיר אותה בהגדרות אנדרואיד</item>
+        <item quantity="two">שתי אפליקציות נשארו. לחיצה על אפליקציה מאפשרת להסיר אותה בהגדרות אנדרואיד</item>
+        <item quantity="other">%d אפליקציות נשארו. לחיצה על אפליקציה מאפשרת להסיר אותה בהגדרות אנדרואיד</item>
     </plurals>
     <plurals name="cache_stayed">
         <item quantity="one">המטמון של אפליקציה אחת נשאר. לחיצה עליה מאפשרת לנקות ידנית</item>

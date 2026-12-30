@@ -27,6 +27,7 @@
     <string name="clean_size">Clean %1$s</string>
     <string name="nothing_ticked">Choose what can go</string>
     <string name="nothing_found">Nothing to clean. Your files are in order.</string>
+    <string name="nothing_yet">Nothing to clean so far. The AI still looks at your photos.</string>
     <string name="stopped_scan">You stopped the scan, so there may be more.</string>
     <string name="scan_again">Scan again</string>
     <string name="see_result">See result: %1$s</string>
@@ -109,6 +110,9 @@
     <string name="why_similar">Nearly the same photo</string>
     <string name="why_similar_about">Taken at the same moment. The sharpest one stays</string>
     <string name="looking_at_photos">The AI looks at your photos: %1$d of %2$d</string>
+    <string name="looked_at">The AI looked at your photos: %1$d. Could go: %2$d</string>
+    <string name="looked_at_none">You have no photos older than a month, so the AI had nothing to look at.</string>
+    <string name="looked_failed">The AI could not look at your photos. The rest of the result is right.</string>
     <!-- A smaller video -->
     <string name="shrink">Make smaller</string>
     <string name="shrink_would_save">saved, about</string>
@@ -282,8 +286,8 @@
         <item quantity="other">%d things were gone already</item>
     </plurals>
     <plurals name="you_kept">
-        <item quantity="one">You kept %d app</item>
-        <item quantity="other">You kept %d apps</item>
+        <item quantity="one">%d app stayed. Press it to remove it in Android’s settings</item>
+        <item quantity="other">%d apps stayed. Press one to remove it in Android’s settings</item>
     </plurals>
     <plurals name="cache_stayed">
         <item quantity="one">The cache of %d app stayed. Press the app to clear it by hand</item>

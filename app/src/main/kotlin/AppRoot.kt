@@ -24,6 +24,7 @@ import com.cleancore.app.clean.DoneActions
 import com.cleancore.app.clean.DoneScreen
 import com.cleancore.app.clean.Stage
 import com.cleancore.app.crash.Place
+import com.cleancore.app.result.AiLine
 import com.cleancore.app.rocks.RockMemory
 import com.cleancore.app.scan.ScanScreen
 import com.cleancore.app.ui.MainButton
@@ -45,6 +46,7 @@ fun AppRoot(
     LifecycleResumeEffect(Unit) {
         access = activity.readAccess()
         app.binKeeper.refresh() // counts the space too
+        app.forgetGone()
         onPauseOrDispose { }
     }
     LaunchedEffect(app) { app.renewRules() }
@@ -134,8 +136,8 @@ private fun Done(
     DoneScreen(
         stage.report,
         used,
-        hasRest = connected.state.found.isNotEmpty(),
+        hasRest = connected.state.found.isNotEmpty() || connected.state.looking != null,
         isEmptied = batch != null && bin.files?.none { it.batch == batch } == true && bin.news?.deleted != null,
         DoneActions(onDone = ::close, onRest = app.cleanup::showRest, onEmpty = { app.binKeeper.deleteBatch(it) }),
-    )
+    ) { AiLine(connected.state) }
 }

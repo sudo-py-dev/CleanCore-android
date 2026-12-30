@@ -39,6 +39,13 @@ data class Looking(
     val total: Int,
 )
 
+/** What the AI did in the end. No [photos] means that none was old enough. */
+data class Looked(
+    val photos: Int = 0,
+    val found: Int = 0,
+    val hasFailed: Boolean = false,
+)
+
 data class CleanupState(
     val stage: Stage = Stage.Ready,
     val found: List<Finding> = emptyList(),
@@ -47,6 +54,18 @@ data class CleanupState(
     val moved: Report? = null,
     /** The AI looks at photos, after the scan and beside everything else. Null when it does not. */
     val looking: Looking? = null,
+    /** Null while it looks, and when the person stopped it. */
+    val looked: Looked? = null,
 ) {
     val chosen get() = found.filter { it.id in ticked }
+}
+
+/** What is not there any more did not stay either, so the news says nothing about it. */
+internal fun CleanupState.without(gone: Set<String>): CleanupState {
+    val news = moved?.let { it.copy(problems = it.problems.filter { (one, _) -> one.id !in gone }) }
+    return copy(
+        found = found.filter { it.id !in gone },
+        ticked = ticked - gone,
+        moved = news?.takeIf { it == moved || it.done.isNotEmpty() || it.problems.isNotEmpty() },
+    )
 }

@@ -29,6 +29,8 @@ class Cleanup(
     /** False for what cannot go now, because a switch is off. It is shown and not ticked. */
     private val isReady: (Group) -> Boolean = { true },
     private val photos: suspend (Photos, tell: (PhotoSteps) -> Unit) -> Unit = { _, _ -> },
+    /** Files went, or came back. */
+    private val onChange: () -> Unit = {},
     private val onError: (action: String, error: Throwable) -> Unit = { _, _ -> },
 ) {
     private val now = MutableStateFlow(CleanupState())
@@ -52,8 +54,12 @@ class Cleanup(
                     }
                 }
             val safe = result.found.filter { it.group.isSafe && isReady(it.group) }.mapTo(HashSet()) { it.id }
-            now.value = CleanupState(Stage.Found(result.isWhole), result.found.bySize(), safe)
-            if (result.photos.files.isNotEmpty()) look(result.photos)
+            val found = CleanupState(Stage.Found(result.isWhole), result.found.bySize(), safe)
+            val photos = result.photos.files.size
+            // From the first moment, so nothing says "in order" while the AI still looks
+            now.value =
+                if (photos == 0) found.copy(looked = Looked()) else found.copy(looking = Looking(0, photos))
+            if (photos > 0) look(result.photos)
         }
     }
 
@@ -70,10 +76,12 @@ class Cleanup(
                             state.copy(found = found, looking = Looking(steps.done, steps.total))
                         }
                     }
+                    now.update { it.copy(looked = Looked(all.files.size, it.found.count { one -> one.id in shown })) }
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Throwable) {
                     onError("photos", e) // why: without the AI everything else is still true
+                    now.update { it.copy(looked = Looked(hasFailed = true)) }
                 } finally {
                     now.update { it.copy(looking = null) }
                 }
@@ -114,6 +122,7 @@ class Cleanup(
                     stage?.isStopping == false
                 }
             now.update { it.after(report, if (kind == null) Stage.Done(report) else found) }
+            onChange()
         }
     }
 
@@ -138,6 +147,7 @@ class Cleanup(
         launch("undo") {
             val back = cleaner.undo(report)
             now.update { it.copy(found = (it.found + back).bySize()) }
+            onChange()
         }
     }
 
@@ -146,10 +156,16 @@ class Cleanup(
     /** Never offered again: this folder and all in it. */
     fun leaveOut(isIn: (Finding) -> Boolean) {
         leftOut += isIn
-        now.update { state ->
-            val left = state.found.filterNot(isIn)
-            state.copy(found = left, ticked = state.ticked intersect left.mapTo(HashSet()) { it.id })
-        }
+        forgetGone(isIn)
+    }
+
+    /** The person can remove an app or a file somewhere else too. */
+    fun forgetGone(isGone: (Finding) -> Boolean) {
+        val gone =
+            now.value.found
+                .filter(isGone)
+                .mapTo(HashSet()) { it.id }
+        now.update { it.without(gone) }
     }
 
     /** Back to the first screen. Work that runs goes on. */
