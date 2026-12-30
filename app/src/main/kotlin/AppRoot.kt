@@ -24,6 +24,9 @@ import com.cleancore.app.clean.DoneActions
 import com.cleancore.app.clean.DoneScreen
 import com.cleancore.app.clean.Stage
 import com.cleancore.app.crash.Place
+import com.cleancore.app.notes.AskForNotes
+import com.cleancore.app.notes.NoteKind
+import com.cleancore.app.notes.takeAway
 import com.cleancore.app.result.AiLine
 import com.cleancore.app.rocks.RockMemory
 import com.cleancore.app.scan.ScanScreen
@@ -47,9 +50,11 @@ fun AppRoot(
         access = activity.readAccess()
         app.binKeeper.refresh() // counts the space too
         app.forgetGone()
+        app.takeAway(NoteKind.SCANNED) // the result is in front of them now
         onPauseOrDispose { }
     }
     LaunchedEffect(app) { app.renewRules() }
+    AskForNotes(activity, isScanning = state.stage is Stage.Scanning)
     val density = LocalDensity.current
     val picture =
         remember(density) {

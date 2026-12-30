@@ -24,6 +24,7 @@ import com.cleancore.app.clean.PhoneAppWork
 import com.cleancore.app.clean.isGone
 import com.cleancore.app.clean.seenNow
 import com.cleancore.app.crash.CrashActivity
+import com.cleancore.app.notes.keepScanAlive
 import com.cleancore.app.photos.PhoneEye
 import com.cleancore.app.photos.PhotoLook
 import com.cleancore.app.rocks.RockPicture
@@ -38,7 +39,6 @@ import com.cleancore.app.scan.ScanWishes
 import com.cleancore.app.scan.Scanner
 import com.cleancore.app.scan.isIn
 import com.cleancore.app.settings.SettingsStore
-import com.cleancore.app.settings.inLanguage
 import com.cleancore.app.shizuku.HIDDEN
 import com.cleancore.app.shizuku.HiddenFinder
 import com.cleancore.app.shizuku.Shizuku
@@ -75,6 +75,7 @@ class CleanCoreApp : Application() {
     val cleanup by lazy {
         val isReady = { group: Group -> group != Group.CACHE || caches.isReady }
         Cleanup(background, scanner::scan, cleaner, isReady, photoLook::look, { binKeeper.refresh() }, ::log)
+            .also(::keepScanAlive)
     }
     val shizuku by lazy { Shizuku(this) }
     val remover by lazy { Remover(this) }
@@ -94,7 +95,7 @@ class CleanCoreApp : Application() {
     val weekly by lazy {
         WeeklyScan(
             { isStopped -> scanner.scan(isStopped) {} },
-            { inLanguage(settings.state.value.language).noteJunk(it) },
+            ::noteJunk,
         ) {
             log("weekly", it)
         }

@@ -69,6 +69,7 @@ Every find has one type, which the person sees, and one reason, which sorts it i
 | Shizuku is not there, or stops | The hidden folders are left out, and it says so | no Shizuku is no error |
 | A video is made smaller | It is checked before the original goes to the bin. Bad, or not at least 20% smaller: the original stays | a bad video keeps the original |
 | Too little space to make a video smaller | It says how much is needed, before it starts | space is checked first |
+| You leave the app or lock the phone while it scans | It goes on. A note shows how far it is, with Stop. At the end one note says how much could go, and a press opens the app. Without the right to send notes the scan goes on too | the end is told once, right when it comes |
 | The weekly scan finds something | One note with the size. It deletes nothing | the weekly scan deletes nothing |
 | New junk rules come from GitHub | They can only suggest. They can never tick, and never touch protected folders | new rules cannot tick |
 | No internet | Everything works with the rules inside the app | offline finds the same |
@@ -145,7 +146,7 @@ Privacy: Balanced. Finished: Strict. How much: Normal. Look and motion: Special.
 
 - Android tells the size of apps only with usage access. Without it, apps and system are one layer
 - The result of a scan is gone when Android closes the app. The next scan is quick, because it remembers what it read
-- A scan runs while the app is open. It goes on in the background only as long as Android lets it
+- Some phones, such as Xiaomi, may still stop a scan in the background to save battery
 - Without Shizuku, Android 13 and newer hide `Android/data` and `Android/obb` of other apps
 - Android does not say when a file was last opened. "Old" is when it was last changed
 - Clearing cache presses buttons in Android's settings, which differ by brand. Each brand must be tried on a real phone
@@ -167,3 +168,4 @@ Privacy: Balanced. Finished: Strict. How much: Normal. Look and motion: Special.
 | 0.0.6 | Repairs after the test on a phone | Each works on the phone |
 | 0.0.7 | Circles above photos and videos | Each works on the phone |
 | 0.1.0 | For everybody | All checks pass |
+| 0.1.1 | The photo list does not end the app any more. The scan goes on in the background, with a note | It ends while another app is open |

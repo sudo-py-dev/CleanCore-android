@@ -15,8 +15,8 @@ android {
         applicationId = "com.cleancore.app"
         minSdk = 30
         targetSdk = 37
-        versionCode = 8
-        versionName = "0.1.0"
+        versionCode = 9
+        versionName = "0.1.1"
         buildConfigField("String", "LANGUAGES", "\"${languages.joinToString(",")}\"")
     }
     androidResources {

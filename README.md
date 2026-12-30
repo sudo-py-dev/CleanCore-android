@@ -80,7 +80,8 @@ Everything happens on your phone. No file, no photo and no name of a file leaves
 | List of apps | To know which folders belong to an app that is still here |
 | Usage access, only when you turn it on | To show how big the apps and their caches are, and which you do not open |
 | Accessibility, only when you turn it on | To press “Clear cache” in Android's settings. It sees only those pages, and works only while you clean |
-| Notes, only when you turn it on | Once a week it says how much could go. It deletes nothing |
+| Notifications, only if you allow it | How far a scan is, and what it found. Once a week how much could go, only when you turn that on. It deletes nothing |
+| Work in the background, and keep the phone awake | Only while a scan that you started runs, so it goes on when you leave the app |
 | Internet | To ask GitHub for a new version and new junk rules, and to download an update |
 | Install its own updates | Only when you press Update. Android asks you, and takes only a file with the same key |
 | Ask to remove apps | For unused apps that you choose. Android asks you each time |

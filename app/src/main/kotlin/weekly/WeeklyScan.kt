@@ -8,7 +8,11 @@ import android.content.ComponentName
 import android.content.Context
 import com.cleancore.app.CleanCoreApp
 import com.cleancore.app.access.readAccess
+import com.cleancore.app.notes.NoteKind
+import com.cleancore.app.notes.junkNote
+import com.cleancore.app.notes.show
 import com.cleancore.app.scan.ScanResult
+import com.cleancore.app.settings.inLanguage
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -35,6 +39,9 @@ class WeeklyScan(
         }
     }
 }
+
+internal fun CleanCoreApp.noteJunk(size: Long) =
+    show(NoteKind.WEEKLY, inLanguage(settings.state.value.language).junkNote(NoteKind.WEEKLY, size))
 
 /** Android starts it once a week, when the phone is charging and nobody uses it. */
 class WeeklyJob : JobService() {

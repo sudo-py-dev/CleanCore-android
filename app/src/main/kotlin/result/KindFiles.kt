@@ -2,6 +2,7 @@ package com.cleancore.app.result
 
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyGridPrefetchStrategy
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
@@ -17,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -61,7 +64,7 @@ internal fun KindFiles(
     val open = reasons.find { it.why == openWhy } ?: reasons.firstOrNull()
     LaunchedEffect(open?.why) { if (open != null) openWhy = open.why }
     val shown = if (hasCircles) listOfNotNull(open) else reasons
-    val grid = rememberLazyGridState()
+    val grid = rememberSafeGrid()
     val scope = rememberCoroutineScope()
     val circles: @Composable () -> Unit = {
         if (open != null) {
@@ -121,6 +124,15 @@ internal fun KindFiles(
         }
     }
 }
+
+/**
+ * The grid of Compose 1.13 keeps rows ready around the screen. It gives circles that stay in sight the row -1, asks for
+ * that row on the way back up, and the app ends. The older way to get rows ready does not keep any.
+ */
+@OptIn(ExperimentalFoundationApi::class)
+@Suppress("DEPRECATION")
+@Composable
+private fun rememberSafeGrid() = rememberLazyGridState(prefetchStrategy = remember { LazyGridPrefetchStrategy() })
 
 private const val CIRCLES = "circles"
 

@@ -21,6 +21,7 @@ import com.cleancore.app.access.askForShizuku
 import com.cleancore.app.access.askForUsage
 import com.cleancore.app.access.openAppPage
 import com.cleancore.app.access.tryToOpen
+import com.cleancore.app.notes.canNote
 import com.cleancore.app.settings.AboutScreen
 import com.cleancore.app.settings.FoldersScreen
 import com.cleancore.app.settings.Settings
@@ -30,7 +31,6 @@ import com.cleancore.app.settings.aloneFolders
 import com.cleancore.app.settings.chooseLanguage
 import com.cleancore.app.settings.chosenLanguage
 import com.cleancore.app.settings.pathOf
-import com.cleancore.app.weekly.canNote
 
 /** The folders to leave alone, with Android's own window to choose one. */
 @Composable
