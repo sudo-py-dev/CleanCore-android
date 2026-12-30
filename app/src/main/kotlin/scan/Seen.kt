@@ -21,6 +21,20 @@ data class Place(
     val folders get() = key.split('/').dropLast(1)
 }
 
+private const val APPS = "app"
+private const val CACHES = "cache"
+
+/** An app is not a file, but it can be chosen and go like one. */
+fun appPlace(id: String) = Place(APPS, id)
+
+/** The cache of an app can go alone, so it has a place of its own. */
+fun cachePlace(id: String) = Place(CACHES, id)
+
+val Place.isApp get() = root == APPS || root == CACHES
+
+/** The app of a finding's id. Null when it is a file: those start with a slash. */
+fun appOf(id: String): String? = id.substringAfter('/').takeIf { id.startsWith("$APPS/") || id.startsWith("$CACHES/") }
+
 /** A file as it was when the scan saw it. */
 data class FileSeen(
     val place: Place,

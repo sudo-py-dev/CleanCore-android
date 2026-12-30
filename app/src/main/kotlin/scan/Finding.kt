@@ -14,6 +14,12 @@ enum class Group(
     OLD,
     COPIES,
     LEFT,
+
+    /** Ticked only when CleanCore can press the button for it. */
+    CACHE(isSafe = true, isGone = true),
+
+    /** Android asks for each one. */
+    UNUSED(isGone = true),
 }
 
 /** The reason that the person reads. The files of one type are sorted by it. */
@@ -43,6 +49,8 @@ enum class Why(
     COPY(R.string.why_copy, R.string.why_copy_about),
     CHAT_COPY(R.string.why_chat_copy, R.string.why_chat_copy_about),
     APP_GONE(R.string.why_app_gone, R.string.why_app_gone_about),
+    APP_CACHE(R.string.why_app_cache, R.string.why_app_cache_about),
+    UNUSED(R.string.why_unused, R.string.why_unused_about),
 }
 
 /** One thing that can go. It holds what the scan saw, so a later change is noticed. */
@@ -57,8 +65,11 @@ data class Finding(
     val isFolder: Boolean = false,
     /** Of a copy: the same file that stays. */
     val stays: FileSeen? = null,
+    /** The name of an app. */
+    val title: String? = null,
 ) {
     val id get() = place.path
+    val name get() = title ?: place.name
     val kind = kindOf(place, group, isFolder)
 
     /** The folder that the person means with "this folder". Null for a file at the top of the storage. */

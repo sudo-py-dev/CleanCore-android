@@ -1,12 +1,13 @@
 package com.cleancore.app
 
+import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cleancore.app.access.Access
 import com.cleancore.app.access.AccessScreen
 import com.cleancore.app.access.askForFiles
-import com.cleancore.app.access.askForUsage
+import com.cleancore.app.access.openAppPage
 import com.cleancore.app.bin.BinActions
 import com.cleancore.app.bin.BinScreen
 import com.cleancore.app.clean.CleanupState
@@ -18,6 +19,7 @@ import com.cleancore.app.result.ResultScreen
 import com.cleancore.app.result.openFile
 import com.cleancore.app.rocks.RockMemory
 import com.cleancore.app.scan.Kind
+import com.cleancore.app.scan.isApp
 import com.cleancore.app.scan.isIn
 import com.cleancore.app.settings.Settings
 import com.cleancore.app.settings.SettingsActions
@@ -49,7 +51,7 @@ class Connected(
             Screen.BIN -> TheBin()
             Screen.SETTINGS -> TheSettings()
             Screen.FOLDERS -> Folders(app, settings, stack::back)
-            Screen.ACCESS -> AccessScreen(access, activity::askForFiles, activity::askForUsage, stack::back)
+            Screen.ACCESS -> AccessScreen(access, accessActions(activity, stack::back))
             Screen.ABOUT -> About(activity, stack::back)
             else -> screen.kind?.let { OneKind(it) } ?: Unit
         }
@@ -81,7 +83,8 @@ class Connected(
             StorageState(
                 used,
                 access.files,
-                sum,
+                hasAll = access.count == Access.ALL,
+                bin = sum,
                 toFree = if (isFound) state.found.sumOf { it.size } else null,
                 groups = state.found.distinctBy { it.group }.size,
             ),
@@ -89,6 +92,7 @@ class Connected(
                 onFind = ::scan,
                 onResult = { stack.open(Screen.RESULT) },
                 onAccess = { if (!activity.askForFiles()) stack.open(Screen.ACCESS) },
+                onMore = { stack.open(Screen.ACCESS) },
                 onBin = { stack.open(Screen.BIN) },
                 onSettings = { stack.open(Screen.SETTINGS) },
             ),
@@ -121,10 +125,17 @@ class Connected(
             memory.brokeAt,
             KindActions(
                 onTick = app.cleanup::tick,
+                onAllow = { stack.open(Screen.ACCESS) }.takeIf { kind == Kind.CACHE && !access.canClearCache },
+                onArchive =
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+                        { one -> app.archive(one) }
+                    } else {
+                        null
+                    },
                 onClean = { app.cleanup.clean(kind) },
                 onStop = app.cleanup::stop,
                 onUndo = app.cleanup::undo,
-                onOpen = { activity.openFile(it.id) },
+                onOpen = { if (it.place.isApp) activity.openAppPage(it.place.inside) else activity.openFile(it.id) },
                 onLeaveAlone = { one ->
                     one.home?.let { folder ->
                         app.settings.leaveAlone(folder)

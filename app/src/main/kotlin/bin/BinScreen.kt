@@ -74,6 +74,7 @@ fun BinScreen(
                         InCard(index, files.size, Modifier.animateItem()) {
                             val days = one.daysLeft(now).toInt()
                             FileRow(
+                                one.home.name,
                                 one.home,
                                 one.path,
                                 isFolder = false,

@@ -16,6 +16,8 @@
         tools:ignore="ProtectedPermissions" />
     <!-- The bin lets files go after 7 days, also when the phone was started again -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Asks Android to remove or archive an app. Android always asks the person first -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
 
     <application
         android:name=".CleanCoreApp"
@@ -42,6 +44,27 @@
             android:exported="false"
             android:process=":crash"
             android:taskAffinity="" />
+        <!-- Presses "Clear cache". Only Android can start it, and only the person can turn it on -->
+        <service
+            android:name=".cache.CacheService"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/cache_service" />
+        </service>
+        <!-- Shizuku, an extra: only it and Android can use this -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
         <service
             android:name=".bin.BinJob"
             android:exported="false"

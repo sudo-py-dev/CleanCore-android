@@ -22,7 +22,7 @@ class CleanupTest {
     @get:Rule val phone = Storage()
 
     private val scope = CoroutineScope(Dispatchers.Default)
-    private val cleaner by lazy { Cleaner(Bin({ listOf(phone.top) }, { Storage.NOW }), Dispatchers.IO) }
+    private val cleaner by lazy { Cleaner(Bin({ listOf(phone.top) }, { Storage.NOW }), Dispatchers.IO, FakeApps()) }
     private val cleanup by lazy { Cleanup(scope, { stop, _ -> phone.scan(isStopped = stop) }, cleaner) }
 
     @After
@@ -85,7 +85,13 @@ class CleanupTest {
             cleanup.tick(found.mapTo(HashSet()) { it.id }, true)
             cleanup.clean(Kind.DOCUMENTS)
             val after = waitFor { it.moved != null }
-            assertEquals(setOf(Problem.GONE, Problem.REFUSED), after.moved?.problems?.map { it.second }?.toSet())
+            assertEquals(
+                setOf(Problem.GONE, Problem.REFUSED),
+                after.moved
+                    ?.problems
+                    ?.map { it.second }
+                    ?.toSet(),
+            )
             assertEquals(0, after.found.size)
             assertEquals(emptySet<String>(), after.ticked)
         }
@@ -112,7 +118,8 @@ class CleanupTest {
                     mayStart.await() // the cleaning waits here, so the stop always comes in the middle
                     Storage.NOW
                 })
-            val slow = Cleanup(scope, { stop, _ -> phone.scan(isStopped = stop) }, Cleaner(bin, Dispatchers.IO))
+            val slow =
+                Cleanup(scope, { stop, _ -> phone.scan(isStopped = stop) }, Cleaner(bin, Dispatchers.IO, FakeApps()))
             slow.startScan()
             withTimeout(20_000) { slow.state.first { it.stage is Stage.Found } }
             slow.clean()

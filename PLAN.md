@@ -31,7 +31,9 @@ Every find has one type, which the person sees, and one reason, which sorts it i
 |---|---|
 | Videos, photos, audio, documents | Files with these endings, whichever rule found them |
 | Apps | Installers, and what removed apps left |
-| Junk | All temp files. Only this type is gone at once |
+| Junk | All temp files. Gone at once |
+| App cache | Apps with a big cache. Gone at once, by the button in Android's settings |
+| Unused apps | Apps not opened for as long as "old" is in Settings. Android asks for each one |
 | Other files | ZIPs, old folders, backups, and what has no known ending |
 
 ## When this happens, the app does that
@@ -40,7 +42,7 @@ Every find has one type, which the person sees, and one reason, which sorts it i
 |---|---|---|
 | The same photo is in the gallery and in WhatsApp | The gallery copy stays, the WhatsApp copy is suggested. It says that the chat does not open it any more | the gallery copy stays |
 | All copies of a file are ticked | Not possible: the last one cannot be ticked | one copy always stays |
-| You touch the phone, or a call comes, while cache is cleared | It stops at once. What is cleared stays cleared, and **Continue** goes on | a touch stops the cache |
+| You touch the phone, or a call comes, while cache is cleared | It stops at once. What is cleared stays cleared, and the rest stays ticked | a touch stops the cache |
 | You remove CleanCore | The bin stays as a folder in the storage. Nothing is lost, the space stays used. Installed again, it finds the bin | the bin is found again |
 | A file changed after the scan | It is skipped, and the result says so | a changed file is not deleted |
 | You press **Stop** in the scan | What is found so far is shown | a stopped scan shows its finds |
@@ -75,7 +77,7 @@ Every find has one type, which the person sees, and one reason, which sorts it i
 | Scan | The orange rocks, how much, what it looks at now | Stop |
 | Result | The total, and a rock for each type. An orange ring is the part that Clean takes | Clean 5.2 GB |
 | One type | Its files by reason, each reason with its size, one line and Select all. Photos and videos as pictures, the rest as a list. Preview | Move 2.3 GB to bin |
-| Unused apps | Last opened, size, archive or remove | Remove |
+| Unused apps | One of the types: last opened, size, archive or remove | Delete 2.1 GB |
 | Bin | Choose files, then Restore and Delete side by side | Restore |
 | Settings and About | Access, cache limit, ages, folders to leave alone, weekly scan, rules, look, language, updates, privacy | none |
 
@@ -94,7 +96,7 @@ From: look D1, "Planet", chosen by the user from nine drawings (`docs/design/pla
 Style: serious and calm, like a picture from a space telescope. Real light, thin lines, one orange. No cartoon outlines, no faces, no toys.
 Its own thing: **the planet with its core.** It fills half of the first screen. It is cut open, and each layer is a part of the storage in its true size: system is the core, then apps, photos and videos, other files. Tap a layer: it lights up, and the others step back. The rocks in orbit are junk: grey before the scan, orange when found. Clean: they burn up like shooting stars, and the orbit is clear. Drag: the planet turns a little.
 On the result: **rocks,** chosen by the user from three films (refused: moons on a curve, layers of the planet). The area of a rock is its size. A pressed one breaks, the others fly away, and its files spring out of it. Chosen files fly into the button. Back: the rock returns in its new size and the total counts down. With big text they are rows, and with motion turned off nothing flies.
-Rocks: videos `#F0803F`, photos `#D9A441`, audio `#8F83B5`, documents `#6E9DB5`, apps `#C0594B`, junk `#8796A5`, other files `#7F9A72`. The same in light and dark.
+Rocks: videos `#F0803F`, photos `#D9A441`, audio `#8F83B5`, documents `#6E9DB5`, apps `#C0594B`, junk `#8796A5`, other files `#7F9A72`, app cache `#5CA39B`, unused apps `#B57F9E`. The same in light and dark.
 Learned from: Flighty (the one key fact in front, https://developer.apple.com/news/?id=970ncww4), Copilot Money (numbers with shape and color, https://blakecrosley.com/guides/design/copilot-money), and Files by Google (size, look, delete, and never a false big number, https://chromeunboxed.com/files-by-google-clean-purge-android).
 Icon: the planet with its core, a ring and one orange piece of junk (`docs/design/icon.svg`). In small sizes the ring is thicker.
 Letters: Heebo, for English and Hebrew. Digits of one width.
@@ -140,6 +142,7 @@ Privacy: Balanced. Finished: Strict. How much: Normal. Look and motion: Special.
 - Without Shizuku, Android 13 and newer hide `Android/data` and `Android/obb` of other apps
 - Android does not say when a file was last opened. "Old" is when it was last changed
 - Clearing cache presses buttons in Android's settings, which differ by brand. Each brand must be tried on a real phone
+- When two apps in a row did not let their cache go, CleanCore does not open the others. It says which are left
 - The AI guesses, and will be wrong sometimes. In WAKit about 1 of 100 ordinary photos was listed by mistake
 - The bin is a normal folder: other apps with access to all files can see it
 

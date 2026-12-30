@@ -94,6 +94,29 @@
     <string name="why_app_gone">נשאר מאפליקציות שהוסרו</string>
     <string name="why_app_gone_about">האפליקציות שלהן לא בטלפון הזה</string>
     <string name="main_folder">התיקייה הראשית</string>
+    <!-- The cache of apps, and apps that nobody opens -->
+    <string name="kind_cache">מטמון</string>
+    <string name="kind_unused">לא בשימוש</string>
+    <string name="cache_needs">CleanCore יכולה ללחוץ במקומך על ״ניקוי המטמון״ בכולן. בשביל זה אנדרואיד רוצה מתג אחד.</string>
+    <string name="cache_allow">הפעלה</string>
+    <string name="find_more">למצוא יותר</string>
+    <string name="find_more_about">מטמון, ואפליקציות שלא בשימוש</string>
+    <string name="why_app_cache">מטמון של אפליקציות</string>
+    <string name="why_app_cache_about">האפליקציות יוצרות אותו מחדש כשצריך. הנתונים שלך נשארים</string>
+    <string name="why_unused">אפליקציות שלא נפתחו זמן רב</string>
+    <string name="why_unused_about">אנדרואיד שואלת על כל אחת. גם הנתונים שלה נמחקים</string>
+    <string name="clearing_cache_of">מנקים את המטמון של %1$s</string>
+    <string name="touch_stops">נגיעה במסך עוצרת</string>
+    <string name="access_cache">ניקוי מטמון של אפליקציות</string>
+    <string name="access_cache_about">CleanCore לוחצת במקומך על ״ניקוי המטמון״ בהגדרות של אנדרואיד. היא רואה רק את הדפים האלה, ורק בזמן הניקוי.</string>
+    <string name="restricted">אנדרואיד כותבת ״הגדרה מוגבלת״? פתחו את דף האפליקציה, לחצו על שלוש הנקודות למעלה, ובחרו ״אישור הגדרות מוגבלות״.</string>
+    <string name="app_page">פתיחת דף האפליקציה</string>
+    <string name="app_page_of">פתיחה בהגדרות של אנדרואיד</string>
+    <string name="shizuku_missing">תוספת. עם האפליקציה החינמית הזאת המטמון מתנקה מהר יותר, ונמצאות תיקיות נסתרות של אפליקציות שהוסרו.</string>
+    <string name="shizuku_stopped">היא לא פועלת. פתחו אותה ולחצו על Start.</string>
+    <string name="shizuku_ask">לחצו כדי לאפשר ל-CleanCore להשתמש בה.</string>
+    <string name="shizuku_ready">מנקה את המטמון מהר יותר, ומוצאת תיקיות נסתרות של אפליקציות שהוסרו.</string>
+    <string name="archive">הסרה בלי למחוק את הנתונים</string>
     <!-- One group -->
     <string name="move_to_bin">העברת %1$s לסל</string>
     <string name="delete_now">מחיקת %1$s</string>
@@ -146,7 +169,7 @@
     <string name="access_files">כל הקבצים</string>
     <string name="access_files_about">נדרשת כדי למצוא זבל ולהעביר אותו לסל.</string>
     <string name="access_usage">הגודל של אפליקציות</string>
-    <string name="access_usage_about">מציגה בנפרד אפליקציות ומערכת על כוכב הלכת. באנדרואיד זה נקרא גישה לשימוש.</string>
+    <string name="access_usage_about">מוצאת מטמון ואפליקציות שלא נפתחו. באנדרואיד זה נקרא גישה לשימוש.</string>
     <string name="access_no_screen">אין בטלפון הזה את העמוד הזה. חפשו את CleanCore בהגדרות של אנדרואיד.</string>
     <string name="send_feedback">שליחת משוב</string>
     <string name="about">אודות</string>
@@ -210,6 +233,16 @@
         <item quantity="one">פריט אחד כבר לא היה שם</item>
         <item quantity="two">שני פריטים כבר לא היו שם</item>
         <item quantity="other">%d פריטים כבר לא היו שם</item>
+    </plurals>
+    <plurals name="you_kept">
+        <item quantity="one">השארת אפליקציה אחת</item>
+        <item quantity="two">השארת שתי אפליקציות</item>
+        <item quantity="other">השארת %d אפליקציות</item>
+    </plurals>
+    <plurals name="cache_stayed">
+        <item quantity="one">המטמון של אפליקציה אחת נשאר. לחיצה עליה מאפשרת לנקות ידנית</item>
+        <item quantity="two">המטמון של שתי אפליקציות נשאר. לחיצה על אפליקציה מאפשרת לנקות ידנית</item>
+        <item quantity="other">המטמון של %d אפליקציות נשאר. לחיצה על אפליקציה מאפשרת לנקות ידנית</item>
     </plurals>
     <plurals name="delete_forever">
         <item quantity="one">למחוק קובץ אחד לתמיד?</item>

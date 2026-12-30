@@ -23,7 +23,7 @@
 
 ## What it finds
 
-You see it sorted by type: videos, photos, audio, documents, apps, junk and other files. Each type is a rock, and the bigger the rock, the more space you get. Inside, the files are sorted by the reason why they could go.
+You see it sorted by type: videos, photos, audio, documents, apps, unused apps, app cache, junk and other files. Each type is a rock, and the bigger the rock, the more space you get. Inside, the files are sorted by the reason why they could go.
 
 | Reason | What | Ticked for you? | Then |
 |---|---|---|---|
@@ -33,6 +33,8 @@ You see it sorted by type: videos, photos, audio, documents, apps, junk and othe
 | Big or old | Big files, old downloads, old chat media and backups, unpacked ZIPs, the trash of other apps | No | Bin |
 | Same file twice | Every byte is the same. One always stays | No | Bin |
 | Left by removed apps | Folders of apps that are gone | No | Bin |
+| App cache | Apps with more than 20 MB of it. Your data in the app stays | Yes, when the switch for it is on | Gone at once |
+| Unused apps | Not opened for months. Android 15 and newer can also keep the data | No | Android asks |
 
 ## How it keeps your files safe
 
@@ -52,7 +54,10 @@ Everything happens on your phone. CleanCore has no internet permission, no ads a
 |---|---|
 | All files | To find junk anywhere, and to move it to the bin |
 | List of apps | To know which folders belong to an app that is still here |
-| Usage access, only when you turn it on | To show how big the apps are |
+| Usage access, only when you turn it on | To show how big the apps and their caches are, and which you do not open |
+| Accessibility, only when you turn it on | To press “Clear cache” in Android's settings. It sees only those pages, and works only while you clean |
+| Ask to remove apps | For unused apps that you choose. Android asks you each time |
+| [Shizuku](https://shizuku.rikka.app), an extra | Clears the cache without opening pages, and finds hidden folders of removed apps |
 | Start with the phone | The bin lets files go after 7 days |
 
 The bin is the folder `.CleanCore` in your storage. It stays when you remove the app, so nothing is lost. Other apps with access to all files can see it.

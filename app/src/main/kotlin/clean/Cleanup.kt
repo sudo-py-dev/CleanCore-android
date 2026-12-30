@@ -1,6 +1,7 @@
 package com.cleancore.app.clean
 
 import com.cleancore.app.scan.Finding
+import com.cleancore.app.scan.Group
 import com.cleancore.app.scan.Kind
 import com.cleancore.app.scan.Progress
 import com.cleancore.app.scan.ScanResult
@@ -51,11 +52,16 @@ data class CleanupState(
     val chosen get() = found.filter { it.id in ticked }
 }
 
+/** Pressing again can help with these. */
+private val STAYS_IN_LIST = setOf(Problem.KEPT, Problem.CACHE)
+
 /** A scan and what comes after it. It belongs to the app, not to a screen, so it goes on when a screen is gone. */
 class Cleanup(
     private val scope: CoroutineScope,
     private val scan: suspend (isStopped: () -> Boolean, tell: (Progress) -> Unit) -> ScanResult,
     private val cleaner: Cleaner,
+    /** False for what cannot go now, because a switch is off. It is shown and not ticked. */
+    private val isReady: (Group) -> Boolean = { true },
     private val onError: (action: String, error: Throwable) -> Unit = { _, _ -> },
 ) {
     private val now = MutableStateFlow(CleanupState())
@@ -72,7 +78,7 @@ class Cleanup(
                         state.copy(stage = stage.copy(progress = progress))
                     }
                 }
-            val safe = result.found.filter { it.group.isSafe }.mapTo(HashSet()) { it.id }
+            val safe = result.found.filter { it.group.isSafe && isReady(it.group) }.mapTo(HashSet()) { it.id }
             now.value = CleanupState(Stage.Found(result.isWhole), result.found.sortedByDescending { it.size }, safe)
         }
     }
@@ -118,9 +124,10 @@ class Cleanup(
         report: Report,
         next: Stage,
     ): CleanupState {
-        val out = (report.done + report.problems.map { it.first }).mapTo(HashSet()) { it.id }
-        val left = found.filterNot { it.id in out }
-        return CleanupState(next, left, ticked - out, report.takeIf { next is Stage.Found })
+        val tried = (report.done + report.problems.map { it.first }).mapTo(HashSet()) { it.id }
+        val kept = report.problems.filter { it.second in STAYS_IN_LIST }.mapTo(HashSet()) { it.first.id }
+        val left = found.filter { it.id !in tried || it.id in kept }
+        return CleanupState(next, left, ticked - tried, report.takeIf { next is Stage.Found })
     }
 
     /** Brings back what just went to the bin. */

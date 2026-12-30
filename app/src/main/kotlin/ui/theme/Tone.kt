@@ -69,6 +69,8 @@ val Kind.stone
             Kind.DOCUMENTS -> Color(0xFF6E9DB5)
             Kind.APPS -> Color(0xFFC0594B)
             Kind.JUNK -> Color(0xFF8796A5)
+            Kind.CACHE -> Color(0xFF5CA39B)
+            Kind.UNUSED -> Color(0xFFB57F9E)
             Kind.OTHER -> Color(0xFF7F9A72)
         }
 

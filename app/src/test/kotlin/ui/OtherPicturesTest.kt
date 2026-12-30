@@ -7,6 +7,7 @@ import androidx.compose.ui.test.performClick
 import com.cleancore.app.R
 import com.cleancore.app.Storage.Companion.NOW
 import com.cleancore.app.access.Access
+import com.cleancore.app.access.AccessActions
 import com.cleancore.app.access.AccessScreen
 import com.cleancore.app.bin.BinActions
 import com.cleancore.app.bin.BinFile
@@ -71,7 +72,7 @@ class OtherPicturesTest(
 
     @Test fun about() = draw("8-about") { AboutScreen(false, {}, {}) }
 
-    @Test fun access() = draw("8-access") { AccessScreen(Access(files = true, usage = false), { true }, { true }, {}) }
+    @Test fun access() = draw("8-access") { AccessScreen(Access(files = true, usage = false), AccessActions()) }
 
     @Test fun folders() =
         draw("8-folders") {

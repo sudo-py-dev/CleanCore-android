@@ -1,20 +1,40 @@
 package com.cleancore.app
 
 import android.app.Application
+import android.os.Build
 import android.util.Log
+import androidx.annotation.RequiresApi
 import androidx.datastore.preferences.preferencesDataStore
 import com.cleancore.app.access.readAccess
+import com.cleancore.app.apps.InstalledApps
+import com.cleancore.app.apps.Removed
+import com.cleancore.app.apps.Remover
+import com.cleancore.app.apps.UnusedFinder
+import com.cleancore.app.apps.neededApps
 import com.cleancore.app.bin.Bin
 import com.cleancore.app.bin.BinJob
 import com.cleancore.app.bin.BinKeeper
+import com.cleancore.app.cache.CacheCleaner
+import com.cleancore.app.cache.CacheFinder
+import com.cleancore.app.cache.CacheService
 import com.cleancore.app.clean.Cleaner
 import com.cleancore.app.clean.Cleanup
+import com.cleancore.app.clean.PhoneAppWork
+import com.cleancore.app.clean.seenNow
 import com.cleancore.app.crash.CrashActivity
 import com.cleancore.app.rocks.RockPicture
+import com.cleancore.app.scan.Age
+import com.cleancore.app.scan.Finder
+import com.cleancore.app.scan.Finding
+import com.cleancore.app.scan.Group
 import com.cleancore.app.scan.Prints
 import com.cleancore.app.scan.ScanWishes
 import com.cleancore.app.scan.Scanner
+import com.cleancore.app.scan.isIn
 import com.cleancore.app.settings.SettingsStore
+import com.cleancore.app.shizuku.HIDDEN
+import com.cleancore.app.shizuku.HiddenFinder
+import com.cleancore.app.shizuku.Shizuku
 import com.cleancore.app.storage.Phone
 import com.cleancore.app.storage.SpaceKeeper
 import com.cleancore.app.ui.Thumbs
@@ -30,18 +50,41 @@ class CleanCoreApp : Application() {
     private val io = Dispatchers.IO
     val settings by lazy { SettingsStore(settingsFile, scope) }
     val phone by lazy { Phone(this) }
-    val thumbs by lazy { Thumbs(io) }
-    val bin by lazy { Bin(phone::roots, System::currentTimeMillis) }
+    val thumbs by lazy { Thumbs(io, apps::icon) }
+    val bin by lazy { Bin(phone::roots, System::currentTimeMillis, shizuku.mover()) }
     val space by lazy { SpaceKeeper(scope, io, ::log) { phone.used(readAccess()) } }
     val binKeeper by lazy { BinKeeper(bin, scope, io, ::log, onChange = { space.refresh() }) }
-    val cleanup by lazy { Cleanup(scope, scanner::scan, Cleaner(bin, io), ::log) }
+    val cleanup by lazy { Cleanup(scope, scanner::scan, cleaner, { it != Group.CACHE || caches.isReady }, ::log) }
+    val shizuku by lazy { Shizuku(this) }
+    val remover by lazy { Remover(this) }
+    private val apps by lazy { InstalledApps(this, { readAccess().usage }, System::currentTimeMillis) }
+    val caches by lazy { CacheCleaner(listOf(shizuku, CacheService.Way), apps::cacheOf) }
+    private val cleaner by lazy {
+        Cleaner(bin, io, PhoneAppWork(caches, remover)) { place ->
+            if (HIDDEN.any { place.inside.startsWith("$it/") }) shizuku.look(place) else seenNow(place)
+        }
+    }
 
     private val scanner by lazy {
         val prints = Prints(noBackupFilesDir.resolve("prints"))
-        Scanner(io, prints, System::currentTimeMillis, phone::installer) {
+        Scanner(io, prints, System::currentTimeMillis, phone::installer, ::appFinders) {
             val chosen = settings.state.value
             ScanWishes(phone.roots(), phone.installed(), chosen.leaveAlone, chosen.oldMonths)
         }
+    }
+
+    private fun appFinders(
+        asked: ScanWishes,
+        age: Age,
+    ): List<Finder> {
+        val all by lazy { apps.all() }
+        return listOf(
+            CacheFinder { all },
+            UnusedFinder({ all }, age, neededApps()),
+            HiddenFinder(asked.installed) {
+                shizuku.hidden(asked.roots).filterNot { it.place.isIn(asked.leaveAlone) }
+            },
+        )
     }
 
     override fun onCreate() {
@@ -50,6 +93,14 @@ class CleanCoreApp : Application() {
         if (getProcessName() != packageName) return
         CrashActivity.watch(this)
         BinJob.plan(this)
+    }
+
+    /** The app goes, and its data and its place stay. */
+    @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
+    fun archive(one: Finding) {
+        scope.launch {
+            if (remover.archive(one.place.inside) == Removed.GONE) cleanup.leaveOut { it.id == one.id }
+        }
     }
 
     /** Before the result needs them. They are only pictures, so without them it draws them itself. */

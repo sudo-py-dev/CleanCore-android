@@ -25,6 +25,9 @@ app/src/main/kotlin/
   bin/                      Bin is the folder, BinKeeper its state, BinJob the daily look
   result/                   the result, and one type with its files. Flight is how files come and go
   rocks/                    Packing (where each rock is), RockPicture (its stone), Rocks, RockMemory (between two screens)
+  cache/                    Steps finds the way to "Clear cache" and presses only words it knows. CacheService does it, Veil is its cover
+  apps/                     size, cache and last use of apps, and Remover, which lets Android ask
+  shizuku/                  Helper runs in a process that Shizuku starts. Everything works without it
   storage/                  the first screen (Used: the parts of the storage)
   planet/                   Shape (where things are), Surface (the ground), Drawing, Planet
   access/  settings/        what the person allowed, and what they chose
@@ -38,6 +41,7 @@ app/src/main/kotlin/
 - A new rule for junk gets two tests in `ScannerTest` or `CopiesTest`: what it finds, and what looks like it and stays.
 - Only temp files go without the bin. A rule there must be sure that no person made the file.
 - Every finding goes through `Guard`. What it protects is never offered, whoever found it.
+- In Android's settings press only what `Words` names, and never "Clear all data". A new brand gets a test in `StepsTest`.
 - `Cleaner` looks at each file again right before it goes.
 - No code or lists from SD Maid: its license is GPL, and ours is MIT.
 - Sizes, colors and times are in `ui/theme`. Texts are in `strings.xml`, in English and Hebrew, in the same commit.

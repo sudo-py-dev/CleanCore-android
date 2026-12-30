@@ -1,8 +1,12 @@
 package com.cleancore.app.ui
 
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.viewinterop.AndroidView
 import com.cleancore.app.R
 import com.cleancore.app.Storage.Companion.NOW
+import com.cleancore.app.cache.VeilView
 import com.cleancore.app.clean.CleaningScreen
 import com.cleancore.app.clean.CleanupState
 import com.cleancore.app.clean.DoneActions
@@ -15,7 +19,9 @@ import com.cleancore.app.result.KindActions
 import com.cleancore.app.result.KindScreen
 import com.cleancore.app.result.ResultActions
 import com.cleancore.app.result.ResultScreen
+import com.cleancore.app.result.SheetActions
 import com.cleancore.app.rocks.RockMemory
+import com.cleancore.app.scan.Group
 import com.cleancore.app.scan.Kind
 import com.cleancore.app.scan.Progress
 import com.cleancore.app.scan.ScanScreen
@@ -38,7 +44,7 @@ class CleaningPicturesTest(
         state: StorageState,
     ) = draw(name) { StorageScreen(state, StorageActions()) }
 
-    @Test fun storage() = storage("1-storage", StorageState(Samples.used, bin = bin))
+    @Test fun storage() = storage("1-storage", StorageState(Samples.used, hasAll = false, bin = bin))
 
     @Test fun storageWithResult() =
         storage(
@@ -75,7 +81,8 @@ class CleaningPicturesTest(
         name: String,
         kind: Kind,
         state: CleanupState = Samples.result,
-    ) = draw(name) { KindScreen(kind, state, from = null, KindActions(), Samples.picture) }
+        actions: KindActions = KindActions(),
+    ) = draw(name) { KindScreen(kind, state, from = null, actions, Samples.picture) }
 
     @Test fun videos() = kind("4-videos", Kind.VIDEOS)
 
@@ -91,12 +98,40 @@ class CleaningPicturesTest(
 
     @Test fun apps() = kind("4-apps", Kind.APPS)
 
+    @Test fun cache() = kind("4-cache", Kind.CACHE)
+
+    @Test fun cacheIsOff() =
+        kind("4-cache-off", Kind.CACHE, Samples.result.copy(ticked = emptySet()), KindActions(onAllow = {}))
+
+    @Test fun cacheStayed() {
+        val stayed = Samples.found.filter { it.kind == Kind.CACHE }.map { it to Problem.CACHE }
+        kind(
+            "4-cache-stayed",
+            Kind.CACHE,
+            CleanupState(Stage.Found(true), Samples.found, moved = Report(emptyList(), stayed)),
+        )
+    }
+
+    @Test fun unused() = kind("4-unused", Kind.UNUSED)
+
     @Test fun otherFiles() = kind("4-other", Kind.OTHER)
 
-    @Test fun oneFile() = draw("4-file") { FileSheet(found.first(), Samples.picture, { false }, {}, {}) }
+    @Test fun oneFile() = draw("4-file") { FileSheet(found.first(), Samples.picture, SheetActions({ false }, {})) }
 
     @Test fun oneCopy() =
-        draw("4-file-copy") { FileSheet(found.first { it.stays != null }, Samples.picture, { false }, {}, {}) }
+        draw(
+            "4-file-copy",
+        ) { FileSheet(found.first { it.stays != null }, Samples.picture, SheetActions({ false }, {})) }
+
+    @Test fun oneApp() =
+        draw("4-file-app") {
+            FileSheet(found.first { it.group == Group.UNUSED }, Samples.picture, SheetActions(onArchive = {}))
+        }
+
+    @Test fun veil() =
+        draw("5-veil") {
+            AndroidView({ VeilView(it) {} }, Modifier.fillMaxSize()) { it.show("Films and series") }
+        }
 
     @Test fun cleaning() = draw("5-cleaning") { CleaningScreen(Samples.used, Stage.Cleaning(14, 52), groups = 4) {} }
 

@@ -30,6 +30,7 @@ import com.cleancore.app.ui.BIG_TEXT
 import com.cleancore.app.ui.IconAction
 import com.cleancore.app.ui.MainButton
 import com.cleancore.app.ui.PressRow
+import com.cleancore.app.ui.RowLine
 import com.cleancore.app.ui.RowsCard
 import com.cleancore.app.ui.SideButton
 import com.cleancore.app.ui.atEdge
@@ -49,6 +50,8 @@ data class BinSum(
 data class StorageState(
     val used: Used? = null,
     val hasAccess: Boolean = true,
+    /** False: with one more switch it would find more. */
+    val hasAll: Boolean = true,
     val bin: BinSum? = null,
     /** What the last scan found and is still there. */
     val toFree: Long? = null,
@@ -59,6 +62,7 @@ class StorageActions(
     val onFind: () -> Unit = {},
     val onResult: () -> Unit = {},
     val onAccess: () -> Unit = {},
+    val onMore: () -> Unit = {},
     val onBin: () -> Unit = {},
     val onSettings: () -> Unit = {},
 )
@@ -115,6 +119,15 @@ fun StorageScreen(
                     binAbout(state.bin),
                     onClick = actions.onBin,
                 )
+                if (!state.hasAll) {
+                    RowLine()
+                    PressRow(
+                        R.drawable.ic_cached,
+                        stringResource(R.string.find_more),
+                        stringResource(R.string.find_more_about),
+                        onClick = actions.onMore,
+                    )
+                }
             }
         } else {
             Text(stringResource(R.string.access_needed), color = MaterialTheme.colorScheme.onSurfaceVariant)

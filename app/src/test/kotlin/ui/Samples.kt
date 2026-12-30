@@ -14,6 +14,8 @@ import com.cleancore.app.scan.Finding
 import com.cleancore.app.scan.Group
 import com.cleancore.app.scan.Place
 import com.cleancore.app.scan.Why
+import com.cleancore.app.scan.appPlace
+import com.cleancore.app.scan.cachePlace
 import com.cleancore.app.storage.Used
 import com.cleancore.app.storage.usedOf
 import java.util.concurrent.TimeUnit
@@ -33,6 +35,14 @@ object Samples {
         why: Why,
         daysAgo: Long = 400,
     ) = Finding(Place(ROOT, inside), size, NOW - TimeUnit.DAYS.toMillis(daysAgo), group, why)
+
+    private fun app(
+        place: Place,
+        name: String,
+        size: Long,
+        group: Group,
+        why: Why,
+    ) = Finding(place, size, NOW - TimeUnit.DAYS.toMillis(400), group, why, title = name)
 
     private val copy =
         one(
@@ -61,6 +71,11 @@ object Samples {
             one("Download/Telegram/clip.mp4", 64 * MB, Group.OLD, Why.OLD_DOWNLOAD),
             one("Pictures/panorama.jpg", 410 * MB, Group.OLD, Why.BIG),
             one("Music/concert.flac", 290 * MB, Group.OLD, Why.BIG),
+            app(cachePlace("org.chat"), "Chat", 1_300 * MB, Group.CACHE, Why.APP_CACHE),
+            app(cachePlace("org.films"), "Films and series", 640 * MB, Group.CACHE, Why.APP_CACHE),
+            app(cachePlace("org.maps"), "Maps", 96 * MB, Group.CACHE, Why.APP_CACHE),
+            app(appPlace("org.race"), "Night Race 3", 1_800 * MB, Group.UNUSED, Why.UNUSED),
+            app(appPlace("org.edit"), "Photo Editor", 260 * MB, Group.UNUSED, Why.UNUSED),
         ).sortedByDescending { it.size }
 
     val result =

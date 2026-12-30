@@ -10,6 +10,8 @@ enum class Kind(
     @param:DrawableRes val icon: Int,
     /** Its files are looked at, so they are shown as pictures. */
     val hasPictures: Boolean = false,
+    /** All of it goes at once, without the bin. */
+    val isGone: Boolean = false,
 ) {
     VIDEOS(R.string.kind_videos, R.drawable.ic_movie, hasPictures = true),
     PHOTOS(R.string.kind_photos, R.drawable.ic_image, hasPictures = true),
@@ -18,9 +20,15 @@ enum class Kind(
     APPS(R.string.kind_apps, R.drawable.ic_android),
 
     /** What apps and computers left. No person made any of it, so it goes at once. */
-    JUNK(R.string.kind_junk, R.drawable.ic_auto_delete),
+    JUNK(R.string.kind_junk, R.drawable.ic_auto_delete, isGone = true),
     OTHER(R.string.kind_other, R.drawable.ic_folder),
+    CACHE(R.string.kind_cache, R.drawable.ic_cached, isGone = true),
+
+    /** Android removes them, and asks for each one. */
+    UNUSED(R.string.kind_unused, R.drawable.ic_apps, isGone = true),
 }
+
+private val APPS = setOf(Group.INSTALLED, Group.INSTALLERS, Group.LEFT)
 
 internal fun kindOf(
     place: Place,
@@ -29,7 +37,9 @@ internal fun kindOf(
 ): Kind =
     when {
         group == Group.TEMP -> Kind.JUNK
-        group == Group.INSTALLED || group == Group.INSTALLERS || group == Group.LEFT -> Kind.APPS
+        group == Group.CACHE -> Kind.CACHE
+        group == Group.UNUSED -> Kind.UNUSED
+        group in APPS -> Kind.APPS
         isFolder -> Kind.OTHER
         place.ending in Kinds.videos -> Kind.VIDEOS
         place.ending in Kinds.pictures -> Kind.PHOTOS

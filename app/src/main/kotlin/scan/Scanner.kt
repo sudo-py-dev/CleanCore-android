@@ -29,6 +29,8 @@ class Scanner(
     private val prints: Prints,
     private val now: () -> Long,
     private val readInstaller: (path: String) -> InstallerState,
+    /** What is not in the files, such as apps. */
+    private val more: (ScanWishes, Age) -> List<Finder> = { _, _ -> emptyList() },
     private val wishes: () -> ScanWishes,
 ) {
     suspend fun scan(
@@ -51,7 +53,7 @@ class Scanner(
                     InstallerFinder(owners, readInstaller),
                     CopyFinder(owners, prints, io),
                     OldFinder(owners, age),
-                )
+                ) + more(asked, age)
             prints.load()
             val start = seen to emptyList<Finding>()
             val (_, found) =

@@ -53,7 +53,7 @@ internal fun FileTile(
     val chosen = animateFloatAsState(if (isTicked) 1f else 0f, Motion.touch(), label = "tick")
     val shape = RoundedCornerShape(Corner.picture)
     val main = MaterialTheme.colorScheme.primary
-    val name = "${together(one.place.name)}, ${sizeText(one.size)}"
+    val name = "${together(one.name)}, ${sizeText(one.size)}"
     val show = stringResource(R.string.show_file, together(one.place.name))
     Box(
         modifier

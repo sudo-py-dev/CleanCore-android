@@ -29,6 +29,7 @@ android {
         includeInBundle = false
     }
     buildFeatures {
+        aidl = true
         compose = true
         buildConfig = true
     }
@@ -83,6 +84,8 @@ dependencies {
     implementation(libs.core.ktx)
     implementation(libs.lifecycle.compose)
     implementation(libs.datastore)
+    implementation(libs.shizuku.api)
+    implementation(libs.shizuku.provider)
 
     debugImplementation(libs.compose.test.manifest)
     testImplementation(platform(libs.compose.bom))

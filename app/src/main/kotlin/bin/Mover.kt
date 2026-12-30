@@ -11,13 +11,13 @@ import java.nio.file.StandardCopyOption.ATOMIC_MOVE
  * `Android/media`, where chats keep their photos, and the rest of the storage. Then each file is copied, the copy is
  * looked at, and only then the first one goes. So every file is always whole in one of two places.
  */
-class Mover(
+open class Mover(
     private val rename: (from: File, to: File) -> Unit = { from, to ->
         Files.move(from.toPath(), to.toPath(), ATOMIC_MOVE)
     },
 ) {
     @Throws(IOException::class)
-    fun move(
+    open fun move(
         from: File,
         to: File,
     ) {

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What lies over Android's settings while a cache is cleared. No Compose there, so the look of the dark theme is here -->
+<resources>
+    <color name="veil">#080D13</color>
+    <color name="veil_text">#EAEFF4</color>
+    <color name="veil_quiet">#94A2B1</color>
+    <dimen name="veil_rock">200dp</dimen>
+    <dimen name="veil_space">24dp</dimen>
+    <style name="VeilTitle">
+        <item name="android:textColor">@color/veil_text</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:padding">@dimen/veil_space</item>
+    </style>
+    <style name="VeilText">
+        <item name="android:textColor">@color/veil_quiet</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+</resources>

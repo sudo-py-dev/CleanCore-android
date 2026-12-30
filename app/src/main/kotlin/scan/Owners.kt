@@ -3,7 +3,7 @@ package com.cleancore.app.scan
 private const val APP_FOLDERS = "android/media"
 
 /** Every phone has far more apps than this. Fewer means that Android did not tell all of them. */
-private const val FEWEST_APPS = 20
+internal const val FEWEST_APPS = 20
 
 sealed interface Owner {
     data object Installed : Owner

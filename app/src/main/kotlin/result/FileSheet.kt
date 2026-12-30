@@ -25,7 +25,9 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import com.cleancore.app.R
 import com.cleancore.app.scan.Finding
+import com.cleancore.app.scan.Group
 import com.cleancore.app.scan.Kinds
+import com.cleancore.app.scan.isApp
 import com.cleancore.app.ui.Picture
 import com.cleancore.app.ui.PictureOf
 import com.cleancore.app.ui.SideButton
@@ -37,20 +39,26 @@ import com.cleancore.app.ui.theme.Space
 import com.cleancore.app.ui.together
 import com.cleancore.app.ui.withBreaks
 
+class SheetActions(
+    val onOpen: () -> Boolean = { true },
+    /** Null at the top of the storage: that folder is everything. */
+    val onLeaveAlone: (() -> Unit)? = null,
+    /** Only for an app, and only when Android can do it. */
+    val onArchive: (() -> Unit)? = null,
+    val onClose: () -> Unit = {},
+)
+
 /** One file, big, with all that is known about it. So nobody has to delete something without a look. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FileSheet(
     one: Finding,
     picture: PictureOf,
-    onOpen: () -> Boolean,
-    /** Null at the top of the storage: that folder is everything. */
-    onLeaveAlone: (() -> Unit)?,
-    onClose: () -> Unit,
+    actions: SheetActions,
 ) {
     val state = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded))
     ModalBottomSheet(
-        onClose,
+        actions.onClose,
         sheetState = state,
         // As wide as a finger needs
         dragHandle = { BottomSheetDefaults.DragHandle(Modifier.padding(horizontal = Space.s)) },
@@ -60,7 +68,7 @@ fun FileSheet(
             Arrangement.spacedBy(Space.m),
         ) {
             About(one, picture)
-            Buttons(one, onOpen, onLeaveAlone)
+            Buttons(one, actions)
         }
     }
 }
@@ -78,8 +86,9 @@ private fun About(
             ContentScale.Fit,
         ) { picture(one.id, Size.preview) }
     }
-    Text(together(withBreaks(one.place.name)), style = MaterialTheme.typography.titleLarge)
-    Text("${sizeText(one.size)}  ${LocalResources.current.dayText(one.changed, hasYear = true)}")
+    Text(together(withBreaks(one.name)), style = MaterialTheme.typography.titleLarge)
+    val day = if (one.group == Group.CACHE) "" else LocalResources.current.dayText(one.changed, hasYear = true)
+    Text("${sizeText(one.size)}  $day".trim())
     Text("${stringResource(one.why.label)}. ${stringResource(one.why.about)}.")
     staysText(one)?.let { Text(it) }
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant
@@ -89,15 +98,18 @@ private fun About(
 @Composable
 private fun Buttons(
     one: Finding,
-    onOpen: () -> Boolean,
-    onLeaveAlone: (() -> Unit)?,
+    actions: SheetActions,
 ) {
     var isRefused by remember(one.id) { mutableStateOf(false) } // why: Compose keeps the answer of Android in here
     if (isRefused) Text(stringResource(R.string.cannot_open), color = MaterialTheme.colorScheme.error)
     if (!one.isFolder) {
-        SideButton(R.drawable.ic_open_in_new, stringResource(R.string.open_file), { isRefused = !onOpen() })
+        val text = if (one.place.isApp) R.string.app_page_of else R.string.open_file
+        SideButton(R.drawable.ic_open_in_new, stringResource(text), { isRefused = !actions.onOpen() })
     }
-    if (onLeaveAlone != null) {
-        SideButton(R.drawable.ic_block, stringResource(R.string.leave_alone), onLeaveAlone)
+    if (actions.onArchive != null) {
+        SideButton(R.drawable.ic_mobile_arrow_down, stringResource(R.string.archive), actions.onArchive)
+    }
+    if (actions.onLeaveAlone != null) {
+        SideButton(R.drawable.ic_block, stringResource(R.string.leave_alone), actions.onLeaveAlone)
     }
 }

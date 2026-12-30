@@ -6,6 +6,9 @@ import com.cleancore.app.names
 import com.cleancore.app.on
 import com.cleancore.app.scan.Finding
 import com.cleancore.app.scan.Group
+import com.cleancore.app.scan.Why
+import com.cleancore.app.scan.appPlace
+import com.cleancore.app.scan.cachePlace
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -19,7 +22,8 @@ class CleanerTest {
     @get:Rule val phone = Storage()
 
     private val bin by lazy { Bin({ listOf(phone.top) }, { Storage.NOW }) }
-    private val cleaner by lazy { Cleaner(bin, Dispatchers.IO) }
+    private val apps = FakeApps()
+    private val cleaner by lazy { Cleaner(bin, Dispatchers.IO, apps) }
 
     private suspend fun clean(found: List<Finding>) = cleaner.clean(found) { true }
 
@@ -110,5 +114,36 @@ class CleanerTest {
             assertEquals(found.names(), cleaner.undo(report).names())
             assertTrue(phone.has("Download/old.pdf") && phone.has("Mystery/deep/data.bin"))
             assertEquals(0, bin.files().size)
+        }
+
+    private fun cache(id: String) = Finding(cachePlace(id), 50, 0, Group.CACHE, Why.APP_CACHE, title = id)
+
+    @Test
+    fun `a touch stops the cache`() =
+        runBlocking {
+            apps.answers += listOf(AppResult.Done(40), AppResult.Stop)
+            val report = clean(listOf(cache("a.b"), cache("c.d"), cache("e.f")))
+            assertEquals(40L, report.freedNow)
+            assertEquals(setOf("a.b"), report.done.names())
+            assertEquals(emptyList<Pair<Finding, Problem>>(), report.problems)
+            assertTrue(apps.hasEnded)
+        }
+
+    @Test
+    fun `the questions of Android come before the cover`() =
+        runBlocking {
+            apps.answers += listOf(AppResult.Stays(Problem.KEPT), AppResult.Done(1))
+            val unused = Finding(appPlace("a.b"), 1, 0, Group.UNUSED, Why.UNUSED, title = "A")
+            assertEquals(unused, clean(listOf(cache("a.b"), unused)).problems.single().first)
+        }
+
+    @Test
+    fun `a cache that stayed does not stop the files`() =
+        runBlocking {
+            phone.file("Music/a.tmp")
+            apps.answers += AppResult.Stays(Problem.CACHE)
+            val report = clean(listOf(cache("a.b")) + phone.scan().found)
+            assertEquals(setOf("Music/a.tmp"), report.done.names())
+            assertEquals(Problem.CACHE, report.problems.single().second)
         }
 }

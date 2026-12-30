@@ -10,6 +10,8 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -28,6 +30,7 @@ import com.cleancore.app.R
 import com.cleancore.app.clean.CleanupState
 import com.cleancore.app.clean.Stage
 import com.cleancore.app.scan.Finding
+import com.cleancore.app.scan.Group
 import com.cleancore.app.scan.Kind
 import com.cleancore.app.scan.reasonsOf
 import com.cleancore.app.ui.MainButton
@@ -44,6 +47,10 @@ class KindActions(
     val onStop: () -> Unit = {},
     val onUndo: () -> Unit = {},
     val onOpen: (Finding) -> Boolean = { true },
+    /** Not null: a switch of Android is still off, and without it none of these can go. */
+    val onAllow: (() -> Unit)? = null,
+    /** Null: this Android cannot keep the data of an app that goes. */
+    val onArchive: ((Finding) -> Unit)? = null,
     val onLeaveAlone: (Finding) -> Unit = {},
     /** All of it went. */
     val onEmpty: () -> Unit = {},
@@ -77,7 +84,10 @@ fun KindScreen(
         bottom = {
             // First they go into the button, then it says so
             if (going == null) Moved(state.moved, actions.onUndo)
-            if (cleaning != null && going == null) {
+            if (actions.onAllow != null) {
+                Text(stringResource(R.string.cache_needs), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                MainButton(R.drawable.ic_accessibility_new, stringResource(R.string.cache_allow), actions.onAllow)
+            } else if (cleaning != null && going == null) {
                 LinearProgressIndicator({ cleaning.done.toFloat() / cleaning.total }, Modifier.fillMaxWidth())
                 SideButton(R.drawable.ic_close, stringResource(R.string.stop), actions.onStop)
             } else {
@@ -107,7 +117,17 @@ fun KindScreen(
             shown = null
             actions.onLeaveAlone(one)
         }
-        FileSheet(one, picture, { actions.onOpen(one) }, leaveAlone.takeIf { one.home != null }) { shown = null }
+        val archive = {
+            shown = null
+            actions.onArchive?.invoke(one) ?: Unit
+        }
+        val sheet =
+            SheetActions(
+                { actions.onOpen(one) },
+                leaveAlone.takeIf { one.home != null },
+                archive.takeIf { one.group == Group.UNUSED && actions.onArchive != null },
+            ) { shown = null }
+        FileSheet(one, picture, sheet)
     }
 }
 
@@ -129,6 +149,6 @@ private fun CleanButton(
     val last = remember { mutableLongStateOf(size) }
     if (size > 0) last.longValue = size
     val said = sizeText(if (isOn) size else last.longValue)
-    val text = stringResource(if (kind == Kind.JUNK) R.string.delete_now else R.string.move_to_bin, said)
+    val text = stringResource(if (kind.isGone) R.string.delete_now else R.string.move_to_bin, said)
     Box { MainButton(R.drawable.ic_delete, text, { if (flight.going == null) onClick() }) }
 }

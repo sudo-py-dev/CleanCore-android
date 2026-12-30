@@ -17,6 +17,8 @@ enum class Screen(
     DOCUMENTS(Kind.DOCUMENTS),
     APPS(Kind.APPS),
     JUNK(Kind.JUNK),
+    CACHE(Kind.CACHE),
+    UNUSED(Kind.UNUSED),
     OTHER(Kind.OTHER),
     BIN,
     SETTINGS,

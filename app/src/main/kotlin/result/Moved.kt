@@ -72,12 +72,14 @@ private const val SHOWN = 2
 fun Problems(report: Report) =
     Column {
         val color = MaterialTheme.colorScheme.onSurfaceVariant
-        for ((problem, all) in report.problems.groupBy({ it.second }, { it.first.place.name })) {
+        for ((problem, all) in report.problems.groupBy({ it.second }, { it.first.name })) {
             val text =
                 when (problem) {
                     Problem.CHANGED -> R.plurals.changed_stayed
                     Problem.REFUSED -> R.plurals.refused_stayed
                     Problem.GONE -> R.plurals.gone_before
+                    Problem.KEPT -> R.plurals.you_kept
+                    Problem.CACHE -> R.plurals.cache_stayed
                 }
             Text(pluralStringResource(text, all.size, all.size), color = color)
             if (problem != Problem.GONE) {

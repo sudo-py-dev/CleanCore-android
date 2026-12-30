@@ -10,6 +10,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.core.net.toUri
+import com.cleancore.app.access.AccessActions
+import com.cleancore.app.access.askForCache
+import com.cleancore.app.access.askForFiles
+import com.cleancore.app.access.askForShizuku
+import com.cleancore.app.access.askForUsage
+import com.cleancore.app.access.openAppPage
 import com.cleancore.app.access.tryToOpen
 import com.cleancore.app.settings.AboutScreen
 import com.cleancore.app.settings.FoldersScreen
@@ -56,3 +62,16 @@ fun About(
         onBack,
     )
 }
+
+/** Every switch is a page of Android, and what happened there is read again when the app is back. */
+fun accessActions(
+    activity: MainActivity,
+    onBack: () -> Unit,
+) = AccessActions(
+    activity::askForFiles,
+    activity::askForUsage,
+    activity::askForCache,
+    activity::askForShizuku,
+    { activity.openAppPage() },
+    onBack,
+)

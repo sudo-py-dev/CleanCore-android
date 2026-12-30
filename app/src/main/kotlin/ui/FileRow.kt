@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.Dp
 import com.cleancore.app.R
 import com.cleancore.app.scan.Kinds
 import com.cleancore.app.scan.Place
+import com.cleancore.app.scan.isApp
 import com.cleancore.app.ui.theme.Size
 import com.cleancore.app.ui.theme.Space
 
@@ -34,6 +35,7 @@ typealias PictureOf = suspend (path: String, side: Dp) -> ImageBitmap?
 /** The whole row ticks. Its picture shows the file. */
 @Composable
 fun FileRow(
+    name: String,
     place: Place,
     path: String,
     isFolder: Boolean,
@@ -52,7 +54,7 @@ fun FileRow(
     Arrangement.spacedBy(Space.m),
     Alignment.CenterVertically,
 ) {
-    val show = stringResource(R.string.show_file, together(place.name))
+    val show = stringResource(R.string.show_file, together(name))
     val press =
         onShow?.let { open ->
             Modifier.clickable(role = Role.Button, onClick = open).semantics { contentDescription = show }
@@ -60,7 +62,7 @@ fun FileRow(
     Picture(path, iconOf(place, isFolder), Modifier.size(Size.thumb).then(press)) { picture(path, Size.thumb) }
     Column(Modifier.weight(1f)) {
         Text(
-            together(place.name),
+            together(name),
             overflow = TextOverflow.MiddleEllipsis,
             maxLines = 1,
             style = MaterialTheme.typography.bodyLarge,
@@ -80,6 +82,7 @@ fun iconOf(
     isFolder: Boolean,
 ): Int =
     when {
+        place.isApp -> R.drawable.ic_android
         isFolder -> R.drawable.ic_folder
         place.ending in Kinds.pictures -> R.drawable.ic_image
         place.ending in Kinds.videos -> R.drawable.ic_movie

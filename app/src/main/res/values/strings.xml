@@ -95,6 +95,30 @@
     <string name="why_app_gone">Left by removed apps</string>
     <string name="why_app_gone_about">Their apps are not on this phone</string>
     <string name="main_folder">the main folder</string>
+    <!-- The cache of apps, and apps that nobody opens -->
+    <string name="kind_cache">App cache</string>
+    <string name="kind_unused">Unused apps</string>
+    <string name="cache_needs">CleanCore can press “Clear cache” for you in all of these. For that, Android wants one switch.</string>
+    <string name="cache_allow">Turn on</string>
+    <string name="find_more">Find more</string>
+    <string name="find_more_about">App cache and apps you do not use</string>
+    <string name="why_app_cache">Cache of apps</string>
+    <string name="why_app_cache_about">Apps make it again when they need it. Your data stays</string>
+    <string name="why_unused">Apps not opened for long</string>
+    <string name="why_unused_about">Android asks for each one. Its data goes too</string>
+    <string name="clearing_cache_of">Clearing the cache of %1$s</string>
+    <string name="touch_stops">Touch the screen to stop</string>
+    <string name="access_cache">Clear app cache</string>
+    <string name="access_cache_about">CleanCore presses “Clear cache” for you in Android’s settings. It sees only those pages, and only while it cleans.</string>
+    <string name="restricted">Android says “Restricted setting”? Open the app page, press the three dots at the top, and choose “Allow restricted settings”.</string>
+    <string name="app_page">Open the app page</string>
+    <string name="app_page_of">Open in Android’s settings</string>
+    <string name="shizuku" translatable="false">Shizuku</string>
+    <string name="shizuku_missing">An extra. With this free app the cache goes quicker, and hidden folders of removed apps are found.</string>
+    <string name="shizuku_stopped">It is not running. Open it and press Start.</string>
+    <string name="shizuku_ask">Press to let CleanCore use it.</string>
+    <string name="shizuku_ready">Clears the cache quicker, and finds hidden folders of removed apps.</string>
+    <string name="archive">Remove, but keep its data</string>
     <!-- One group -->
     <string name="move_to_bin">Move %1$s to bin</string>
     <string name="delete_now">Delete %1$s</string>
@@ -147,7 +171,7 @@
     <string name="access_files">All files</string>
     <string name="access_files_about">Needed to find junk and to move it to the bin.</string>
     <string name="access_usage">Size of apps</string>
-    <string name="access_usage_about">Shows apps and system apart on the planet. Android calls it usage access.</string>
+    <string name="access_usage_about">Finds app cache, and apps you do not open. Android calls it usage access.</string>
     <string name="access_no_screen">This phone does not have that page. Look for CleanCore in the settings of Android.</string>
     <string name="send_feedback">Send feedback</string>
     <string name="about">About</string>
@@ -204,6 +228,14 @@
     <plurals name="gone_before">
         <item quantity="one">%d thing was gone already</item>
         <item quantity="other">%d things were gone already</item>
+    </plurals>
+    <plurals name="you_kept">
+        <item quantity="one">You kept %d app</item>
+        <item quantity="other">You kept %d apps</item>
+    </plurals>
+    <plurals name="cache_stayed">
+        <item quantity="one">The cache of %d app stayed. Press the app to clear it by hand</item>
+        <item quantity="other">The cache of %d apps stayed. Press an app to clear it by hand</item>
     </plurals>
     <plurals name="delete_forever">
         <item quantity="one">Delete %d file for good?</item>

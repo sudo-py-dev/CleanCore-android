@@ -8,14 +8,16 @@ import android.util.Size
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import com.cleancore.app.scan.Kinds
+import com.cleancore.app.scan.appOf
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
 
-/** Small pictures of photos and videos. The last ones are kept, so scrolling back is quick. */
+/** Small pictures of photos and videos, and the icons of apps. The last ones are kept, so scrolling back is quick. */
 class Thumbs(
     io: CoroutineDispatcher,
+    private val iconOf: (id: String, px: Int) -> Bitmap? = { _, _ -> null },
 ) {
     private val few = io.limitedParallelism(4)
     private val kept =
@@ -31,10 +33,14 @@ class Thumbs(
         path: String,
         px: Int,
     ): ImageBitmap? {
+        val app = appOf(path)
         val ending = path.substringAfterLast('.').lowercase()
-        if (ending !in Kinds.pictures && ending !in Kinds.videos) return null
+        if (app == null && ending !in Kinds.pictures && ending !in Kinds.videos) return null
         val key = "$px $path"
-        val picture = kept[key] ?: withContext(few) { read(File(path), ending in Kinds.videos, px) }
+        val picture =
+            kept[key] ?: withContext(few) {
+                if (app == null) read(File(path), ending in Kinds.videos, px) else iconOf(app, px)
+            }
         if (picture != null) kept.put(key, picture)
         return picture?.asImageBitmap()
     }

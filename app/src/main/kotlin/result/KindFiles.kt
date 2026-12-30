@@ -17,6 +17,7 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import com.cleancore.app.R
 import com.cleancore.app.scan.Finding
+import com.cleancore.app.scan.Group
 import com.cleancore.app.scan.Kind
 import com.cleancore.app.scan.Reason
 import com.cleancore.app.ui.BIG_TEXT
@@ -63,6 +64,7 @@ internal fun KindFiles(
                 } else {
                     InCard(index, reason.found.size, flying) {
                         FileRow(
+                            one.name,
                             one.place,
                             one.id,
                             one.isFolder,
@@ -88,6 +90,8 @@ private fun LazyGridScope.wide(
 /** The reason stands above all of them, so a row says only what is its own. */
 @Composable
 private fun about(one: Finding): String {
+    // Android does not say since when a cache is there
+    if (one.group == Group.CACHE) return ""
     val day = LocalResources.current.dayText(one.changed, hasYear = true)
     val files = if (one.files > 0) pluralStringResource(R.plurals.files, one.files, one.files) + "  " else ""
     return "$files$day" + staysText(one)?.let { "\n$it" }.orEmpty()

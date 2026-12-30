@@ -55,7 +55,7 @@ internal fun KindSum(
     Column(Modifier.weight(1f)) {
         BigNumber(sizeText(counted(size)), pluralStringResource(R.plurals.could_go, found.size, found.size))
         Text(
-            stringResource(if (kind == Kind.JUNK) R.string.goes_now else R.string.goes_bin),
+            stringResource(if (kind.isGone) R.string.goes_now else R.string.goes_bin),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             style = MaterialTheme.typography.bodyMedium,
         )
